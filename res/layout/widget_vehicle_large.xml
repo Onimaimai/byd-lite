@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="@drawable/widget_card_bg" android:padding="4.0dp" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <TextView android:textSize="13.0sp" android:textColor="@color/widget_text_secondary" android:ellipsize="end" android:id="@id/tv_car_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="汉 EV" android:maxLines="1" />
+                <LinearLayout android:gravity="bottom" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <TextView android:textSize="34.0sp" android:textStyle="bold" android:textColor="@color/widget_text_primary" android:id="@id/tv_battery" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="82" />
+                    <TextView android:textSize="18.0sp" android:textColor="@color/widget_text_primary" android:paddingBottom="4.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" %" />
+                    <TextView android:textSize="13.0sp" android:textColor="@color/widget_text_secondary" android:id="@id/tv_range" android:paddingBottom="6.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" · 续航 512km" android:paddingStart="4.0dp" />
+                </LinearLayout>
+                <TextView android:textSize="13.0sp" android:textColor="@color/widget_accent" android:ellipsize="end" android:id="@id/tv_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="已上锁 · 空调关闭" android:maxLines="1" />
+            </LinearLayout>
+            <TextView android:textSize="13.0sp" android:textColor="@color/widget_btn_text" android:id="@id/btn_refresh" android:background="@drawable/widget_btn_bg" android:paddingTop="6.0dp" android:paddingBottom="6.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="刷新" android:paddingStart="12.0dp" android:paddingEnd="12.0dp" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_marginTop="12.0dp" android:layout_weight="1.0">
+            <TextView android:textSize="15.0sp" android:textColor="@color/widget_btn_text" android:gravity="center" android:id="@id/btn_lock" android:background="@drawable/widget_btn_bg" android:layout_width="0.0dp" android:layout_height="match_parent" android:text="解锁" android:layout_weight="1.0" />
+            <TextView android:textSize="15.0sp" android:textColor="@color/widget_btn_text" android:gravity="center" android:id="@id/btn_ac" android:background="@drawable/widget_btn_bg" android:layout_width="0.0dp" android:layout_height="match_parent" android:text="空调" android:layout_weight="1.0" android:layout_marginStart="8.0dp" />
+            <TextView android:textSize="15.0sp" android:textColor="@color/widget_btn_text" android:gravity="center" android:id="@id/btn_trunk" android:background="@drawable/widget_btn_bg" android:layout_width="0.0dp" android:layout_height="match_parent" android:text="熄火" android:layout_weight="1.0" android:layout_marginStart="8.0dp" />
+            <TextView android:textSize="15.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/btn_find" android:background="@drawable/widget_btn_primary_bg" android:layout_width="0.0dp" android:layout_height="match_parent" android:text="寻车" android:layout_weight="1.0" android:layout_marginStart="8.0dp" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

@@ -27,6 +27,7 @@ import java.util.Locale
  */
 object CarController {
 
+    @JvmField
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     private var appContext: Context? = null

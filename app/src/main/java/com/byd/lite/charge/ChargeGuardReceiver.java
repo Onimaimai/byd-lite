@@ -10,7 +10,7 @@ import android.util.Log;
 
 import com.byd.lite.data.CarController;
 
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 
 /** 精确闹钟到点 → 触发一次车辆状态刷新；成功后由 onStateChanged 回调进入 ChargeGuard.onState。 */
 public final class ChargeGuardReceiver extends BroadcastReceiver {
@@ -48,7 +48,7 @@ public final class ChargeGuardReceiver extends BroadcastReceiver {
         if (!ChargeGuard.inWindow(ctx)) return;
         try {
             CarController.INSTANCE.ensureInit(ctx);
-            BuildersKt__Builders_commonKt.launch$default(CarController.scope, null, null,
+            BuildersKt.launch$default(CarController.scope, null, null,
                     (scope, cont) -> CarController.INSTANCE.refresh((kotlin.coroutines.Continuation<kotlin.Unit>) cont), 3, null);
         } catch (Throwable t) {
             Log.w(ChargeGuard.TAG, "check failed", t);

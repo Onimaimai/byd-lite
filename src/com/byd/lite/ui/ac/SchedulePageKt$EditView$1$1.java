@@ -40,7 +40,7 @@ final class SchedulePageKt$EditView$1$1 implements Function3<ColumnScope, Compos
             return;
         }
         if (ComposerKt.isTraceInProgress()) {
-            ComposerKt.traceEventStart(2011036919, i, -1, "com.byd.lite.ui.ac.EditView.<anonymous>.<anonymous> (SchedulePage.kt:575)");
+            ComposerKt.traceEventStart(2011036919, i, -1, "com.byd.lite.ui.ac.EditView.<anonymous>.<anonymous> (SchedulePage.kt:573)");
         }
         SchedulePageKt.FieldTitle("动作", composer, 6);
         List list = SchedulePageKt.ACTIONS;
@@ -51,7 +51,7 @@ final class SchedulePageKt$EditView$1$1 implements Function3<ColumnScope, Compos
         }
         ArrayList arrayList2 = arrayList;
         int iCoerceAtLeast = RangesKt.coerceAtLeast(SchedulePageKt.ACTIONS.indexOf(this.$d.getAction()), 0);
-        composer.startReplaceGroup(-1030298461);
+        composer.startReplaceGroup(-1030302109);
         boolean zChanged = composer.changed(this.$onChange) | composer.changedInstance(this.$d);
         final Function1<AcItem, Unit> function1 = this.$onChange;
         final AcItem acItem = this.$d;

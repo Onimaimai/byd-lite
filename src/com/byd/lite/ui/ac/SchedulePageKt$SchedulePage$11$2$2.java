@@ -161,7 +161,7 @@ final class SchedulePageKt$SchedulePage$11$2$2 implements Function3<ColumnScope,
             ComposerKt.sourceInformationMarkerStart(composer, -407840262, "C101@5126L9:Row.kt#2w3rfo");
             RowScopeInstance rowScopeInstance = RowScopeInstance.INSTANCE;
             List<Integer> list2 = list;
-            composer.startReplaceGroup(252698039);
+            composer.startReplaceGroup(252698135);
             Object objRememberedValue = composer.rememberedValue();
             if (objRememberedValue == Composer.INSTANCE.getEmpty()) {
                 objRememberedValue = new Function1() { // from class: com.byd.lite.ui.ac.SchedulePageKt$SchedulePage$11$2$2.0
@@ -183,19 +183,19 @@ final class SchedulePageKt$SchedulePage$11$2$2 implements Function3<ColumnScope,
             ComposerKt.sourceInformationMarkerEnd(composer);
             SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(4.0f)), composer, 6);
             SchedulePageKt.m8612Label8V94_ZQ(AcScheduleEngine.INSTANCE.repeatLabel(acItem), MiuixTheme.INSTANCE.getColorScheme(composer, 0).m11032getOnBackgroundVariant0d7_KjU(), 13, false, null, composer, 384, 24);
-            composer.startReplaceGroup(172411528);
+            composer.startReplaceGroup(172411562);
             if (Intrinsics.areEqual(acItem.getAction(), AcScheduleEngine.ACTION_AC_ON)) {
                 SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(2.0f)), composer, 6);
-                SchedulePageKt.m8612Label8V94_ZQ(acItem.getTempC() + "°C · " + acItem.getDurationMin() + " 分钟 · " + SchedulePageKt.cycleLabel(acItem.getCycleMode()), MiuixTheme.INSTANCE.getColorScheme(composer, 0).m11032getOnBackgroundVariant0d7_KjU(), 13, false, null, composer, 384, 24);
+                SchedulePageKt.m8612Label8V94_ZQ(acItem.getDurationMin() + " 分钟 · " + SchedulePageKt.cycleLabel(acItem.getCycleMode()), MiuixTheme.INSTANCE.getColorScheme(composer, 0).m11032getOnBackgroundVariant0d7_KjU(), 13, false, null, composer, 384, 24);
             }
             composer.endReplaceGroup();
             SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(4.0f)), composer, 6);
             if (acItem.getEnabled()) {
-                composer.startReplaceGroup(1050361590);
+                composer.startReplaceGroup(1050303062);
                 SchedulePageKt.m8612Label8V94_ZQ("下次 " + SchedulePageKt.nextTriggerLabel(acItem, j), MiuixTheme.INSTANCE.getColorScheme(composer, 0).m11052getPrimary0d7_KjU(), 12, false, null, composer, 384, 24);
                 composer.endReplaceGroup();
             } else {
-                composer.startReplaceGroup(1050623881);
+                composer.startReplaceGroup(1050565353);
                 SchedulePageKt.m8612Label8V94_ZQ("已关闭", MiuixTheme.INSTANCE.getColorScheme(composer, 0).m11032getOnBackgroundVariant0d7_KjU(), 12, false, null, composer, 390, 24);
                 composer.endReplaceGroup();
             }
@@ -205,7 +205,7 @@ final class SchedulePageKt$SchedulePage$11$2$2 implements Function3<ColumnScope,
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             boolean enabled = acItem.getEnabled();
-            composer.startReplaceGroup(449665841);
+            composer.startReplaceGroup(449663953);
             boolean zChangedInstance = composer.changedInstance(context) | composer.changedInstance(acItem);
             Object objRememberedValue2 = composer.rememberedValue();
             if (zChangedInstance || objRememberedValue2 == Composer.INSTANCE.getEmpty()) {

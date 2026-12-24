@@ -69,7 +69,7 @@
 .method public bridge synthetic invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
     .registers 4
 
-    .line 476
+    .line 475
     check-cast p1, Landroidx/compose/foundation/layout/RowScope;
 
     check-cast p2, Landroidx/compose/runtime/Composer;
@@ -104,7 +104,7 @@
 
     if-ne v1, v2, :cond_1a
 
-    .line 476
+    .line 475
     invoke-interface/range {p2 .. p2}, Landroidx/compose/runtime/Composer;->getSkipping()Z
 
     move-result v1
@@ -128,7 +128,7 @@
 
     const/4 v1, -0x1
 
-    const-string v2, "com.byd.lite.ui.ac.ComposableSingletons$SchedulePageKt.lambda-2.<anonymous> (SchedulePage.kt:475)"
+    const-string v2, "com.byd.lite.ui.ac.ComposableSingletons$SchedulePageKt.lambda-2.<anonymous> (SchedulePage.kt:474)"
 
     const v3, 0x6b45440a
 

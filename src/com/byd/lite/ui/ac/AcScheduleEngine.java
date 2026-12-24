@@ -579,83 +579,87 @@ public final class AcScheduleEngine {
         int i;
         Context context2 = context;
         synchronized (AcScheduleEngine.class) {
-            Intrinsics.checkNotNullParameter(context2, "context");
             try {
-                int i2 = 0;
-                SharedPreferences sharedPreferences = context2.getSharedPreferences(PREF_SCHED, 0);
-                Object systemService = context2.getSystemService(NotificationCompat.CATEGORY_ALARM);
-                AlarmManager alarmManager = systemService instanceof AlarmManager ? (AlarmManager) systemService : null;
-                if (alarmManager == null) {
-                    return;
-                }
+                Intrinsics.checkNotNullParameter(context2, "context");
                 try {
-                    Intent action = new Intent(context2, (Class<?>) AcScheduleReceiver.class).setAction("com.byd.lite.action.AC_SCHEDULE");
-                    Intrinsics.checkNotNullExpressionValue(action, "setAction(...)");
-                    alarmManager.cancel(PendingIntent.getBroadcast(context2, 1001, action, 201326592));
-                } catch (Throwable unused) {
-                }
-                Iterator<T> it = INSTANCE.parseArmed(sharedPreferences.getString("armed_ids", "")).iterator();
-                while (it.hasNext()) {
-                    Pair pair = (Pair) it.next();
+                    int i2 = 0;
+                    SharedPreferences sharedPreferences = context2.getSharedPreferences(PREF_SCHED, 0);
+                    Object systemService = context2.getSystemService(NotificationCompat.CATEGORY_ALARM);
+                    AlarmManager alarmManager = systemService instanceof AlarmManager ? (AlarmManager) systemService : null;
+                    if (alarmManager == null) {
+                        return;
+                    }
                     try {
-                        PendingIntent pendingIntentPending = INSTANCE.pending(context2, ((Number) pair.component1()).intValue(), ((Number) pair.component2()).intValue());
-                        if (pendingIntentPending != null) {
-                            alarmManager.cancel(pendingIntentPending);
-                        }
-                    } catch (Throwable unused2) {
+                        Intent action = new Intent(context2, (Class<?>) AcScheduleReceiver.class).setAction("com.byd.lite.action.AC_SCHEDULE");
+                        Intrinsics.checkNotNullExpressionValue(action, "setAction(...)");
+                        alarmManager.cancel(PendingIntent.getBroadcast(context2, 1001, action, 201326592));
+                    } catch (Throwable unused) {
                     }
-                }
-                List<AcItem> listLoadAll = loadAll(context2);
-                long jCurrentTimeMillis = System.currentTimeMillis();
-                ArrayList arrayList = new ArrayList();
-                for (AcItem acItem : listLoadAll) {
-                    if (acItem.getEnabled()) {
-                        Iterator<T> it2 = timePointsOf(acItem).iterator();
-                        int i3 = i2;
-                        while (it2.hasNext()) {
-                            int i4 = i3 + 1;
-                            int iIntValue = ((Number) it2.next()).intValue();
-                            if (i3 >= 16) {
-                                break;
+                    Iterator<T> it = INSTANCE.parseArmed(sharedPreferences.getString("armed_ids", "")).iterator();
+                    while (it.hasNext()) {
+                        Pair pair = (Pair) it.next();
+                        try {
+                            PendingIntent pendingIntentPending = INSTANCE.pending(context2, ((Number) pair.component1()).intValue(), ((Number) pair.component2()).intValue());
+                            if (pendingIntentPending != null) {
+                                alarmManager.cancel(pendingIntentPending);
                             }
-                            AcScheduleEngine acScheduleEngine = INSTANCE;
-                            PendingIntent pendingIntentPending2 = acScheduleEngine.pending(context2, acItem.getId(), i3);
-                            if (pendingIntentPending2 == null) {
-                                i = i2;
-                            } else {
-                                long jNextTriggerAt = acScheduleEngine.nextTriggerAt(acItem, iIntValue, jCurrentTimeMillis);
-                                try {
-                                    if (alarmManager.canScheduleExactAlarms()) {
-                                        alarmManager.setExactAndAllowWhileIdle(i2, jNextTriggerAt, pendingIntentPending2);
-                                    } else {
-                                        alarmManager.setAndAllowWhileIdle(i2, jNextTriggerAt, pendingIntentPending2);
-                                    }
-                                    try {
-                                        Boolean.valueOf(arrayList.add(acItem.getId() + ":" + i3));
-                                        i = 0;
-                                    } catch (Throwable unused3) {
-                                        i = 0;
-                                        try {
-                                            alarmManager.set(i, jNextTriggerAt, pendingIntentPending2);
-                                            Boolean.valueOf(arrayList.add(acItem.getId() + ":" + i3));
-                                        } catch (Throwable unused4) {
-                                            Unit unit = Unit.INSTANCE;
-                                        }
-                                    }
-                                } catch (Throwable unused5) {
-                                    i = i2;
+                        } catch (Throwable unused2) {
+                        }
+                    }
+                    List<AcItem> listLoadAll = loadAll(context2);
+                    long jCurrentTimeMillis = System.currentTimeMillis();
+                    ArrayList arrayList = new ArrayList();
+                    for (AcItem acItem : listLoadAll) {
+                        if (acItem.getEnabled()) {
+                            Iterator<T> it2 = timePointsOf(acItem).iterator();
+                            int i3 = i2;
+                            while (it2.hasNext()) {
+                                int i4 = i3 + 1;
+                                int iIntValue = ((Number) it2.next()).intValue();
+                                if (i3 >= 16) {
+                                    break;
                                 }
+                                AcScheduleEngine acScheduleEngine = INSTANCE;
+                                PendingIntent pendingIntentPending2 = acScheduleEngine.pending(context2, acItem.getId(), i3);
+                                if (pendingIntentPending2 == null) {
+                                    i = i2;
+                                } else {
+                                    long jNextTriggerAt = acScheduleEngine.nextTriggerAt(acItem, iIntValue, jCurrentTimeMillis);
+                                    try {
+                                        if (alarmManager.canScheduleExactAlarms()) {
+                                            alarmManager.setExactAndAllowWhileIdle(i2, jNextTriggerAt, pendingIntentPending2);
+                                        } else {
+                                            alarmManager.setAndAllowWhileIdle(i2, jNextTriggerAt, pendingIntentPending2);
+                                        }
+                                        try {
+                                            Boolean.valueOf(arrayList.add(acItem.getId() + ":" + i3));
+                                            i = 0;
+                                        } catch (Throwable unused3) {
+                                            i = 0;
+                                            try {
+                                                alarmManager.set(i, jNextTriggerAt, pendingIntentPending2);
+                                                Boolean.valueOf(arrayList.add(acItem.getId() + ":" + i3));
+                                            } catch (Throwable unused4) {
+                                                Unit unit = Unit.INSTANCE;
+                                            }
+                                        }
+                                    } catch (Throwable unused5) {
+                                        i = i2;
+                                    }
+                                }
+                                i2 = i;
+                                i3 = i4;
+                                context2 = context;
                             }
-                            i2 = i;
-                            i3 = i4;
-                            context2 = context;
                         }
+                        context2 = context;
                     }
-                    context2 = context;
+                    sharedPreferences.edit().putString("armed_ids", CollectionsKt.joinToString$default(arrayList, ",", null, null, 0, null, null, 62, null)).apply();
+                } catch (Throwable th) {
+                    Log.w(TAG, "ac schedule apply failed", th);
                 }
-                sharedPreferences.edit().putString("armed_ids", CollectionsKt.joinToString$default(arrayList, ",", null, null, 0, null, null, 62, null)).apply();
-            } catch (Throwable th) {
-                Log.w(TAG, "ac schedule apply failed", th);
+            } catch (Throwable th2) {
+                throw th2;
             }
         }
     }

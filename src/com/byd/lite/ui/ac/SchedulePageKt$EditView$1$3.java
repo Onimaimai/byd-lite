@@ -59,13 +59,13 @@ final class SchedulePageKt$EditView$1$3 implements Function3<ColumnScope, Compos
         Intrinsics.checkNotNullParameter(SectionCard, "$this$SectionCard");
         if ((i & 17) != 16 || !composer.getSkipping()) {
             if (ComposerKt.isTraceInProgress()) {
-                ComposerKt.traceEventStart(954481855, i, -1, "com.byd.lite.ui.ac.EditView.<anonymous>.<anonymous> (SchedulePage.kt:644)");
+                ComposerKt.traceEventStart(954481855, i, -1, "com.byd.lite.ui.ac.EditView.<anonymous>.<anonymous> (SchedulePage.kt:642)");
             }
             SchedulePageKt.FieldTitle("重复", composer, 6);
             List list = SchedulePageKt.REPEAT_LABELS;
             ?? r8 = 0;
             int iCoerceAtLeast = RangesKt.coerceAtLeast(SchedulePageKt.REPEATS.indexOf(this.$d.getRepeat()), 0);
-            composer.startReplaceGroup(-1030207280);
+            composer.startReplaceGroup(-1030210928);
             boolean zChangedInstance = composer.changedInstance(this.$d) | composer.changed(this.$onChange);
             final AcItem acItem = this.$d;
             final Function1<AcItem, Unit> function1 = this.$onChange;
@@ -118,7 +118,7 @@ final class SchedulePageKt$EditView$1$3 implements Function3<ColumnScope, Compos
                 Updater.m4473setimpl(composerM4465constructorimpl, modifierMaterializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
                 ComposerKt.sourceInformationMarkerStart(composer2, -407840262, "C101@5126L9:Row.kt#2w3rfo");
                 RowScopeInstance rowScopeInstance = RowScopeInstance.INSTANCE;
-                composer2.startReplaceGroup(266729349);
+                composer2.startReplaceGroup(266725701);
                 final int i3 = 1;
                 while (i3 < 8) {
                     final boolean zContains = acItem2.getWeekdays().contains(Integer.valueOf(i3));
@@ -153,7 +153,7 @@ final class SchedulePageKt$EditView$1$3 implements Function3<ColumnScope, Compos
                     BoxScopeInstance boxScopeInstance = BoxScopeInstance.INSTANCE;
                     String str2 = SchedulePageKt.DAY_NAMES[i3 - 1];
                     Modifier modifierFillMaxWidth$default2 = SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null);
-                    composer2.startReplaceGroup(1193519841);
+                    composer2.startReplaceGroup(1193516193);
                     boolean zChanged = composer2.changed(zContains) | composer2.changedInstance(acItem2) | composer2.changed(i3) | composer2.changed(function2);
                     Object objRememberedValue2 = composer2.rememberedValue();
                     if (zChanged || objRememberedValue2 == Composer.INSTANCE.getEmpty()) {

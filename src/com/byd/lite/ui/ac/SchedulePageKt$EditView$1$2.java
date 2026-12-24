@@ -69,10 +69,10 @@ final class SchedulePageKt$EditView$1$2 implements Function3<ColumnScope, Compos
         Intrinsics.checkNotNullParameter(SectionCard, "$this$SectionCard");
         if ((i & 17) != 16 || !composer.getSkipping()) {
             if (ComposerKt.isTraceInProgress()) {
-                ComposerKt.traceEventStart(718312032, i, -1, "com.byd.lite.ui.ac.EditView.<anonymous>.<anonymous> (SchedulePage.kt:585)");
+                ComposerKt.traceEventStart(718312032, i, -1, "com.byd.lite.ui.ac.EditView.<anonymous>.<anonymous> (SchedulePage.kt:583)");
             }
             SchedulePageKt.FieldTitle("启动时间（可多个）", composer, 6);
-            composer.startReplaceGroup(-1030291540);
+            composer.startReplaceGroup(-1030295188);
             final List<Integer> list = this.$points;
             final Function3<Integer, Integer, Function2<? super Integer, ? super Integer, Unit>, Unit> function3 = this.$onPickTime;
             Function1<AcItem, Unit> function2 = this.$onChange;
@@ -115,7 +115,7 @@ final class SchedulePageKt$EditView$1$2 implements Function3<ColumnScope, Compos
                 Updater.m4473setimpl(composerM4465constructorimpl, modifierMaterializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
                 ComposerKt.sourceInformationMarkerStart(composer, -407840262, "C101@5126L9:Row.kt#2w3rfo");
                 Modifier modifierClip = ClipKt.clip(RowScope.weight$default(RowScopeInstance.INSTANCE, Modifier.INSTANCE, 1.0f, false, 2, null), RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(12.0f)));
-                composer.startReplaceGroup(1193422224);
+                composer.startReplaceGroup(1193418576);
                 boolean zChanged = composer.changed(function3) | composer.changed(iIntValue) | composer.changedInstance(list) | composer.changed(i3) | composer.changed(function2) | composer.changedInstance(acItem2);
                 Object objRememberedValue = composer.rememberedValue();
                 if (zChanged || objRememberedValue == Composer.INSTANCE.getEmpty()) {
@@ -174,10 +174,10 @@ final class SchedulePageKt$EditView$1$2 implements Function3<ColumnScope, Compos
                 ComposerKt.sourceInformationMarkerEnd(composer);
                 ComposerKt.sourceInformationMarkerEnd(composer);
                 ComposerKt.sourceInformationMarkerEnd(composer);
-                composer.startReplaceGroup(1193451473);
+                composer.startReplaceGroup(1193447825);
                 if (list.size() > 1) {
                     Modifier modifierClip2 = ClipKt.clip(Modifier.INSTANCE, RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(10.0f)));
-                    composer.startReplaceGroup(1193457338);
+                    composer.startReplaceGroup(1193453690);
                     boolean zChanged2 = composer.changed(function1) | composer.changedInstance(acItem) | composer.changedInstance(list) | composer.changed(i5);
                     Object objRememberedValue2 = composer.rememberedValue();
                     if (zChanged2 || objRememberedValue2 == Composer.INSTANCE.getEmpty()) {
@@ -241,7 +241,7 @@ final class SchedulePageKt$EditView$1$2 implements Function3<ColumnScope, Compos
             composer.endReplaceGroup();
             SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(6.0f)), composer, 6);
             Modifier modifierFillMaxWidth$default = SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null);
-            composer.startReplaceGroup(-1030226521);
+            composer.startReplaceGroup(-1030230169);
             boolean zChangedInstance = composer.changedInstance(this.$points) | composer.changed(this.$onPickTime) | composer.changed(this.$onChange) | composer.changedInstance(this.$d);
             final List<Integer> list2 = this.$points;
             final Function3<Integer, Integer, Function2<? super Integer, ? super Integer, Unit>, Unit> function6 = this.$onPickTime;

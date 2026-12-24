@@ -1570,15 +1570,15 @@ public final class SchedulePageKt {
                     ComposerKt.traceEventStart(1812037902, i3, -1, "com.byd.lite.ui.ac.Chip (SchedulePage.kt:155)");
                 }
                 if (z) {
-                    composerStartRestartGroup.startReplaceGroup(672837815);
+                    composerStartRestartGroup.startReplaceGroup(672837911);
                     jM11062getSurface0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11052getPrimary0d7_KjU();
                 } else {
-                    composerStartRestartGroup.startReplaceGroup(672838967);
+                    composerStartRestartGroup.startReplaceGroup(672839063);
                     jM11062getSurface0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11062getSurface0d7_KjU();
                 }
                 composerStartRestartGroup.endReplaceGroup();
                 long j = jM11062getSurface0d7_KjU;
-                composerStartRestartGroup.startReplaceGroup(672839698);
+                composerStartRestartGroup.startReplaceGroup(672839794);
                 if (z) {
                     jM11031getOnBackground0d7_KjU = Color.INSTANCE.m5382getWhite0d7_KjU();
                 } else {
@@ -1586,7 +1586,7 @@ public final class SchedulePageKt {
                 }
                 composerStartRestartGroup.endReplaceGroup();
                 Modifier modifierM286backgroundbw27NRU$default = BackgroundKt.m286backgroundbw27NRU$default(ClipKt.clip(modifier3, RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(10.0f))), j, null, 2, null);
-                composerStartRestartGroup.startReplaceGroup(672845693);
+                composerStartRestartGroup.startReplaceGroup(672845789);
                 if ((i3 & 7168) == 2048) {
                     z2 = true;
                 } else {
@@ -1679,15 +1679,15 @@ public final class SchedulePageKt {
                 ComposerKt.traceEventStart(1812037902, i3, -1, "com.byd.lite.ui.ac.Chip (SchedulePage.kt:155)");
             }
             if (z) {
-                composerStartRestartGroup.startReplaceGroup(672837815);
+                composerStartRestartGroup.startReplaceGroup(672837911);
                 jM11062getSurface0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11052getPrimary0d7_KjU();
             } else {
-                composerStartRestartGroup.startReplaceGroup(672838967);
+                composerStartRestartGroup.startReplaceGroup(672839063);
                 jM11062getSurface0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11062getSurface0d7_KjU();
             }
             composerStartRestartGroup.endReplaceGroup();
             long j2 = jM11062getSurface0d7_KjU;
-            composerStartRestartGroup.startReplaceGroup(672839698);
+            composerStartRestartGroup.startReplaceGroup(672839794);
             if (z) {
                 jM11031getOnBackground0d7_KjU = Color.INSTANCE.m5382getWhite0d7_KjU();
             } else {
@@ -1695,7 +1695,7 @@ public final class SchedulePageKt {
             }
             composerStartRestartGroup.endReplaceGroup();
             Modifier modifierM286backgroundbw27NRU$default2 = BackgroundKt.m286backgroundbw27NRU$default(ClipKt.clip(modifier3, RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(10.0f))), j2, null, 2, null);
-            composerStartRestartGroup.startReplaceGroup(672845693);
+            composerStartRestartGroup.startReplaceGroup(672845789);
             if ((i3 & 7168) == 2048) {
                 z2 = true;
             } else {
@@ -1773,15 +1773,15 @@ public final class SchedulePageKt {
                 ComposerKt.traceEventStart(1812037902, i3, -1, "com.byd.lite.ui.ac.Chip (SchedulePage.kt:155)");
             }
             if (z) {
-                composerStartRestartGroup.startReplaceGroup(672837815);
+                composerStartRestartGroup.startReplaceGroup(672837911);
                 jM11062getSurface0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11052getPrimary0d7_KjU();
             } else {
-                composerStartRestartGroup.startReplaceGroup(672838967);
+                composerStartRestartGroup.startReplaceGroup(672839063);
                 jM11062getSurface0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11062getSurface0d7_KjU();
             }
             composerStartRestartGroup.endReplaceGroup();
             long j3 = jM11062getSurface0d7_KjU;
-            composerStartRestartGroup.startReplaceGroup(672839698);
+            composerStartRestartGroup.startReplaceGroup(672839794);
             if (z) {
                 jM11031getOnBackground0d7_KjU = Color.INSTANCE.m5382getWhite0d7_KjU();
             } else {
@@ -1789,7 +1789,7 @@ public final class SchedulePageKt {
             }
             composerStartRestartGroup.endReplaceGroup();
             Modifier modifierM286backgroundbw27NRU$default3 = BackgroundKt.m286backgroundbw27NRU$default(ClipKt.clip(modifier3, RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(10.0f))), j3, null, 2, null);
-            composerStartRestartGroup.startReplaceGroup(672845693);
+            composerStartRestartGroup.startReplaceGroup(672845789);
             if ((i3 & 7168) == 2048) {
                 z2 = true;
             } else {
@@ -1926,7 +1926,7 @@ public final class SchedulePageKt {
             Updater.m4473setimpl(composerM4465constructorimpl, modifierMaterializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
             ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -384784025, "C88@4444L9:Column.kt#2w3rfo");
             ColumnScopeInstance columnScopeInstance = ColumnScopeInstance.INSTANCE;
-            composerStartRestartGroup.startReplaceGroup(1501853875);
+            composerStartRestartGroup.startReplaceGroup(1501853971);
             Iterator it = CollectionsKt.chunked(list, i2).iterator();
             int size = 0;
             while (it.hasNext()) {
@@ -1961,7 +1961,7 @@ public final class SchedulePageKt {
                 Updater.m4473setimpl(composerM4465constructorimpl2, modifierMaterializeModifier2, ComposeUiNode.INSTANCE.getSetModifier());
                 ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -407840262, "C101@5126L9:Row.kt#2w3rfo");
                 RowScopeInstance rowScopeInstance = RowScopeInstance.INSTANCE;
-                composerStartRestartGroup.startReplaceGroup(-763810551);
+                composerStartRestartGroup.startReplaceGroup(-763810455);
                 int i6 = 0;
                 for (Object obj2 : list2) {
                     int i7 = i6 + 1;
@@ -2003,7 +2003,7 @@ public final class SchedulePageKt {
                     String str4 = str2;
                     boolean z = i8 == i;
                     Modifier modifierFillMaxWidth$default3 = SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null);
-                    composerStartRestartGroup.startReplaceGroup(-1090073899);
+                    composerStartRestartGroup.startReplaceGroup(-1090073803);
                     boolean zChanged = ((i5 & 7168) == 2048) | composerStartRestartGroup.changed(i8);
                     Object objRememberedValue = composerStartRestartGroup.rememberedValue();
                     if (zChanged || objRememberedValue == Composer.INSTANCE.getEmpty()) {
@@ -2277,7 +2277,7 @@ public final class SchedulePageKt {
                         ColumnScopeInstance columnScopeInstance = ColumnScopeInstance.INSTANCE;
                         str8 = str7;
                         m8612Label8V94_ZQ(str4, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11031getOnBackground0d7_KjU(), 20, true, null, composerStartRestartGroup, (i3 & 14) | 3456, 16);
-                        composerStartRestartGroup.startReplaceGroup(-1148524857);
+                        composerStartRestartGroup.startReplaceGroup(-1148524761);
                         if (str5 != null) {
                             SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(3.0f)), composerStartRestartGroup, 6);
                             String str13 = str5;
@@ -2292,12 +2292,12 @@ public final class SchedulePageKt {
                         ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                         ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                         ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-                        composerStartRestartGroup.startReplaceGroup(588086243);
+                        composerStartRestartGroup.startReplaceGroup(588086339);
                         if (str8 != null || function3 == null) {
                             str10 = str8;
                         } else {
                             Modifier modifierClip = ClipKt.clip(Modifier.INSTANCE, RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(10.0f)));
-                            composerStartRestartGroup.startReplaceGroup(588091509);
+                            composerStartRestartGroup.startReplaceGroup(588091605);
                             boolean z = (i3 & 7168) == 2048;
                             Object objRememberedValue = composerStartRestartGroup.rememberedValue();
                             if (z || objRememberedValue == Composer.INSTANCE.getEmpty()) {
@@ -2459,7 +2459,7 @@ public final class SchedulePageKt {
                     ColumnScopeInstance columnScopeInstance2 = ColumnScopeInstance.INSTANCE;
                     str8 = str7;
                     m8612Label8V94_ZQ(str4, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11031getOnBackground0d7_KjU(), 20, true, null, composerStartRestartGroup, (i3 & 14) | 3456, 16);
-                    composerStartRestartGroup.startReplaceGroup(-1148524857);
+                    composerStartRestartGroup.startReplaceGroup(-1148524761);
                     if (str5 != null) {
                         SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(3.0f)), composerStartRestartGroup, 6);
                         String str14 = str5;
@@ -2474,7 +2474,7 @@ public final class SchedulePageKt {
                     ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                     ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                     ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-                    composerStartRestartGroup.startReplaceGroup(588086243);
+                    composerStartRestartGroup.startReplaceGroup(588086339);
                     if (str8 != null) {
                         str10 = str8;
                     } else {
@@ -2574,7 +2574,7 @@ public final class SchedulePageKt {
                     ColumnScopeInstance columnScopeInstance3 = ColumnScopeInstance.INSTANCE;
                     str8 = str7;
                     m8612Label8V94_ZQ(str4, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11031getOnBackground0d7_KjU(), 20, true, null, composerStartRestartGroup, (i3 & 14) | 3456, 16);
-                    composerStartRestartGroup.startReplaceGroup(-1148524857);
+                    composerStartRestartGroup.startReplaceGroup(-1148524761);
                     if (str5 != null) {
                         SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(3.0f)), composerStartRestartGroup, 6);
                         String str15 = str5;
@@ -2589,7 +2589,7 @@ public final class SchedulePageKt {
                     ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                     ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                     ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-                    composerStartRestartGroup.startReplaceGroup(588086243);
+                    composerStartRestartGroup.startReplaceGroup(588086339);
                     if (str8 != null) {
                         str10 = str8;
                     } else {
@@ -2713,7 +2713,7 @@ public final class SchedulePageKt {
                     ColumnScopeInstance columnScopeInstance4 = ColumnScopeInstance.INSTANCE;
                     str8 = str7;
                     m8612Label8V94_ZQ(str4, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11031getOnBackground0d7_KjU(), 20, true, null, composerStartRestartGroup, (i3 & 14) | 3456, 16);
-                    composerStartRestartGroup.startReplaceGroup(-1148524857);
+                    composerStartRestartGroup.startReplaceGroup(-1148524761);
                     if (str5 != null) {
                         SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(3.0f)), composerStartRestartGroup, 6);
                         String str16 = str5;
@@ -2728,7 +2728,7 @@ public final class SchedulePageKt {
                     ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                     ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                     ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-                    composerStartRestartGroup.startReplaceGroup(588086243);
+                    composerStartRestartGroup.startReplaceGroup(588086339);
                     if (str8 != null) {
                         str10 = str8;
                     } else {
@@ -2828,7 +2828,7 @@ public final class SchedulePageKt {
                     ColumnScopeInstance columnScopeInstance5 = ColumnScopeInstance.INSTANCE;
                     str8 = str7;
                     m8612Label8V94_ZQ(str4, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11031getOnBackground0d7_KjU(), 20, true, null, composerStartRestartGroup, (i3 & 14) | 3456, 16);
-                    composerStartRestartGroup.startReplaceGroup(-1148524857);
+                    composerStartRestartGroup.startReplaceGroup(-1148524761);
                     if (str5 != null) {
                         SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(3.0f)), composerStartRestartGroup, 6);
                         String str17 = str5;
@@ -2843,7 +2843,7 @@ public final class SchedulePageKt {
                     ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                     ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                     ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-                    composerStartRestartGroup.startReplaceGroup(588086243);
+                    composerStartRestartGroup.startReplaceGroup(588086339);
                     if (str8 != null) {
                         str10 = str8;
                     } else {
@@ -2956,7 +2956,7 @@ public final class SchedulePageKt {
                 ColumnScopeInstance columnScopeInstance6 = ColumnScopeInstance.INSTANCE;
                 str8 = str7;
                 m8612Label8V94_ZQ(str4, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11031getOnBackground0d7_KjU(), 20, true, null, composerStartRestartGroup, (i3 & 14) | 3456, 16);
-                composerStartRestartGroup.startReplaceGroup(-1148524857);
+                composerStartRestartGroup.startReplaceGroup(-1148524761);
                 if (str5 != null) {
                     SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(3.0f)), composerStartRestartGroup, 6);
                     String str18 = str5;
@@ -2971,7 +2971,7 @@ public final class SchedulePageKt {
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-                composerStartRestartGroup.startReplaceGroup(588086243);
+                composerStartRestartGroup.startReplaceGroup(588086339);
                 if (str8 != null) {
                     str10 = str8;
                 } else {
@@ -3071,7 +3071,7 @@ public final class SchedulePageKt {
                 ColumnScopeInstance columnScopeInstance7 = ColumnScopeInstance.INSTANCE;
                 str8 = str7;
                 m8612Label8V94_ZQ(str4, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11031getOnBackground0d7_KjU(), 20, true, null, composerStartRestartGroup, (i3 & 14) | 3456, 16);
-                composerStartRestartGroup.startReplaceGroup(-1148524857);
+                composerStartRestartGroup.startReplaceGroup(-1148524761);
                 if (str5 != null) {
                     SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(3.0f)), composerStartRestartGroup, 6);
                     String str19 = str5;
@@ -3086,7 +3086,7 @@ public final class SchedulePageKt {
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-                composerStartRestartGroup.startReplaceGroup(588086243);
+                composerStartRestartGroup.startReplaceGroup(588086339);
                 if (str8 != null) {
                     str10 = str8;
                 } else {
@@ -3221,7 +3221,7 @@ public final class SchedulePageKt {
                     ColumnScopeInstance columnScopeInstance8 = ColumnScopeInstance.INSTANCE;
                     str8 = str7;
                     m8612Label8V94_ZQ(str4, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11031getOnBackground0d7_KjU(), 20, true, null, composerStartRestartGroup, (i3 & 14) | 3456, 16);
-                    composerStartRestartGroup.startReplaceGroup(-1148524857);
+                    composerStartRestartGroup.startReplaceGroup(-1148524761);
                     if (str5 != null) {
                         SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(3.0f)), composerStartRestartGroup, 6);
                         String str110 = str5;
@@ -3236,7 +3236,7 @@ public final class SchedulePageKt {
                     ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                     ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                     ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-                    composerStartRestartGroup.startReplaceGroup(588086243);
+                    composerStartRestartGroup.startReplaceGroup(588086339);
                     if (str8 != null) {
                         str10 = str8;
                     } else {
@@ -3336,7 +3336,7 @@ public final class SchedulePageKt {
                     ColumnScopeInstance columnScopeInstance9 = ColumnScopeInstance.INSTANCE;
                     str8 = str7;
                     m8612Label8V94_ZQ(str4, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11031getOnBackground0d7_KjU(), 20, true, null, composerStartRestartGroup, (i3 & 14) | 3456, 16);
-                    composerStartRestartGroup.startReplaceGroup(-1148524857);
+                    composerStartRestartGroup.startReplaceGroup(-1148524761);
                     if (str5 != null) {
                         SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(3.0f)), composerStartRestartGroup, 6);
                         String str111 = str5;
@@ -3351,7 +3351,7 @@ public final class SchedulePageKt {
                     ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                     ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                     ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-                    composerStartRestartGroup.startReplaceGroup(588086243);
+                    composerStartRestartGroup.startReplaceGroup(588086339);
                     if (str8 != null) {
                         str10 = str8;
                     } else {
@@ -3464,7 +3464,7 @@ public final class SchedulePageKt {
                 ColumnScopeInstance columnScopeInstance10 = ColumnScopeInstance.INSTANCE;
                 str8 = str7;
                 m8612Label8V94_ZQ(str4, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11031getOnBackground0d7_KjU(), 20, true, null, composerStartRestartGroup, (i3 & 14) | 3456, 16);
-                composerStartRestartGroup.startReplaceGroup(-1148524857);
+                composerStartRestartGroup.startReplaceGroup(-1148524761);
                 if (str5 != null) {
                     SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(3.0f)), composerStartRestartGroup, 6);
                     String str112 = str5;
@@ -3479,7 +3479,7 @@ public final class SchedulePageKt {
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-                composerStartRestartGroup.startReplaceGroup(588086243);
+                composerStartRestartGroup.startReplaceGroup(588086339);
                 if (str8 != null) {
                     str10 = str8;
                 } else {
@@ -3579,7 +3579,7 @@ public final class SchedulePageKt {
                 ColumnScopeInstance columnScopeInstance11 = ColumnScopeInstance.INSTANCE;
                 str8 = str7;
                 m8612Label8V94_ZQ(str4, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11031getOnBackground0d7_KjU(), 20, true, null, composerStartRestartGroup, (i3 & 14) | 3456, 16);
-                composerStartRestartGroup.startReplaceGroup(-1148524857);
+                composerStartRestartGroup.startReplaceGroup(-1148524761);
                 if (str5 != null) {
                     SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(3.0f)), composerStartRestartGroup, 6);
                     String str113 = str5;
@@ -3594,7 +3594,7 @@ public final class SchedulePageKt {
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-                composerStartRestartGroup.startReplaceGroup(588086243);
+                composerStartRestartGroup.startReplaceGroup(588086339);
                 if (str8 != null) {
                     str10 = str8;
                 } else {
@@ -3718,7 +3718,7 @@ public final class SchedulePageKt {
                 ColumnScopeInstance columnScopeInstance12 = ColumnScopeInstance.INSTANCE;
                 str8 = str7;
                 m8612Label8V94_ZQ(str4, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11031getOnBackground0d7_KjU(), 20, true, null, composerStartRestartGroup, (i3 & 14) | 3456, 16);
-                composerStartRestartGroup.startReplaceGroup(-1148524857);
+                composerStartRestartGroup.startReplaceGroup(-1148524761);
                 if (str5 != null) {
                     SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(3.0f)), composerStartRestartGroup, 6);
                     String str114 = str5;
@@ -3733,7 +3733,7 @@ public final class SchedulePageKt {
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-                composerStartRestartGroup.startReplaceGroup(588086243);
+                composerStartRestartGroup.startReplaceGroup(588086339);
                 if (str8 != null) {
                     str10 = str8;
                 } else {
@@ -3833,7 +3833,7 @@ public final class SchedulePageKt {
                 ColumnScopeInstance columnScopeInstance13 = ColumnScopeInstance.INSTANCE;
                 str8 = str7;
                 m8612Label8V94_ZQ(str4, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11031getOnBackground0d7_KjU(), 20, true, null, composerStartRestartGroup, (i3 & 14) | 3456, 16);
-                composerStartRestartGroup.startReplaceGroup(-1148524857);
+                composerStartRestartGroup.startReplaceGroup(-1148524761);
                 if (str5 != null) {
                     SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(3.0f)), composerStartRestartGroup, 6);
                     String str115 = str5;
@@ -3848,7 +3848,7 @@ public final class SchedulePageKt {
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-                composerStartRestartGroup.startReplaceGroup(588086243);
+                composerStartRestartGroup.startReplaceGroup(588086339);
                 if (str8 != null) {
                     str10 = str8;
                 } else {
@@ -3961,7 +3961,7 @@ public final class SchedulePageKt {
             ColumnScopeInstance columnScopeInstance14 = ColumnScopeInstance.INSTANCE;
             str8 = str7;
             m8612Label8V94_ZQ(str4, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11031getOnBackground0d7_KjU(), 20, true, null, composerStartRestartGroup, (i3 & 14) | 3456, 16);
-            composerStartRestartGroup.startReplaceGroup(-1148524857);
+            composerStartRestartGroup.startReplaceGroup(-1148524761);
             if (str5 != null) {
                 SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(3.0f)), composerStartRestartGroup, 6);
                 String str116 = str5;
@@ -3976,7 +3976,7 @@ public final class SchedulePageKt {
             ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
             ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
             ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-            composerStartRestartGroup.startReplaceGroup(588086243);
+            composerStartRestartGroup.startReplaceGroup(588086339);
             if (str8 != null) {
                 str10 = str8;
             } else {
@@ -4076,7 +4076,7 @@ public final class SchedulePageKt {
             ColumnScopeInstance columnScopeInstance15 = ColumnScopeInstance.INSTANCE;
             str8 = str7;
             m8612Label8V94_ZQ(str4, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11031getOnBackground0d7_KjU(), 20, true, null, composerStartRestartGroup, (i3 & 14) | 3456, 16);
-            composerStartRestartGroup.startReplaceGroup(-1148524857);
+            composerStartRestartGroup.startReplaceGroup(-1148524761);
             if (str5 != null) {
                 SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(3.0f)), composerStartRestartGroup, 6);
                 String str117 = str5;
@@ -4091,7 +4091,7 @@ public final class SchedulePageKt {
             ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
             ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
             ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-            composerStartRestartGroup.startReplaceGroup(588086243);
+            composerStartRestartGroup.startReplaceGroup(588086339);
             if (str8 != null) {
                 str10 = str8;
             } else {
@@ -4142,20 +4142,20 @@ public final class SchedulePageKt {
                 ComposerKt.traceEventStart(2147224456, i2, -1, "com.byd.lite.ui.ac.ActionBadge (SchedulePage.kt:232)");
             }
             if (Intrinsics.areEqual(str, AcScheduleEngine.ACTION_LOCK)) {
-                composerStartRestartGroup.startReplaceGroup(-699033486);
+                composerStartRestartGroup.startReplaceGroup(-699033390);
                 jM11052getPrimary0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11055getSecondary0d7_KjU();
                 composerStartRestartGroup.endReplaceGroup();
             } else if (Intrinsics.areEqual(str, AcScheduleEngine.ACTION_UNLOCK)) {
-                composerStartRestartGroup.startReplaceGroup(-699031088);
+                composerStartRestartGroup.startReplaceGroup(-699030992);
                 jM11052getPrimary0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11062getSurface0d7_KjU();
                 composerStartRestartGroup.endReplaceGroup();
             } else {
-                composerStartRestartGroup.startReplaceGroup(-699029584);
+                composerStartRestartGroup.startReplaceGroup(-699029488);
                 jM11052getPrimary0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11052getPrimary0d7_KjU();
                 composerStartRestartGroup.endReplaceGroup();
             }
             long j = jM11052getPrimary0d7_KjU;
-            composerStartRestartGroup.startReplaceGroup(-699028597);
+            composerStartRestartGroup.startReplaceGroup(-699028501);
             if (Intrinsics.areEqual(str, AcScheduleEngine.ACTION_UNLOCK)) {
                 jM5382getWhite0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11031getOnBackground0d7_KjU();
             } else {
@@ -4234,7 +4234,7 @@ public final class SchedulePageKt {
             Object objConsume = composerStartRestartGroup.consume(localContext);
             ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
             final Context context = (Context) objConsume;
-            composerStartRestartGroup.startReplaceGroup(1885982148);
+            composerStartRestartGroup.startReplaceGroup(1885982244);
             Object objRememberedValue = composerStartRestartGroup.rememberedValue();
             if (objRememberedValue == Composer.INSTANCE.getEmpty()) {
                 objRememberedValue = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(AcScheduleEngine.loadAll(context), null, 2, null);
@@ -4242,7 +4242,7 @@ public final class SchedulePageKt {
             }
             final MutableState mutableState2 = (MutableState) objRememberedValue;
             composerStartRestartGroup.endReplaceGroup();
-            composerStartRestartGroup.startReplaceGroup(1885984683);
+            composerStartRestartGroup.startReplaceGroup(1885984779);
             Object objRememberedValue2 = composerStartRestartGroup.rememberedValue();
             if (objRememberedValue2 == Composer.INSTANCE.getEmpty()) {
                 objRememberedValue2 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(AcScheduleEngine.remoteDefaults(context), null, 2, null);
@@ -4250,7 +4250,7 @@ public final class SchedulePageKt {
             }
             final MutableState mutableState3 = (MutableState) objRememberedValue2;
             composerStartRestartGroup.endReplaceGroup();
-            composerStartRestartGroup.startReplaceGroup(1885987436);
+            composerStartRestartGroup.startReplaceGroup(1885987532);
             Object objRememberedValue3 = composerStartRestartGroup.rememberedValue();
             if (objRememberedValue3 == Composer.INSTANCE.getEmpty()) {
                 objRememberedValue3 = SnapshotIntStateKt.mutableIntStateOf(-1);
@@ -4258,7 +4258,7 @@ public final class SchedulePageKt {
             }
             final MutableIntState mutableIntState = (MutableIntState) objRememberedValue3;
             composerStartRestartGroup.endReplaceGroup();
-            composerStartRestartGroup.startReplaceGroup(1885989588);
+            composerStartRestartGroup.startReplaceGroup(1885989684);
             Object objRememberedValue4 = composerStartRestartGroup.rememberedValue();
             if (objRememberedValue4 == Composer.INSTANCE.getEmpty()) {
                 objRememberedValue4 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(null, null, 2, null);
@@ -4266,7 +4266,7 @@ public final class SchedulePageKt {
             }
             final MutableState mutableState4 = (MutableState) objRememberedValue4;
             composerStartRestartGroup.endReplaceGroup();
-            composerStartRestartGroup.startReplaceGroup(1885991724);
+            composerStartRestartGroup.startReplaceGroup(1885991820);
             Object objRememberedValue5 = composerStartRestartGroup.rememberedValue();
             if (objRememberedValue5 == Composer.INSTANCE.getEmpty()) {
                 objRememberedValue5 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(false, null, 2, null);
@@ -4274,7 +4274,7 @@ public final class SchedulePageKt {
             }
             final MutableState mutableState5 = (MutableState) objRememberedValue5;
             composerStartRestartGroup.endReplaceGroup();
-            composerStartRestartGroup.startReplaceGroup(1885993612);
+            composerStartRestartGroup.startReplaceGroup(1885993708);
             Object objRememberedValue6 = composerStartRestartGroup.rememberedValue();
             if (objRememberedValue6 == Composer.INSTANCE.getEmpty()) {
                 objRememberedValue6 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(false, null, 2, null);
@@ -4282,7 +4282,7 @@ public final class SchedulePageKt {
             }
             MutableState mutableState6 = (MutableState) objRememberedValue6;
             composerStartRestartGroup.endReplaceGroup();
-            composerStartRestartGroup.startReplaceGroup(1885995467);
+            composerStartRestartGroup.startReplaceGroup(1885995563);
             Object objRememberedValue7 = composerStartRestartGroup.rememberedValue();
             if (objRememberedValue7 == Composer.INSTANCE.getEmpty()) {
                 objRememberedValue7 = SnapshotIntStateKt.mutableIntStateOf(0);
@@ -4290,7 +4290,7 @@ public final class SchedulePageKt {
             }
             final MutableIntState mutableIntState2 = (MutableIntState) objRememberedValue7;
             composerStartRestartGroup.endReplaceGroup();
-            composerStartRestartGroup.startReplaceGroup(1886018440);
+            composerStartRestartGroup.startReplaceGroup(1886018536);
             Object objRememberedValue8 = composerStartRestartGroup.rememberedValue();
             if (objRememberedValue8 == Composer.INSTANCE.getEmpty()) {
                 objRememberedValue8 = new Function0() { // from class: com.byd.lite.ui.ac.SchedulePageKt.2
@@ -4304,7 +4304,7 @@ public final class SchedulePageKt {
             composerStartRestartGroup.endReplaceGroup();
             AppBackKt.InstallBackHandler((Function0) objRememberedValue8, composerStartRestartGroup, 6);
             boolean z = SchedulePage$lambda$33(mutableState4) != null || SchedulePage$lambda$36(mutableState5);
-            composerStartRestartGroup.startReplaceGroup(1886030064);
+            composerStartRestartGroup.startReplaceGroup(1886030160);
             Object objRememberedValue9 = composerStartRestartGroup.rememberedValue();
             if (objRememberedValue9 == Composer.INSTANCE.getEmpty()) {
                 objRememberedValue9 = new Function0() { // from class: com.byd.lite.ui.ac.SchedulePageKt.7
@@ -4318,10 +4318,10 @@ public final class SchedulePageKt {
             composerStartRestartGroup.endReplaceGroup();
             BackHandlerKt.BackHandler(z, (Function0) objRememberedValue9, composerStartRestartGroup, 48, 0);
             final AcItem acItemSchedulePage$lambda$33 = SchedulePage$lambda$33(mutableState4);
-            composerStartRestartGroup.startReplaceGroup(1886037520);
+            composerStartRestartGroup.startReplaceGroup(1886037616);
             if (acItemSchedulePage$lambda$33 != null) {
                 boolean z2 = SchedulePage$lambda$30(mutableIntState) == 0;
-                composerStartRestartGroup.startReplaceGroup(1886040184);
+                composerStartRestartGroup.startReplaceGroup(1886040280);
                 Object objRememberedValue10 = composerStartRestartGroup.rememberedValue();
                 if (objRememberedValue10 == Composer.INSTANCE.getEmpty()) {
                     objRememberedValue10 = new Function1() { // from class: com.byd.lite.ui.ac.SchedulePageKt.8
@@ -4334,7 +4334,7 @@ public final class SchedulePageKt {
                 }
                 Function1 function1 = (Function1) objRememberedValue10;
                 composerStartRestartGroup.endReplaceGroup();
-                composerStartRestartGroup.startReplaceGroup(1886041528);
+                composerStartRestartGroup.startReplaceGroup(1886041624);
                 boolean zChangedInstance = composerStartRestartGroup.changedInstance(context);
                 Object objRememberedValue11 = composerStartRestartGroup.rememberedValue();
                 if (zChangedInstance || objRememberedValue11 == Composer.INSTANCE.getEmpty()) {
@@ -4348,7 +4348,7 @@ public final class SchedulePageKt {
                 }
                 Function3 function3 = (Function3) objRememberedValue11;
                 composerStartRestartGroup.endReplaceGroup();
-                composerStartRestartGroup.startReplaceGroup(1886043829);
+                composerStartRestartGroup.startReplaceGroup(1886043925);
                 Object objRememberedValue12 = composerStartRestartGroup.rememberedValue();
                 if (objRememberedValue12 == Composer.INSTANCE.getEmpty()) {
                     objRememberedValue12 = new Function0() { // from class: com.byd.lite.ui.ac.SchedulePageKt.10
@@ -4361,7 +4361,7 @@ public final class SchedulePageKt {
                 }
                 Function0 function0 = (Function0) objRememberedValue12;
                 composerStartRestartGroup.endReplaceGroup();
-                composerStartRestartGroup.startReplaceGroup(1886047612);
+                composerStartRestartGroup.startReplaceGroup(1886047708);
                 boolean zChangedInstance2 = composerStartRestartGroup.changedInstance(acItemSchedulePage$lambda$33) | composerStartRestartGroup.changedInstance(context);
                 Object objRememberedValue13 = composerStartRestartGroup.rememberedValue();
                 if (zChangedInstance2 || objRememberedValue13 == Composer.INSTANCE.getEmpty()) {
@@ -4380,7 +4380,7 @@ public final class SchedulePageKt {
                 }
                 Function0 function4 = (Function0) objRememberedValue13;
                 composerStartRestartGroup.endReplaceGroup();
-                composerStartRestartGroup.startReplaceGroup(1886071031);
+                composerStartRestartGroup.startReplaceGroup(1886071127);
                 boolean zChangedInstance3 = composerStartRestartGroup.changedInstance(context) | composerStartRestartGroup.changedInstance(acItemSchedulePage$lambda$33);
                 Object objRememberedValue14 = composerStartRestartGroup.rememberedValue();
                 if (zChangedInstance3 || objRememberedValue14 == Composer.INSTANCE.getEmpty()) {
@@ -4416,10 +4416,10 @@ public final class SchedulePageKt {
             final MutableState mutableState9 = mutableState4;
             final MutableIntState mutableIntState3 = mutableIntState;
             composerStartRestartGroup.endReplaceGroup();
-            composerStartRestartGroup.startReplaceGroup(1886079713);
+            composerStartRestartGroup.startReplaceGroup(1886079809);
             if (SchedulePage$lambda$36(mutableState5)) {
                 RemoteAcDefaults remoteAcDefaultsSchedulePage$lambda$27 = SchedulePage$lambda$27(mutableState3);
-                composerStartRestartGroup.startReplaceGroup(1886082720);
+                composerStartRestartGroup.startReplaceGroup(1886082816);
                 boolean zChangedInstance4 = composerStartRestartGroup.changedInstance(context);
                 Object objRememberedValue15 = composerStartRestartGroup.rememberedValue();
                 if (zChangedInstance4 || objRememberedValue15 == Composer.INSTANCE.getEmpty()) {
@@ -4531,7 +4531,7 @@ public final class SchedulePageKt {
             ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
             ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
             ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-            composerStartRestartGroup.startReplaceGroup(-1174318758);
+            composerStartRestartGroup.startReplaceGroup(-1174318662);
             if (SchedulePage$lambda$24(mutableState2).isEmpty()) {
                 i3 = 48;
                 r3 = 1;
@@ -4542,11 +4542,11 @@ public final class SchedulePageKt {
             }
             composerStartRestartGroup.endReplaceGroup();
             long jCurrentTimeMillis = System.currentTimeMillis();
-            composerStartRestartGroup.startReplaceGroup(-1174302580);
+            composerStartRestartGroup.startReplaceGroup(-1174302546);
             for (final AcItem acItem : SchedulePage$lambda$24(mutableState2)) {
                 List<Integer> listPointsOf = pointsOf(acItem);
                 Modifier.Companion companion = Modifier.INSTANCE;
-                composerStartRestartGroup.startReplaceGroup(-1706056303);
+                composerStartRestartGroup.startReplaceGroup(-1706056207);
                 boolean zChangedInstance5 = composerStartRestartGroup.changedInstance(acItem);
                 Object objRememberedValue16 = composerStartRestartGroup.rememberedValue();
                 if (zChangedInstance5 || objRememberedValue16 == Composer.INSTANCE.getEmpty()) {
@@ -4569,7 +4569,7 @@ public final class SchedulePageKt {
             final MutableIntState mutableIntState4 = mutableIntState3;
             final MutableState mutableState10 = mutableState9;
             composerStartRestartGroup.endReplaceGroup();
-            composerStartRestartGroup.startReplaceGroup(-1174214329);
+            composerStartRestartGroup.startReplaceGroup(-1174216217);
             Object objRememberedValue17 = composerStartRestartGroup.rememberedValue();
             if (objRememberedValue17 == Composer.INSTANCE.getEmpty()) {
                 objRememberedValue17 = new Function0() { // from class: com.byd.lite.ui.ac.SchedulePageKt.4
@@ -4584,7 +4584,7 @@ public final class SchedulePageKt {
             ButtonKt.m10353ButtoneZJyerg((Function0) objRememberedValue17, SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, r3, null), false, 0.0f, 0.0f, 0.0f, null, PaddingKt.m1042PaddingValuesYgX7TsA(Dp.m8157constructorimpl(4.0f), Dp.m8157constructorimpl(12.0f)), null, null, ComposableSingletons$SchedulePageKt.INSTANCE.m8609getLambda2$main(), composerStartRestartGroup, 12582966, 6, 892);
             composerStartRestartGroup = composerStartRestartGroup;
             Modifier.Companion companion2 = Modifier.INSTANCE;
-            composerStartRestartGroup.startReplaceGroup(-1174187168);
+            composerStartRestartGroup.startReplaceGroup(-1174189056);
             Object objRememberedValue18 = composerStartRestartGroup.rememberedValue();
             if (objRememberedValue18 == Composer.INSTANCE.getEmpty()) {
                 objRememberedValue18 = new Function0() { // from class: com.byd.lite.ui.ac.SchedulePageKt.5
@@ -4607,7 +4607,7 @@ public final class SchedulePageKt {
                     Intrinsics.checkNotNullParameter(SectionCard, "$this$SectionCard");
                     if ((i5 & 17) != 16 || !composer2.getSkipping()) {
                         if (ComposerKt.isTraceInProgress()) {
-                            ComposerKt.traceEventStart(13999519, i5, -1, "com.byd.lite.ui.ac.SchedulePage.<anonymous>.<anonymous> (SchedulePage.kt:479)");
+                            ComposerKt.traceEventStart(13999519, i5, -1, "com.byd.lite.ui.ac.SchedulePage.<anonymous>.<anonymous> (SchedulePage.kt:478)");
                         }
                         Modifier modifierM1050paddingVpY3zN4$default = PaddingKt.m1050paddingVpY3zN4$default(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), 0.0f, Dp.m8157constructorimpl(4.0f), 1, null);
                         Alignment.Vertical centerVertically = Alignment.INSTANCE.getCenterVertically();
@@ -4670,7 +4670,7 @@ public final class SchedulePageKt {
                         ColumnScopeInstance columnScopeInstance3 = ColumnScopeInstance.INSTANCE;
                         SchedulePageKt.m8612Label8V94_ZQ("远程开空调默认参数", MiuixTheme.INSTANCE.getColorScheme(composer2, 0).m11031getOnBackground0d7_KjU(), 15, true, null, composer2, 3462, 16);
                         SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(3.0f)), composer2, 6);
-                        SchedulePageKt.m8612Label8V94_ZQ(SchedulePageKt.SchedulePage$lambda$27(mutableState11).getTempC() + "°C · " + SchedulePageKt.SchedulePage$lambda$27(mutableState11).getDurationMin() + " 分钟 · " + SchedulePageKt.cycleLabel(SchedulePageKt.SchedulePage$lambda$27(mutableState11).getCycleMode()), MiuixTheme.INSTANCE.getColorScheme(composer2, 0).m11032getOnBackgroundVariant0d7_KjU(), 13, false, null, composer2, 384, 24);
+                        SchedulePageKt.m8612Label8V94_ZQ(SchedulePageKt.SchedulePage$lambda$27(mutableState11).getDurationMin() + " 分钟 · " + SchedulePageKt.cycleLabel(SchedulePageKt.SchedulePage$lambda$27(mutableState11).getCycleMode()), MiuixTheme.INSTANCE.getColorScheme(composer2, 0).m11032getOnBackgroundVariant0d7_KjU(), 13, false, null, composer2, 384, 24);
                         ComposerKt.sourceInformationMarkerEnd(composer2);
                         composer2.endNode();
                         ComposerKt.sourceInformationMarkerEnd(composer2);
@@ -4943,7 +4943,7 @@ public final class SchedulePageKt {
         }
         if ((599187 & i2) != 599186 || !composerStartRestartGroup.getSkipping()) {
             if (ComposerKt.isTraceInProgress()) {
-                ComposerKt.traceEventStart(-1685876666, i2, -1, "com.byd.lite.ui.ac.EditView (SchedulePage.kt:556)");
+                ComposerKt.traceEventStart(-1685876666, i2, -1, "com.byd.lite.ui.ac.EditView (SchedulePage.kt:554)");
             }
             List<Integer> listPointsOf = pointsOf(acItem);
             Modifier modifierM1051paddingqDBjuR0 = PaddingKt.m1051paddingqDBjuR0(ScrollKt.verticalScroll$default(SizeKt.fillMaxSize$default(Modifier.INSTANCE, 0.0f, 1, null), ScrollKt.rememberScrollState(0, composerStartRestartGroup, 0, 1), false, null, false, 14, null), Dp.m8157constructorimpl(14.0f), Dp.m8157constructorimpl(14.0f), Dp.m8157constructorimpl(14.0f), Dp.m8157constructorimpl(24.0f));
@@ -4992,14 +4992,14 @@ public final class SchedulePageKt {
             ComponentsKt.SectionCard(null, ComposableLambdaKt.rememberComposableLambda(2011036919, true, new SchedulePageKt$EditView$1$1(acItem, function1), composerStartRestartGroup, 54), composerStartRestartGroup, 48, 1);
             ComponentsKt.SectionCard(null, ComposableLambdaKt.rememberComposableLambda(718312032, true, new SchedulePageKt$EditView$1$2(listPointsOf, function3, function1, acItem), composerStartRestartGroup, 54), composerStartRestartGroup, 48, 1);
             ComponentsKt.SectionCard(null, ComposableLambdaKt.rememberComposableLambda(954481855, true, new SchedulePageKt$EditView$1$3(acItem, function1), composerStartRestartGroup, 54), composerStartRestartGroup, 48, 1);
-            composerStartRestartGroup.startReplaceGroup(1722154920);
+            composerStartRestartGroup.startReplaceGroup(1722150540);
             if (Intrinsics.areEqual(acItem.getAction(), AcScheduleEngine.ACTION_AC_ON)) {
                 ComponentsKt.SectionCard(null, ComposableLambdaKt.rememberComposableLambda(-1661078084, true, new SchedulePageKt$EditView$1$4(acItem, function1), composerStartRestartGroup, 54), composerStartRestartGroup, 48, 1);
             }
             composerStartRestartGroup.endReplaceGroup();
             ButtonKt.m10353ButtoneZJyerg(function5, SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), false, 0.0f, 0.0f, 0.0f, null, PaddingKt.m1042PaddingValuesYgX7TsA(Dp.m8157constructorimpl(4.0f), Dp.m8157constructorimpl(14.0f)), null, null, ComposableSingletons$SchedulePageKt.INSTANCE.m8610getLambda3$main(), composerStartRestartGroup, ((i3 >> 15) & 14) | 12582960, 6, 892);
             Modifier modifierClip = ClipKt.clip(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(12.0f)));
-            composerStartRestartGroup.startReplaceGroup(1722211872);
+            composerStartRestartGroup.startReplaceGroup(1722184800);
             boolean z2 = (i3 & 57344) == 16384;
             Object objRememberedValue = composerStartRestartGroup.rememberedValue();
             if (z2 || objRememberedValue == Composer.INSTANCE.getEmpty()) {
@@ -5089,7 +5089,7 @@ public final class SchedulePageKt {
         }
         if ((i2 & 19) != 18 || !composerStartRestartGroup.getSkipping()) {
             if (ComposerKt.isTraceInProgress()) {
-                ComposerKt.traceEventStart(1561366648, i2, -1, "com.byd.lite.ui.ac.DefaultsView (SchedulePage.kt:733)");
+                ComposerKt.traceEventStart(1561366648, i2, -1, "com.byd.lite.ui.ac.DefaultsView (SchedulePage.kt:718)");
             }
             Modifier modifierM1051paddingqDBjuR0 = PaddingKt.m1051paddingqDBjuR0(ScrollKt.verticalScroll$default(SizeKt.fillMaxSize$default(Modifier.INSTANCE, 0.0f, 1, null), ScrollKt.rememberScrollState(0, composerStartRestartGroup, 0, 1), false, null, false, 14, null), Dp.m8157constructorimpl(14.0f), Dp.m8157constructorimpl(14.0f), Dp.m8157constructorimpl(14.0f), Dp.m8157constructorimpl(24.0f));
             Arrangement.HorizontalOrVertical horizontalOrVerticalM740spacedBy0680j_4 = Arrangement.INSTANCE.m740spacedBy0680j_4(Dp.m8157constructorimpl(12.0f));

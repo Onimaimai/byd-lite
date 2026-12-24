@@ -65,7 +65,7 @@ public final class ComposableSingletons$SchedulePageKt {
                 return;
             }
             if (ComposerKt.isTraceInProgress()) {
-                ComposerKt.traceEventStart(1799701514, i, -1, "com.byd.lite.ui.ac.ComposableSingletons$SchedulePageKt.lambda-2.<anonymous> (SchedulePage.kt:475)");
+                ComposerKt.traceEventStart(1799701514, i, -1, "com.byd.lite.ui.ac.ComposableSingletons$SchedulePageKt.lambda-2.<anonymous> (SchedulePage.kt:474)");
             }
             TextKt.m10796TextNvy7gAk("＋ 新建预约", null, 0L, null, TextUnitKt.getSp(15), null, null, null, 0L, null, null, 0L, 1, false, 0, 0, null, null, composer, 24582, 3456, 249838);
             if (ComposerKt.isTraceInProgress()) {
@@ -89,7 +89,7 @@ public final class ComposableSingletons$SchedulePageKt {
                 return;
             }
             if (ComposerKt.isTraceInProgress()) {
-                ComposerKt.traceEventStart(-1358251806, i, -1, "com.byd.lite.ui.ac.ComposableSingletons$SchedulePageKt.lambda-3.<anonymous> (SchedulePage.kt:712)");
+                ComposerKt.traceEventStart(-1358251806, i, -1, "com.byd.lite.ui.ac.ComposableSingletons$SchedulePageKt.lambda-3.<anonymous> (SchedulePage.kt:697)");
             }
             TextKt.m10796TextNvy7gAk("保存", null, 0L, null, TextUnitKt.getSp(16), null, null, null, 0L, null, null, 0L, 1, false, 0, 0, null, null, composer, 24582, 3456, 249838);
             if (ComposerKt.isTraceInProgress()) {

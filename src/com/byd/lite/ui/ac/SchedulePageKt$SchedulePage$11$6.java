@@ -58,10 +58,10 @@ final class SchedulePageKt$SchedulePage$11$6 implements Function3<ColumnScope, C
         Intrinsics.checkNotNullParameter(SectionCard, "$this$SectionCard");
         if ((i & 17) != 16 || !composer.getSkipping()) {
             if (ComposerKt.isTraceInProgress()) {
-                ComposerKt.traceEventStart(1022959240, i, -1, "com.byd.lite.ui.ac.SchedulePage.<anonymous>.<anonymous> (SchedulePage.kt:501)");
+                ComposerKt.traceEventStart(1022959240, i, -1, "com.byd.lite.ui.ac.SchedulePage.<anonymous>.<anonymous> (SchedulePage.kt:499)");
             }
             Modifier modifierFillMaxWidth$default = SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null);
-            composer.startReplaceGroup(-1705911000);
+            composer.startReplaceGroup(-1705914648);
             final MutableState<Boolean> mutableState = this.$diagExpanded$delegate;
             Object objRememberedValue = composer.rememberedValue();
             if (objRememberedValue == Composer.INSTANCE.getEmpty()) {
@@ -114,7 +114,7 @@ final class SchedulePageKt$SchedulePage$11$6 implements Function3<ColumnScope, C
             if (SchedulePageKt.SchedulePage$lambda$39(this.$diagExpanded$delegate)) {
                 SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(6.0f)), composer, 6);
                 int iSchedulePage$lambda$42 = SchedulePageKt.SchedulePage$lambda$42(this.$diagRefresh$delegate);
-                composer.startReplaceGroup(-1705889136);
+                composer.startReplaceGroup(-1705892784);
                 boolean zChanged = composer.changed(iSchedulePage$lambda$42);
                 Context context = this.$ctx;
                 Object objRememberedValue2 = composer.rememberedValue();
@@ -131,14 +131,14 @@ final class SchedulePageKt$SchedulePage$11$6 implements Function3<ColumnScope, C
                 String string3 = sharedPreferences.getString("last_result", "—");
                 ComponentsKt.m8624InfoRowfWhpE4E("上次结果", string3 == null ? "—" : string3, null, 0L, null, false, composer, 6, 60);
                 String string4 = sharedPreferences.getString("last_finish_at", null);
-                composer.startReplaceGroup(-1705874820);
+                composer.startReplaceGroup(-1705878468);
                 String str = string4;
                 if (str != null && str.length() != 0) {
                     ComponentsKt.m8624InfoRowfWhpE4E("完成时间", string4, null, 0L, null, false, composer, 6, 60);
                 }
                 composer.endReplaceGroup();
                 String string5 = sharedPreferences.getString("last_error", null);
-                composer.startReplaceGroup(-1705870666);
+                composer.startReplaceGroup(-1705874314);
                 String str2 = string5;
                 if (str2 != null && str2.length() != 0) {
                     ComponentsKt.m8624InfoRowfWhpE4E("上次异常", string5, null, 0L, null, false, composer, 6, 60);

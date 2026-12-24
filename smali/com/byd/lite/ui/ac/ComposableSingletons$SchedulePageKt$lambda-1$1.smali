@@ -29,7 +29,7 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/SourceDebugExtension;
-    value = "SMAP\nSchedulePage.kt\nKotlin\n*S Kotlin\n*F\n+ 1 SchedulePage.kt\ncom/byd/lite/ui/ac/ComposableSingletons$SchedulePageKt$lambda-1$1\n+ 2 Dp.kt\nandroidx/compose/ui/unit/DpKt\n*L\n1#1,780:1\n149#2:781\n*S KotlinDebug\n*F\n+ 1 SchedulePage.kt\ncom/byd/lite/ui/ac/ComposableSingletons$SchedulePageKt$lambda-1$1\n*L\n384#1:781\n*E\n"
+    value = "SMAP\nSchedulePage.kt\nKotlin\n*S Kotlin\n*F\n+ 1 SchedulePage.kt\ncom/byd/lite/ui/ac/ComposableSingletons$SchedulePageKt$lambda-1$1\n+ 2 Dp.kt\nandroidx/compose/ui/unit/DpKt\n*L\n1#1,752:1\n149#2:753\n*S KotlinDebug\n*F\n+ 1 SchedulePage.kt\ncom/byd/lite/ui/ac/ComposableSingletons$SchedulePageKt$lambda-1$1\n*L\n384#1:753\n*E\n"
 .end annotation
 
 .annotation runtime Lkotlin/Metadata;
@@ -173,7 +173,7 @@
 
     const/high16 v1, 0x40800000    # 4.0f
 
-    .line 781
+    .line 753
     invoke-static {v1}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
 
     move-result v1

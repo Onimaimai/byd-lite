@@ -40,32 +40,6 @@ android {
         compose = true
     }
 
-    buildTypes {
-        release {
-            // 2.0 首发不启用代码压缩，保证与 v1.x 行为一致；后续版本再评估
-            isMinifyEnabled = false
-            isShrinkResources = false
-            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
-        }
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    packaging {
-        resources {
-            excludes += setOf(
-                "META-INF/LICENSE*",
-                "META-INF/*.version",
-                "kotlin-tooling-metadata.json",
-                "META-INF/AL2.0",
-                "META-INF/LGPL2.1",
-            )
-        }
-    }
-
     signingConfigs {
         if (signingProps.isNotEmpty()) {
             create("release") {
@@ -92,6 +66,32 @@ android {
                     enableV4Signing = true
                 }
             }
+        }
+    }
+
+    buildTypes {
+        release {
+            // 2.0 首发不启用代码压缩，保证与 v1.x 行为一致；后续版本再评估
+            isMinifyEnabled = false
+            isShrinkResources = false
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    packaging {
+        resources {
+            excludes += setOf(
+                "META-INF/LICENSE*",
+                "META-INF/*.version",
+                "kotlin-tooling-metadata.json",
+                "META-INF/AL2.0",
+                "META-INF/LGPL2.1",
+            )
         }
     }
 }

@@ -161,13 +161,13 @@ public final class CarController {
     /* JADX INFO: compiled from: CarController.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 560)
     @DebugMetadata(c = "com.byd.lite.data.CarController", f = "CarController.kt", i = {0, 0}, l = {177}, m = "testCloud", n = {"src", "before"}, nl = {178}, s = {"L$0", "J$0"}, v = 2)
-    static final class C03311 extends ContinuationImpl {
+    static final class C03331 extends ContinuationImpl {
         long J$0;
         Object L$0;
         int label;
         /* synthetic */ Object result;
 
-        C03311(Continuation<? super C03311> continuation) {
+        C03331(Continuation<? super C03331> continuation) {
             super(continuation);
         }
 
@@ -278,7 +278,7 @@ public final class CarController {
             CloudConfigStore.INSTANCE.setMode(context, mode2);
         }
         CoroutineScope coroutineScope = scope;
-        collectJob = BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, null, new C03301(mockCarDataSource, context, null), 3, null);
+        collectJob = BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, null, new C03321(mockCarDataSource, context, null), 3, null);
         if (mode2 == SourceMode.Cloud) {
             BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, null, new AnonymousClass2(mockCarDataSource, null), 3, null);
         }
@@ -289,13 +289,13 @@ public final class CarController {
     /* JADX INFO: compiled from: CarController.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 1328)
     @DebugMetadata(c = "com.byd.lite.data.CarController$switchSource$1", f = "CarController.kt", i = {}, l = {75}, m = "invokeSuspend", n = {}, nl = {-1}, s = {}, v = 2)
-    static final class C03301 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    static final class C03321 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
         final /* synthetic */ Context $app;
         final /* synthetic */ CarDataSource $src;
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C03301(CarDataSource carDataSource, Context context, Continuation<? super C03301> continuation) {
+        C03321(CarDataSource carDataSource, Context context, Continuation<? super C03321> continuation) {
             super(2, continuation);
             this.$src = carDataSource;
             this.$app = context;
@@ -303,12 +303,12 @@ public final class CarController {
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
-            return new C03301(this.$src, this.$app, continuation);
+            return new C03321(this.$src, this.$app, continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
-            return ((C03301) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C03321) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -411,7 +411,7 @@ public final class CarController {
         if (_mode.getValue() == SourceMode.Cloud && config.getPollEnabled() && foreground) {
             Job job = pollJob;
             if (job == null || !job.isActive()) {
-                pollJob = BuildersKt__Builders_commonKt.launch$default(scope, null, null, new C03321(((long) RangesKt.coerceIn(config.getPollIntervalSec(), 1, 3600)) * 1000, null), 3, null);
+                pollJob = BuildersKt__Builders_commonKt.launch$default(scope, null, null, new C03341(((long) RangesKt.coerceIn(config.getPollIntervalSec(), 1, 3600)) * 1000, null), 3, null);
                 return;
             }
             return;
@@ -427,28 +427,28 @@ public final class CarController {
     /* JADX INFO: compiled from: CarController.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 1328)
     @DebugMetadata(c = "com.byd.lite.data.CarController$updatePolling$1", f = "CarController.kt", i = {0, 1, 1}, l = {LocationRequestCompat.QUALITY_LOW_POWER, 105}, m = "invokeSuspend", n = {"$this$launch", "$this$launch", "$this$invokeSuspend_u24lambda_u240"}, nl = {105, 105}, s = {"L$0", "L$0", "L$1"}, v = 2)
-    static final class C03321 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    static final class C03341 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
         final /* synthetic */ long $interval;
         private /* synthetic */ Object L$0;
         Object L$1;
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C03321(long j, Continuation<? super C03321> continuation) {
+        C03341(long j, Continuation<? super C03341> continuation) {
             super(2, continuation);
             this.$interval = j;
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
-            C03321 c03321 = new C03321(this.$interval, continuation);
-            c03321.L$0 = obj;
-            return c03321;
+            C03341 c03341 = new C03341(this.$interval, continuation);
+            c03341.L$0 = obj;
+            return c03341;
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
-            return ((C03321) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C03341) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         /* JADX WARN: Code duplicated, block: B:18:0x003e  */
@@ -528,15 +528,15 @@ public final class CarController {
             L6a:
                 r9 = r3
             L6b:
-                kotlin.Result.m8649constructorimpl(r9)     // Catch: java.lang.Throwable -> L1b
+                kotlin.Result.m8661constructorimpl(r9)     // Catch: java.lang.Throwable -> L1b
                 goto L2c
             L6f:
                 kotlin.Result$Companion r2 = kotlin.Result.INSTANCE
                 java.lang.Object r9 = kotlin.ResultKt.createFailure(r9)
-                kotlin.Result.m8649constructorimpl(r9)
+                kotlin.Result.m8661constructorimpl(r9)
                 goto L2c
             */
-            throw new UnsupportedOperationException("Method not decompiled: com.byd.lite.data.CarController.C03321.invokeSuspend(java.lang.Object):java.lang.Object");
+            throw new UnsupportedOperationException("Method not decompiled: com.byd.lite.data.CarController.C03341.invokeSuspend(java.lang.Object):java.lang.Object");
         }
     }
 
@@ -569,7 +569,7 @@ public final class CarController {
     /* JADX WARN: Code restructure failed: missing block: B:78:0x025f, code lost:
     
         r2 = kotlin.Result.INSTANCE;
-        kotlin.Result.m8649constructorimpl(kotlin.ResultKt.createFailure(r0));
+        kotlin.Result.m8661constructorimpl(kotlin.ResultKt.createFailure(r0));
      */
     /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:73:0x0254 -> B:74:0x0256). Please report as a decompilation issue!!! */
     /*
@@ -725,22 +725,22 @@ public final class CarController {
 
     /* JADX WARN: Code duplicated, block: B:7:0x0014  */
     public final Object testCloud(Continuation<? super String> continuation) {
-        C03311 c03311;
+        C03331 c03331;
         CarDataSource carDataSource;
         long j;
-        if (continuation instanceof C03311) {
-            c03311 = (C03311) continuation;
-            if ((c03311.label & Integer.MIN_VALUE) != 0) {
-                c03311.label -= Integer.MIN_VALUE;
+        if (continuation instanceof C03331) {
+            c03331 = (C03331) continuation;
+            if ((c03331.label & Integer.MIN_VALUE) != 0) {
+                c03331.label -= Integer.MIN_VALUE;
             } else {
-                c03311 = new C03311(continuation);
+                c03331 = new C03331(continuation);
             }
         } else {
-            c03311 = new C03311(continuation);
+            c03331 = new C03331(continuation);
         }
-        Object obj = c03311.result;
+        Object obj = c03331.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i = c03311.label;
+        int i = c03331.label;
         if (i == 0) {
             ResultKt.throwOnFailure(obj);
             CarDataSource carDataSource2 = source;
@@ -749,10 +749,10 @@ public final class CarController {
             }
             CloudCarDataSource cloudCarDataSource = (CloudCarDataSource) carDataSource2;
             long updatedAt = cloudCarDataSource.getState().getValue().getUpdatedAt();
-            c03311.L$0 = carDataSource2;
-            c03311.J$0 = updatedAt;
-            c03311.label = 1;
-            if (cloudCarDataSource.refresh(c03311) == coroutine_suspended) {
+            c03331.L$0 = carDataSource2;
+            c03331.J$0 = updatedAt;
+            c03331.label = 1;
+            if (cloudCarDataSource.refresh(c03331) == coroutine_suspended) {
                 return coroutine_suspended;
             }
             carDataSource = carDataSource2;
@@ -761,8 +761,8 @@ public final class CarController {
             if (i != 1) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
-            j = c03311.J$0;
-            carDataSource = (CarDataSource) c03311.L$0;
+            j = c03331.J$0;
+            carDataSource = (CarDataSource) c03331.L$0;
             ResultKt.throwOnFailure(obj);
         }
         CloudCarDataSource cloudCarDataSource2 = (CloudCarDataSource) carDataSource;
@@ -831,7 +831,7 @@ public final class CarController {
     }
 
     private final Object parseOrRaw(String text) {
-        Object objM8649constructorimpl;
+        Object objM8661constructorimpl;
         String string = StringsKt.trim((CharSequence) text).toString();
         if (string.length() == 0) {
             Object NULL = JSONObject.NULL;
@@ -841,12 +841,12 @@ public final class CarController {
         try {
             Result.Companion companion = Result.INSTANCE;
             CarController carController = this;
-            objM8649constructorimpl = Result.m8649constructorimpl(StringsKt.startsWith$default(string, "[", false, 2, (Object) null) ? new JSONArray(string) : new JSONObject(string));
+            objM8661constructorimpl = Result.m8661constructorimpl(StringsKt.startsWith$default(string, "[", false, 2, (Object) null) ? new JSONArray(string) : new JSONObject(string));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.INSTANCE;
-            objM8649constructorimpl = Result.m8649constructorimpl(ResultKt.createFailure(th));
+            objM8661constructorimpl = Result.m8661constructorimpl(ResultKt.createFailure(th));
         }
-        return Result.m8652exceptionOrNullimpl(objM8649constructorimpl) == null ? objM8649constructorimpl : text;
+        return Result.m8664exceptionOrNullimpl(objM8661constructorimpl) == null ? objM8661constructorimpl : text;
     }
 
     private final JSONObject snapshotJson(VehicleState s) throws JSONException {

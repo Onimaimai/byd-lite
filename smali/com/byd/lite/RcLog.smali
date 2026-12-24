@@ -5,7 +5,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -13,7 +13,7 @@
 .end method
 
 .method public static log(Ljava/lang/String;)V
-    .locals 3
+    .registers 4
 
     :try_start_0
     new-instance v0, Ljava/io/FileOutputStream;

@@ -23,7 +23,7 @@ public final class SnapshotStore {
     }
 
     public final VehicleState load(Context context) {
-        Object objM8649constructorimpl;
+        Object objM8661constructorimpl;
         Intrinsics.checkNotNullParameter(context, "context");
         String string = prefs(context).getString(KEY, null);
         if (string == null) {
@@ -32,12 +32,12 @@ public final class SnapshotStore {
         try {
             Result.Companion companion = Result.INSTANCE;
             SnapshotStore snapshotStore = this;
-            objM8649constructorimpl = Result.m8649constructorimpl(decode(new JSONObject(string)));
+            objM8661constructorimpl = Result.m8661constructorimpl(decode(new JSONObject(string)));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.INSTANCE;
-            objM8649constructorimpl = Result.m8649constructorimpl(ResultKt.createFailure(th));
+            objM8661constructorimpl = Result.m8661constructorimpl(ResultKt.createFailure(th));
         }
-        return (VehicleState) (Result.m8655isFailureimpl(objM8649constructorimpl) ? null : objM8649constructorimpl);
+        return (VehicleState) (Result.m8667isFailureimpl(objM8661constructorimpl) ? null : objM8661constructorimpl);
     }
 
     public final void save(Context context, VehicleState state) {

@@ -30,12 +30,16 @@
 
 .field public static tv_range:I = 0x7f05007b
 
+.field public static tv_refresh_time:I = 0x7f050084
+
 .field public static tv_status:I = 0x7f05007c
+
+.field public static widget_root:I = 0x7f050085
 
 
 # direct methods
 .method private constructor <init>()V
-    .locals 0
+    .registers 1
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 

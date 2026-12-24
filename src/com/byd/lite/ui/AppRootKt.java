@@ -25,7 +25,7 @@ import androidx.compose.ui.Modifier;
 import androidx.compose.ui.layout.MeasurePolicy;
 import androidx.compose.ui.node.ComposeUiNode;
 import com.byd.lite.data.cloud.CloudConfigStore;
-import com.byd.lite.ui.ac.ScheduleScreenKt;
+import com.byd.lite.ui.ac.SchedulePageKt;
 import com.byd.lite.ui.home.HomeScreenKt;
 import com.byd.lite.ui.settings.SettingsScreenKt;
 import kotlin.Metadata;
@@ -168,7 +168,7 @@ public final class AppRootKt {
             }, composerStartRestartGroup, 54);
             composer2 = composerStartRestartGroup;
             str3 = str4;
-            ScaffoldKt.m10603ScaffoldbzZsJEA(null, composableLambdaRememberComposableLambda, null, null, 0, null, 0, null, null, 0L, null, composableLambdaRememberComposableLambda2, composer2, 48, 48, 2045);
+            ScaffoldKt.m10615ScaffoldbzZsJEA(null, composableLambdaRememberComposableLambda, null, null, 0, null, 0, null, null, 0L, null, composableLambdaRememberComposableLambda2, composer2, 48, 48, 2045);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -221,7 +221,7 @@ public final class AppRootKt {
             if (subPageAppRoot$lambda$1 == null || (title = subPageAppRoot$lambda$1.getTitle()) == null) {
                 title = "首页";
             }
-            TopAppBarKt.m10814SmallTopAppBaroLyic2g(title, null, 0L, 0L, null, 0L, ComposableLambdaKt.rememberComposableLambda(-1774834068, true, new Function2() { // from class: com.byd.lite.ui.AppRootKt$$ExternalSyntheticLambda7
+            TopAppBarKt.m10826SmallTopAppBaroLyic2g(title, null, 0L, 0L, null, 0L, ComposableLambdaKt.rememberComposableLambda(-1774834068, true, new Function2() { // from class: com.byd.lite.ui.AppRootKt$$ExternalSyntheticLambda7
                 @Override // kotlin.jvm.functions.Function2
                 public final Object invoke(Object obj, Object obj2) {
                     return AppRootKt.AppRoot$lambda$8$0(mutableState, (Composer) obj, ((Integer) obj2).intValue());
@@ -263,7 +263,7 @@ public final class AppRootKt {
                     composer.updateRememberedValue(objRememberedValue);
                 }
                 ComposerKt.sourceInformationMarkerEnd(composer);
-                ButtonKt.m10342TextButton6BC80vA("返回", (Function0) objRememberedValue, null, false, 0.0f, 0.0f, 0.0f, null, null, null, null, composer, 54, 0, 2044);
+                ButtonKt.m10354TextButton6BC80vA("返回", (Function0) objRememberedValue, null, false, 0.0f, 0.0f, 0.0f, null, null, null, null, composer, 54, 0, 2044);
                 composer.endReplaceGroup();
             } else {
                 composer.startReplaceGroup(1260796182);
@@ -278,6 +278,9 @@ public final class AppRootKt {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final Unit AppRoot$lambda$8$0$0$0(MutableState mutableState) {
+        if (AppBack.handle()) {
+            return Unit.INSTANCE;
+        }
         mutableState.setValue(null);
         return Unit.INSTANCE;
     }
@@ -307,7 +310,7 @@ public final class AppRootKt {
                     composer.updateRememberedValue(objRememberedValue);
                 }
                 ComposerKt.sourceInformationMarkerEnd(composer);
-                IconButtonKt.m10492IconButton0xlP5wg((Function0) objRememberedValue, null, false, false, 0L, 0.0f, 0.0f, 0.0f, ComposableSingletons$AppRootKt.INSTANCE.m8596getLambda$1541677766$app(), composer, 100663302, 254);
+                IconButtonKt.m10504IconButton0xlP5wg((Function0) objRememberedValue, null, false, false, 0L, 0.0f, 0.0f, 0.0f, ComposableSingletons$AppRootKt.INSTANCE.m8603getLambda$1541677766$app(), composer, 100663302, 254);
                 composer.endReplaceGroup();
             } else {
                 composer.startReplaceGroup(1125720685);
@@ -385,7 +388,7 @@ public final class AppRootKt {
             } else if (i2 == 1) {
                 composer.startReplaceGroup(1746735651);
                 ComposerKt.sourceInformation(composer, "69@2582L16");
-                ScheduleScreenKt.ScheduleScreen(composer, 0);
+                SchedulePageKt.SchedulePage(composer, 0);
                 composer.endReplaceGroup();
             } else {
                 if (i2 != 2) {

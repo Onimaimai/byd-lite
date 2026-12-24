@@ -50,7 +50,7 @@ final class RemoteImageKt$RemoteImage$1$1$img$1 extends SuspendLambda implements
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
-        Object objM8649constructorimpl;
+        Object objM8661constructorimpl;
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label != 0) {
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -69,7 +69,7 @@ final class RemoteImageKt$RemoteImage$1$1$img$1 extends SuspendLambda implements
             try {
                 Bitmap bitmapDecodeStream = BitmapFactory.decodeStream(inputStream);
                 CloseableKt.closeFinally(inputStream, null);
-                objM8649constructorimpl = Result.m8649constructorimpl(bitmapDecodeStream != null ? AndroidImageBitmap_androidKt.asImageBitmap(bitmapDecodeStream) : null);
+                objM8661constructorimpl = Result.m8661constructorimpl(bitmapDecodeStream != null ? AndroidImageBitmap_androidKt.asImageBitmap(bitmapDecodeStream) : null);
             } catch (Throwable th) {
                 try {
                     throw th;
@@ -80,11 +80,11 @@ final class RemoteImageKt$RemoteImage$1$1$img$1 extends SuspendLambda implements
             }
         } catch (Throwable th3) {
             Result.Companion companion2 = Result.INSTANCE;
-            objM8649constructorimpl = Result.m8649constructorimpl(ResultKt.createFailure(th3));
+            objM8661constructorimpl = Result.m8661constructorimpl(ResultKt.createFailure(th3));
         }
-        if (Result.m8655isFailureimpl(objM8649constructorimpl)) {
+        if (Result.m8667isFailureimpl(objM8661constructorimpl)) {
             return null;
         }
-        return objM8649constructorimpl;
+        return objM8661constructorimpl;
     }
 }

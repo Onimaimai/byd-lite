@@ -54,7 +54,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/byd/lite/BydLiteApp;)V
-    .locals 0
+    .registers 2
 
     iput-object p1, p0, Lcom/byd/lite/BydLiteApp$onCreate$2;->this$0:Lcom/byd/lite/BydLiteApp;
 
@@ -67,7 +67,7 @@
 
 # virtual methods
 .method public onActivityCreated(Landroid/app/Activity;Landroid/os/Bundle;)V
-    .locals 0
+    .registers 3
 
     const-string p0, "activity"
 
@@ -77,7 +77,7 @@
 .end method
 
 .method public onActivityDestroyed(Landroid/app/Activity;)V
-    .locals 0
+    .registers 2
 
     const-string p0, "activity"
 
@@ -87,7 +87,7 @@
 .end method
 
 .method public onActivityPaused(Landroid/app/Activity;)V
-    .locals 0
+    .registers 2
 
     const-string p0, "activity"
 
@@ -97,7 +97,7 @@
 .end method
 
 .method public onActivityResumed(Landroid/app/Activity;)V
-    .locals 0
+    .registers 2
 
     const-string p0, "activity"
 
@@ -107,7 +107,7 @@
 .end method
 
 .method public onActivitySaveInstanceState(Landroid/app/Activity;Landroid/os/Bundle;)V
-    .locals 0
+    .registers 3
 
     const-string p0, "activity"
 
@@ -121,7 +121,7 @@
 .end method
 
 .method public onActivityStarted(Landroid/app/Activity;)V
-    .locals 2
+    .registers 4
 
     const-string v0, "activity"
 
@@ -130,6 +130,7 @@
     .line 22
     iget-object p1, p0, Lcom/byd/lite/BydLiteApp$onCreate$2;->this$0:Lcom/byd/lite/BydLiteApp;
 
+    # getter for: Lcom/byd/lite/BydLiteApp;->startedActivities:I
     invoke-static {p1}, Lcom/byd/lite/BydLiteApp;->access$getStartedActivities$p(Lcom/byd/lite/BydLiteApp;)I
 
     move-result p1
@@ -145,22 +146,23 @@
     .line 23
     iget-object p0, p0, Lcom/byd/lite/BydLiteApp$onCreate$2;->this$0:Lcom/byd/lite/BydLiteApp;
 
+    # getter for: Lcom/byd/lite/BydLiteApp;->startedActivities:I
     invoke-static {p0}, Lcom/byd/lite/BydLiteApp;->access$getStartedActivities$p(Lcom/byd/lite/BydLiteApp;)I
 
     move-result p0
 
-    if-ne p0, v1, :cond_0
+    if-ne p0, v1, :cond_1f
 
     sget-object p0, Lcom/byd/lite/data/CarController;->INSTANCE:Lcom/byd/lite/data/CarController;
 
     invoke-virtual {p0, v1}, Lcom/byd/lite/data/CarController;->setForeground(Z)V
 
-    :cond_0
+    :cond_1f
     return-void
 .end method
 
 .method public onActivityStopped(Landroid/app/Activity;)V
-    .locals 2
+    .registers 4
 
     const-string v0, "activity"
 
@@ -169,6 +171,7 @@
     .line 27
     iget-object p1, p0, Lcom/byd/lite/BydLiteApp$onCreate$2;->this$0:Lcom/byd/lite/BydLiteApp;
 
+    # getter for: Lcom/byd/lite/BydLiteApp;->startedActivities:I
     invoke-static {p1}, Lcom/byd/lite/BydLiteApp;->access$getStartedActivities$p(Lcom/byd/lite/BydLiteApp;)I
 
     move-result v0
@@ -186,16 +189,17 @@
     .line 28
     iget-object p0, p0, Lcom/byd/lite/BydLiteApp$onCreate$2;->this$0:Lcom/byd/lite/BydLiteApp;
 
+    # getter for: Lcom/byd/lite/BydLiteApp;->startedActivities:I
     invoke-static {p0}, Lcom/byd/lite/BydLiteApp;->access$getStartedActivities$p(Lcom/byd/lite/BydLiteApp;)I
 
     move-result p0
 
-    if-nez p0, :cond_0
+    if-nez p0, :cond_22
 
     sget-object p0, Lcom/byd/lite/data/CarController;->INSTANCE:Lcom/byd/lite/data/CarController;
 
     invoke-virtual {p0, v1}, Lcom/byd/lite/data/CarController;->setForeground(Z)V
 
-    :cond_0
+    :cond_22
     return-void
 .end method

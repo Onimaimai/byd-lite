@@ -34,7 +34,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 3
+    .registers 3
 
     new-instance v0, Lcom/byd/lite/charge/ComposableSingletons$ChargeGuardEntryKt;
 
@@ -44,7 +44,7 @@
 
     const/4 v0, 0x0
 
-    .line 25
+    .line 37
     sget-object v1, Lcom/byd/lite/charge/ComposableSingletons$ChargeGuardEntryKt$lambda-1$1;->INSTANCE:Lcom/byd/lite/charge/ComposableSingletons$ChargeGuardEntryKt$lambda-1$1;
 
     const v2, -0x2a51c021
@@ -61,7 +61,7 @@
 .end method
 
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -71,7 +71,7 @@
 
 # virtual methods
 .method public final getLambda-1$main()Lkotlin/jvm/functions/Function3;
-    .locals 0
+    .registers 1
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()",

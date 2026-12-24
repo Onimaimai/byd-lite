@@ -5,7 +5,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     invoke-direct {p0}, Lcom/byd/lite/widget/BaseVehicleWidgetProvider;-><init>()V
 

@@ -17,7 +17,7 @@ public final class ComposableSingletons$ScheduleScreenKt {
     public static final ComposableSingletons$ScheduleScreenKt INSTANCE = new ComposableSingletons$ScheduleScreenKt();
 
     /* JADX INFO: renamed from: lambda$-207015500, reason: not valid java name */
-    private static Function3<RowScope, Composer, Integer, Unit> f52lambda$207015500 = ComposableLambdaKt.composableLambdaInstance(-207015500, false, new Function3() { // from class: com.byd.lite.ui.ac.ComposableSingletons$ScheduleScreenKt$$ExternalSyntheticLambda0
+    private static Function3<RowScope, Composer, Integer, Unit> f62lambda$207015500 = ComposableLambdaKt.composableLambdaInstance(-207015500, false, new Function3() { // from class: com.byd.lite.ui.ac.ComposableSingletons$ScheduleScreenKt$$ExternalSyntheticLambda0
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$ScheduleScreenKt.lambda__207015500$lambda$0((RowScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -25,8 +25,8 @@ public final class ComposableSingletons$ScheduleScreenKt {
     });
 
     /* JADX INFO: renamed from: getLambda$-207015500$app, reason: not valid java name */
-    public final Function3<RowScope, Composer, Integer, Unit> m8601getLambda$207015500$app() {
-        return f52lambda$207015500;
+    public final Function3<RowScope, Composer, Integer, Unit> m8611getLambda$207015500$app() {
+        return f62lambda$207015500;
     }
 
     static final Unit lambda__207015500$lambda$0(RowScope Button, Composer composer, int i) {
@@ -38,7 +38,7 @@ public final class ComposableSingletons$ScheduleScreenKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(-207015500, i, -1, "com.byd.lite.ui.ac.ComposableSingletons$ScheduleScreenKt.lambda$-207015500.<anonymous> (ScheduleScreen.kt:163)");
             }
-            TextKt.m10784TextNvy7gAk("保存预约", null, 0L, null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 6, 0, 262142);
+            TextKt.m10796TextNvy7gAk("保存预约", null, 0L, null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 6, 0, 262142);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }

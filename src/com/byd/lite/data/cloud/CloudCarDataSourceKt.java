@@ -5,8 +5,7 @@ import androidx.core.app.NotificationCompat;
 import com.byd.lite.data.ControlCommand;
 import com.byd.lite.data.DoorState;
 import com.byd.lite.data.VehicleState;
-import com.byd.lite.ui.ac.AcSchedule;
-import com.byd.lite.ui.ac.AcScheduleStore;
+import com.byd.lite.ui.ac.AcScheduleEngine;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -42,19 +41,11 @@ public final class CloudCarDataSourceKt {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final JSONObject controlParamsFor(ControlCommand controlCommand, Context context) throws JSONException {
-        if (WhenMappings.$EnumSwitchMapping$0[controlCommand.ordinal()] != 1) {
-            return null;
+    public static final JSONObject controlParamsFor(ControlCommand controlCommand, Context context) {
+        if (WhenMappings.$EnumSwitchMapping$0[controlCommand.ordinal()] == 1) {
+            return AcScheduleEngine.remoteAcParams(context);
         }
-        AcSchedule acScheduleLoad = AcScheduleStore.INSTANCE.load(context);
-        JSONObject jSONObject = new JSONObject();
-        jSONObject.put("mainSettingTemp", RangesKt.coerceIn(8, 1, 17));
-        jSONObject.put("cycleMode", acScheduleLoad.getCycleMode());
-        jSONObject.put("remoteMode", 4);
-        jSONObject.put("copilotSettingTemp", 0);
-        jSONObject.put("timeSpan", 1);
-        jSONObject.put("ventilateStatus", 2);
-        return jSONObject;
+        return null;
     }
 
     private static final Map<String, Object> flatten(JSONObject jSONObject) throws JSONException {

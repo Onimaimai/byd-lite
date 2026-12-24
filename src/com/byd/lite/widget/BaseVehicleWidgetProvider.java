@@ -8,6 +8,7 @@ import android.content.Intent;
 import androidx.core.view.MotionEventCompat;
 import com.byd.lite.data.CarController;
 import com.byd.lite.data.ControlCommand;
+import com.byd.lite.trip.TripCloud;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
@@ -30,12 +31,23 @@ public abstract class BaseVehicleWidgetProvider extends AppWidgetProvider {
     public static final int $stable = 8;
 
     @Override // android.appwidget.AppWidgetProvider
+    public void onDisabled(Context context) {
+        BgRefresh.cancel(context);
+    }
+
+    @Override // android.appwidget.AppWidgetProvider
+    public void onEnabled(Context context) {
+        BgRefresh.schedule(context);
+    }
+
+    @Override // android.appwidget.AppWidgetProvider
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
         Intrinsics.checkNotNullParameter(context, "context");
         Intrinsics.checkNotNullParameter(appWidgetManager, "appWidgetManager");
         Intrinsics.checkNotNullParameter(appWidgetIds, "appWidgetIds");
         CarController.INSTANCE.ensureInit(context);
         WidgetRenderer.updateAll$default(WidgetRenderer.INSTANCE, context, null, 2, null);
+        BgRefresh.schedule(context);
     }
 
     @Override // android.appwidget.AppWidgetProvider, android.content.BroadcastReceiver
@@ -44,18 +56,25 @@ public abstract class BaseVehicleWidgetProvider extends AppWidgetProvider {
         Intrinsics.checkNotNullParameter(context, "context");
         Intrinsics.checkNotNullParameter(intent, "intent");
         super.onReceive(context, intent);
+        BgRefresh.schedule(context);
         String action = intent.getAction();
+        if (BgRefresh.ACTION.equals(action)) {
+            TripCloud.refreshInBackground(context);
+            BgRefresh.refresh(context);
+            return;
+        }
         if (action != null) {
             int iHashCode = action.hashCode();
-            if (iHashCode != 1946903948) {
-                if (iHashCode == 2080805642 && action.equals(WidgetContract.ACTION_REFRESH)) {
-                    runAsync(context, new AnonymousClass2(null));
+            if (iHashCode == 1946903948) {
+                if (action.equals(WidgetContract.ACTION_CONTROL) && (controlCommandFromId = ControlCommand.INSTANCE.fromId(intent.getStringExtra(WidgetContract.EXTRA_COMMAND))) != null) {
+                    runAsync(context, new AnonymousClass1(controlCommandFromId, null));
                     return;
                 }
                 return;
             }
-            if (action.equals(WidgetContract.ACTION_CONTROL) && (controlCommandFromId = ControlCommand.INSTANCE.fromId(intent.getStringExtra(WidgetContract.EXTRA_COMMAND))) != null) {
-                runAsync(context, new AnonymousClass1(controlCommandFromId, null));
+            if (iHashCode == 2080805642 && action.equals(WidgetContract.ACTION_REFRESH)) {
+                TripCloud.refreshInBackground(context);
+                runAsync(context, new AnonymousClass2(null));
             }
         }
     }
@@ -159,7 +178,7 @@ public abstract class BaseVehicleWidgetProvider extends AppWidgetProvider {
     /* JADX INFO: compiled from: VehicleWidgetProvider.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 1328)
     @DebugMetadata(c = "com.byd.lite.widget.BaseVehicleWidgetProvider$runAsync$1", f = "VehicleWidgetProvider.kt", i = {}, l = {MotionEventCompat.AXIS_GENERIC_12}, m = "invokeSuspend", n = {}, nl = {MotionEventCompat.AXIS_GENERIC_14}, s = {}, v = 2)
-    static final class C03451 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    static final class C03501 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
         final /* synthetic */ Function1<Continuation<? super Unit>, Object> $block;
         final /* synthetic */ Context $context;
         final /* synthetic */ BroadcastReceiver.PendingResult $pending;
@@ -167,7 +186,7 @@ public abstract class BaseVehicleWidgetProvider extends AppWidgetProvider {
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         /* JADX WARN: Multi-variable type inference failed */
-        C03451(Context context, Function1<? super Continuation<? super Unit>, ? extends Object> function1, BroadcastReceiver.PendingResult pendingResult, Continuation<? super C03451> continuation) {
+        C03501(Context context, Function1<? super Continuation<? super Unit>, ? extends Object> function1, BroadcastReceiver.PendingResult pendingResult, Continuation<? super C03501> continuation) {
             super(2, continuation);
             this.$context = context;
             this.$block = function1;
@@ -176,12 +195,12 @@ public abstract class BaseVehicleWidgetProvider extends AppWidgetProvider {
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
-            return new C03451(this.$context, this.$block, this.$pending, continuation);
+            return new C03501(this.$context, this.$block, this.$pending, continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
-            return ((C03451) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C03501) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         /* JADX WARN: Multi-variable type inference failed */
@@ -218,6 +237,6 @@ public abstract class BaseVehicleWidgetProvider extends AppWidgetProvider {
     }
 
     private final void runAsync(Context context, Function1<? super Continuation<? super Unit>, ? extends Object> block) {
-        BuildersKt__Builders_commonKt.launch$default(CoroutineScopeKt.CoroutineScope(Dispatchers.getIO()), null, null, new C03451(context, block, goAsync(), null), 3, null);
+        BuildersKt__Builders_commonKt.launch$default(CoroutineScopeKt.CoroutineScope(Dispatchers.getIO()), null, null, new C03501(context, block, goAsync(), null), 3, null);
     }
 }

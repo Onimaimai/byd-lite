@@ -69,7 +69,7 @@ public final class AcScheduler {
     }
 
     private final PendingIntent pending(Context context) {
-        Intent action = new Intent(context, (Class<?>) AcScheduleReceiver.class).setAction(ACTION);
+        Intent action = new Intent(context, (Class<?>) AcScheduleReceiver.class).setAction("com.byd.lite.action.AC_SCHEDULE");
         Intrinsics.checkNotNullExpressionValue(action, "setAction(...)");
         PendingIntent broadcast = PendingIntent.getBroadcast(context, 1001, action, 201326592);
         Intrinsics.checkNotNullExpressionValue(broadcast, "getBroadcast(...)");

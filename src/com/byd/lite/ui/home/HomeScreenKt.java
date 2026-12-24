@@ -56,6 +56,8 @@ import com.byd.lite.data.ControlCommand;
 import com.byd.lite.data.DoorState;
 import com.byd.lite.data.VehicleCapabilities;
 import com.byd.lite.data.VehicleState;
+import com.byd.lite.range.RangeDisplay;
+import com.byd.lite.trip.RecentTripKt;
 import com.byd.lite.ui.ac.AcScheduleStore;
 import com.byd.lite.ui.components.ComponentsKt;
 import java.io.IOException;
@@ -135,7 +137,7 @@ public final class HomeScreenKt {
         return Unit.INSTANCE;
     }
 
-    static final Unit MiniMetric$lambda$1(int i, String str, boolean z, Integer num, int i2, int i3, Composer composer, int i4) throws XmlPullParserException, IOException {
+    static final Unit MiniMetric$lambda$1(int i, String str, boolean z, Integer num, int i2, int i3, Composer composer, int i4) {
         MiniMetric(i, str, z, num, composer, RecomposeScopeImplKt.updateChangedFlags(i2 | 1), i3);
         return Unit.INSTANCE;
     }
@@ -249,7 +251,7 @@ public final class HomeScreenKt {
                 }
             }, composerStartRestartGroup, 54);
             function2 = function3;
-            PullToRefreshKt.m10581PullToRefresh2DWL1XU(zHomeScreen$lambda$3, (Function0) objRememberedValue4, modifierFillMaxSize$default, null, null, null, 0L, 0.0f, null, null, composableLambdaRememberComposableLambda, composerStartRestartGroup, 384, 6, PointerIconCompat.TYPE_TOP_RIGHT_DIAGONAL_DOUBLE_ARROW);
+            PullToRefreshKt.m10593PullToRefresh2DWL1XU(zHomeScreen$lambda$3, (Function0) objRememberedValue4, modifierFillMaxSize$default, null, null, null, 0L, 0.0f, null, null, composableLambdaRememberComposableLambda, composerStartRestartGroup, 384, 6, PointerIconCompat.TYPE_TOP_RIGHT_DIAGONAL_DOUBLE_ARROW);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -340,6 +342,7 @@ public final class HomeScreenKt {
                 return HomeScreenKt.HomeScreen$lambda$6$0$0$3(function0, state, (LazyItemScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
             }
         }), 3, null);
+        RecentTripKt.registerRecentTripItem(LazyColumn);
         return Unit.INSTANCE;
     }
 
@@ -549,7 +552,7 @@ public final class HomeScreenKt {
             if (StringsKt.isBlank(modelName)) {
                 modelName = "我的车辆";
             }
-            TextKt.m10784TextNvy7gAk(modelName, null, MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11019getOnBackground0d7_KjU(), null, TextUnitKt.getSp(20), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, 0L, TextOverflow.INSTANCE.m8093getEllipsisgIe3tQ8(), false, 1, 0, null, null, composer, 1597440, 24960, 241578);
+            TextKt.m10796TextNvy7gAk(modelName, null, MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11031getOnBackground0d7_KjU(), null, TextUnitKt.getSp(20), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, 0L, TextOverflow.INSTANCE.m8093getEllipsisgIe3tQ8(), false, 1, 0, null, null, composer, 1597440, 24960, 241578);
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             composer.endNode();
@@ -589,7 +592,7 @@ public final class HomeScreenKt {
             if (StringsKt.isBlank(plate)) {
                 plate = "—";
             }
-            TextKt.m10784TextNvy7gAk(plate, null, MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(13), null, null, null, 0L, null, null, 0L, TextOverflow.INSTANCE.m8093getEllipsisgIe3tQ8(), false, 1, 0, null, null, composer, 24576, 24960, 241642);
+            TextKt.m10796TextNvy7gAk(plate, null, MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(13), null, null, null, 0L, null, null, 0L, TextOverflow.INSTANCE.m8093getEllipsisgIe3tQ8(), false, 1, 0, null, null, composer, 24576, 24960, 241642);
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             composer.endNode();
@@ -667,7 +670,7 @@ public final class HomeScreenKt {
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, f2), composer, 6);
-            Modifier modifierM1101height3ABfNKs4 = SizeKt.m1101height3ABfNKs(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), f);
+            Modifier modifierFillMaxWidth$default2 = SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null);
             Arrangement.HorizontalOrVertical spaceBetween2 = Arrangement.INSTANCE.getSpaceBetween();
             Alignment.Vertical centerVertically3 = Alignment.INSTANCE.getCenterVertically();
             ComposerKt.sourceInformationMarkerStart(composer, 844473419, "CC(Row)N(modifier,horizontalArrangement,verticalAlignment,content)99@5125L58,100@5188L131:Row.kt#2w3rfo");
@@ -675,7 +678,7 @@ public final class HomeScreenKt {
             ComposerKt.sourceInformationMarkerStart(composer, -1159599143, "CC(Layout)N(content,modifier,measurePolicy)81@3355L27,84@3521L415:Layout.kt#80mrfh");
             int iHashCode7 = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
             CompositionLocalMap currentCompositionLocalMap7 = composer.getCurrentCompositionLocalMap();
-            Modifier modifierMaterializeModifier7 = ComposedModifierKt.materializeModifier(composer, modifierM1101height3ABfNKs4);
+            Modifier modifierMaterializeModifier7 = ComposedModifierKt.materializeModifier(composer, modifierFillMaxWidth$default2);
             Function0<ComposeUiNode> constructor7 = ComposeUiNode.INSTANCE.getConstructor();
             ComposerKt.sourceInformationMarkerStart(composer, -553112988, "CC(ReusableComposeNode)N(factory,update,content)410@16187L9:Composables.kt#9igjgp");
             if (!(composer.getApplier() instanceof Applier)) {
@@ -696,8 +699,8 @@ public final class HomeScreenKt {
             ComposerKt.sourceInformationMarkerStart(composer, 1456264949, "C101@5233L9:Row.kt#2w3rfo");
             RowScopeInstance rowScopeInstance3 = RowScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composer, -2101310218, "C139@5601L57,143@5837L11,140@5679L212:HomeScreen.kt#6jejvd");
-            MiniMetric(R.drawable.ic_st_gauge, vehicleState.getRangeKm() + " km", false, null, composer, 0, 12);
-            TextKt.m10784TextNvy7gAk(vehicleState.getLocked() ? "已上锁" : "未上锁", null, MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(13), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24576, 0, 262122);
+            HeaderRangeLockKt.HeaderRangeMetric(R.drawable.ic_st_gauge, RangeDisplay.homeText(vehicleState.getRangeKm(), vehicleState.getVin()), false, null, composer, 0);
+            TextKt.m10796TextNvy7gAk(vehicleState.getLocked() ? "已锁" : "未锁", null, MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(13), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24576, 0, 262122);
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             composer.endNode();
@@ -726,7 +729,7 @@ public final class HomeScreenKt {
     private static final void OnlineBadge(final boolean z, Composer composer, final int i) {
         int i2;
         Composer composer2;
-        long jM11020getOnBackgroundVariant0d7_KjU;
+        long jM11032getOnBackgroundVariant0d7_KjU;
         Composer composerStartRestartGroup = composer.startRestartGroup(779926654);
         ComposerKt.sourceInformation(composerStartRestartGroup, "C(OnlineBadge)N(online)154@6109L350:HomeScreen.kt#6jejvd");
         if ((i & 6) == 0) {
@@ -744,14 +747,14 @@ public final class HomeScreenKt {
             if (z) {
                 composerStartRestartGroup.startReplaceGroup(-2109759547);
                 ComposerKt.sourceInformation(composerStartRestartGroup, "153@6037L11");
-                jM11020getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11040getPrimary0d7_KjU();
+                jM11032getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11052getPrimary0d7_KjU();
             } else {
                 composerStartRestartGroup.startReplaceGroup(-2109758383);
                 ComposerKt.sourceInformation(composerStartRestartGroup, "153@6073L11");
-                jM11020getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11020getOnBackgroundVariant0d7_KjU();
+                jM11032getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11032getOnBackgroundVariant0d7_KjU();
             }
             composerStartRestartGroup.endReplaceGroup();
-            long j = jM11020getOnBackgroundVariant0d7_KjU;
+            long j = jM11032getOnBackgroundVariant0d7_KjU;
             Alignment.Vertical centerVertically = Alignment.INSTANCE.getCenterVertically();
             ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 844473419, "CC(Row)N(modifier,horizontalArrangement,verticalAlignment,content)99@5125L58,100@5188L131:Row.kt#2w3rfo");
             Modifier.Companion companion = Modifier.INSTANCE;
@@ -782,7 +785,7 @@ public final class HomeScreenKt {
             ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -524281073, "C155@6171L55,156@6235L218:HomeScreen.kt#6jejvd");
             BoxKt.Box(BackgroundKt.m285backgroundbw27NRU(SizeKt.m1115size3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(6.0f)), j, RoundedCornerShapeKt.getCircleShape()), composerStartRestartGroup, 0);
             composer2 = composerStartRestartGroup;
-            TextKt.m10784TextNvy7gAk(z ? "在线" : "离线", PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(5.0f), 0.0f, 0.0f, 0.0f, 14, null), j, null, TextUnitKt.getSp(13), null, FontWeight.INSTANCE.getMedium(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, 1597488, 0, 262056);
+            TextKt.m10796TextNvy7gAk(z ? "在线" : "离线", PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(5.0f), 0.0f, 0.0f, 0.0f, 14, null), j, null, TextUnitKt.getSp(13), null, FontWeight.INSTANCE.getMedium(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, 1597488, 0, 262056);
             ComposerKt.sourceInformationMarkerEnd(composer2);
             ComposerKt.sourceInformationMarkerEnd(composer2);
             composer2.endNode();
@@ -830,7 +833,7 @@ public final class HomeScreenKt {
     /* JADX WARN: Code duplicated, block: B:78:0x02ab  */
     /* JADX WARN: Code duplicated, block: B:81:0x02b6  */
     /* JADX WARN: Code duplicated, block: B:83:? A[RETURN, SYNTHETIC] */
-    private static final void MiniMetric(final int i, final String str, boolean z, Integer num, Composer composer, final int i2, final int i3) throws XmlPullParserException, IOException {
+    public static final void MiniMetric(final int i, final String str, boolean z, Integer num, Composer composer, final int i2, final int i3) {
         int i4;
         String str2;
         boolean z2;
@@ -844,8 +847,8 @@ public final class HomeScreenKt {
         boolean z5;
         Integer num4;
         Function0<ComposeUiNode> constructor;
-        long jM11020getOnBackgroundVariant0d7_KjU;
-        long jM11019getOnBackground0d7_KjU;
+        long jM11032getOnBackgroundVariant0d7_KjU;
+        long jM11031getOnBackground0d7_KjU;
         Composer composerStartRestartGroup = composer.startRestartGroup(-345632224);
         ComposerKt.sourceInformation(composerStartRestartGroup, "C(MiniMetric)N(iconRes,value,highlight,trailingIconRes)173@6610L964:HomeScreen.kt#6jejvd");
         if ((i2 & 6) == 0) {
@@ -931,32 +934,32 @@ public final class HomeScreenKt {
                     if (z5) {
                         composerStartRestartGroup.startReplaceGroup(-2063893725);
                         ComposerKt.sourceInformation(composerStartRestartGroup, "177@6825L11");
-                        jM11020getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11040getPrimary0d7_KjU();
+                        jM11032getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11052getPrimary0d7_KjU();
                     } else {
                         composerStartRestartGroup.startReplaceGroup(-2063892561);
                         ComposerKt.sourceInformation(composerStartRestartGroup, "177@6861L11");
-                        jM11020getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11020getOnBackgroundVariant0d7_KjU();
+                        jM11032getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11032getOnBackgroundVariant0d7_KjU();
                     }
                     composerStartRestartGroup.endReplaceGroup();
-                    IconKt.m10499Iconww6aTOc(imageVectorVectorResource, (String) null, SizeKt.m1115size3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(16.0f)), jM11020getOnBackgroundVariant0d7_KjU, composerStartRestartGroup, 432, 0);
+                    IconKt.m10511Iconww6aTOc(imageVectorVectorResource, (String) null, SizeKt.m1115size3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(16.0f)), jM11032getOnBackgroundVariant0d7_KjU, composerStartRestartGroup, 432, 0);
                     long sp = TextUnitKt.getSp(14);
                     FontWeight semiBold = FontWeight.INSTANCE.getSemiBold();
                     if (z5) {
                         composerStartRestartGroup.startReplaceGroup(-2063884573);
                         ComposerKt.sourceInformation(composerStartRestartGroup, "184@7111L11");
-                        jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11040getPrimary0d7_KjU();
+                        jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11052getPrimary0d7_KjU();
                     } else {
                         composerStartRestartGroup.startReplaceGroup(-2063883416);
                         ComposerKt.sourceInformation(composerStartRestartGroup, "184@7147L11");
-                        jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU();
+                        jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU();
                     }
                     composerStartRestartGroup.endReplaceGroup();
-                    TextKt.m10784TextNvy7gAk(str2, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(6.0f), 0.0f, 0.0f, 0.0f, 14, null), jM11019getOnBackground0d7_KjU, null, sp, null, semiBold, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (14 & (i4 >> 3)) | 1597488, 0, 262056);
+                    TextKt.m10796TextNvy7gAk(str2, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(6.0f), 0.0f, 0.0f, 0.0f, 14, null), jM11031getOnBackground0d7_KjU, null, sp, null, semiBold, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (14 & (i4 >> 3)) | 1597488, 0, 262056);
                     composerStartRestartGroup = composerStartRestartGroup;
                     if (num4 != null) {
                         composerStartRestartGroup.startReplaceGroup(444260473);
                         ComposerKt.sourceInformation(composerStartRestartGroup, "189@7337L31,191@7437L35,188@7289L269");
-                        IconKt.m10499Iconww6aTOc(VectorResources_androidKt.vectorResource(ImageVector.INSTANCE, num4.intValue(), composerStartRestartGroup, ((i4 >> 6) & 112) | 6), "充电中", SizeKt.m1115size3ABfNKs(PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(5.0f), 0.0f, 0.0f, 0.0f, 14, null), Dp.m8157constructorimpl(16.0f)), ColorResources_androidKt.colorResource(R.color.charge_green, composerStartRestartGroup, 0), composerStartRestartGroup, 432, 0);
+                        IconKt.m10511Iconww6aTOc(VectorResources_androidKt.vectorResource(ImageVector.INSTANCE, num4.intValue(), composerStartRestartGroup, ((i4 >> 6) & 112) | 6), "充电中", SizeKt.m1115size3ABfNKs(PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(5.0f), 0.0f, 0.0f, 0.0f, 14, null), Dp.m8157constructorimpl(16.0f)), ColorResources_androidKt.colorResource(R.color.charge_green, composerStartRestartGroup, 0), composerStartRestartGroup, 432, 0);
                         composerStartRestartGroup.endReplaceGroup();
                     } else {
                         composerStartRestartGroup.startReplaceGroup(444528902);
@@ -1041,32 +1044,32 @@ public final class HomeScreenKt {
                 if (z5) {
                     composerStartRestartGroup.startReplaceGroup(-2063893725);
                     ComposerKt.sourceInformation(composerStartRestartGroup, "177@6825L11");
-                    jM11020getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11040getPrimary0d7_KjU();
+                    jM11032getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11052getPrimary0d7_KjU();
                 } else {
                     composerStartRestartGroup.startReplaceGroup(-2063892561);
                     ComposerKt.sourceInformation(composerStartRestartGroup, "177@6861L11");
-                    jM11020getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11020getOnBackgroundVariant0d7_KjU();
+                    jM11032getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11032getOnBackgroundVariant0d7_KjU();
                 }
                 composerStartRestartGroup.endReplaceGroup();
-                IconKt.m10499Iconww6aTOc(imageVectorVectorResource2, (String) null, SizeKt.m1115size3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(16.0f)), jM11020getOnBackgroundVariant0d7_KjU, composerStartRestartGroup, 432, 0);
+                IconKt.m10511Iconww6aTOc(imageVectorVectorResource2, (String) null, SizeKt.m1115size3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(16.0f)), jM11032getOnBackgroundVariant0d7_KjU, composerStartRestartGroup, 432, 0);
                 long sp2 = TextUnitKt.getSp(14);
                 FontWeight semiBold2 = FontWeight.INSTANCE.getSemiBold();
                 if (z5) {
                     composerStartRestartGroup.startReplaceGroup(-2063884573);
                     ComposerKt.sourceInformation(composerStartRestartGroup, "184@7111L11");
-                    jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11040getPrimary0d7_KjU();
+                    jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11052getPrimary0d7_KjU();
                 } else {
                     composerStartRestartGroup.startReplaceGroup(-2063883416);
                     ComposerKt.sourceInformation(composerStartRestartGroup, "184@7147L11");
-                    jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU();
+                    jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU();
                 }
                 composerStartRestartGroup.endReplaceGroup();
-                TextKt.m10784TextNvy7gAk(str2, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(6.0f), 0.0f, 0.0f, 0.0f, 14, null), jM11019getOnBackground0d7_KjU, null, sp2, null, semiBold2, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (14 & (i4 >> 3)) | 1597488, 0, 262056);
+                TextKt.m10796TextNvy7gAk(str2, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(6.0f), 0.0f, 0.0f, 0.0f, 14, null), jM11031getOnBackground0d7_KjU, null, sp2, null, semiBold2, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (14 & (i4 >> 3)) | 1597488, 0, 262056);
                 composerStartRestartGroup = composerStartRestartGroup;
                 if (num4 != null) {
                     composerStartRestartGroup.startReplaceGroup(444260473);
                     ComposerKt.sourceInformation(composerStartRestartGroup, "189@7337L31,191@7437L35,188@7289L269");
-                    IconKt.m10499Iconww6aTOc(VectorResources_androidKt.vectorResource(ImageVector.INSTANCE, num4.intValue(), composerStartRestartGroup, ((i4 >> 6) & 112) | 6), "充电中", SizeKt.m1115size3ABfNKs(PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(5.0f), 0.0f, 0.0f, 0.0f, 14, null), Dp.m8157constructorimpl(16.0f)), ColorResources_androidKt.colorResource(R.color.charge_green, composerStartRestartGroup, 0), composerStartRestartGroup, 432, 0);
+                    IconKt.m10511Iconww6aTOc(VectorResources_androidKt.vectorResource(ImageVector.INSTANCE, num4.intValue(), composerStartRestartGroup, ((i4 >> 6) & 112) | 6), "充电中", SizeKt.m1115size3ABfNKs(PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(5.0f), 0.0f, 0.0f, 0.0f, 14, null), Dp.m8157constructorimpl(16.0f)), ColorResources_androidKt.colorResource(R.color.charge_green, composerStartRestartGroup, 0), composerStartRestartGroup, 432, 0);
                     composerStartRestartGroup.endReplaceGroup();
                 } else {
                     composerStartRestartGroup.startReplaceGroup(444528902);
@@ -1162,32 +1165,32 @@ public final class HomeScreenKt {
                 if (z5) {
                     composerStartRestartGroup.startReplaceGroup(-2063893725);
                     ComposerKt.sourceInformation(composerStartRestartGroup, "177@6825L11");
-                    jM11020getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11040getPrimary0d7_KjU();
+                    jM11032getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11052getPrimary0d7_KjU();
                 } else {
                     composerStartRestartGroup.startReplaceGroup(-2063892561);
                     ComposerKt.sourceInformation(composerStartRestartGroup, "177@6861L11");
-                    jM11020getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11020getOnBackgroundVariant0d7_KjU();
+                    jM11032getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11032getOnBackgroundVariant0d7_KjU();
                 }
                 composerStartRestartGroup.endReplaceGroup();
-                IconKt.m10499Iconww6aTOc(imageVectorVectorResource3, (String) null, SizeKt.m1115size3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(16.0f)), jM11020getOnBackgroundVariant0d7_KjU, composerStartRestartGroup, 432, 0);
+                IconKt.m10511Iconww6aTOc(imageVectorVectorResource3, (String) null, SizeKt.m1115size3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(16.0f)), jM11032getOnBackgroundVariant0d7_KjU, composerStartRestartGroup, 432, 0);
                 long sp3 = TextUnitKt.getSp(14);
                 FontWeight semiBold3 = FontWeight.INSTANCE.getSemiBold();
                 if (z5) {
                     composerStartRestartGroup.startReplaceGroup(-2063884573);
                     ComposerKt.sourceInformation(composerStartRestartGroup, "184@7111L11");
-                    jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11040getPrimary0d7_KjU();
+                    jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11052getPrimary0d7_KjU();
                 } else {
                     composerStartRestartGroup.startReplaceGroup(-2063883416);
                     ComposerKt.sourceInformation(composerStartRestartGroup, "184@7147L11");
-                    jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU();
+                    jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU();
                 }
                 composerStartRestartGroup.endReplaceGroup();
-                TextKt.m10784TextNvy7gAk(str2, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(6.0f), 0.0f, 0.0f, 0.0f, 14, null), jM11019getOnBackground0d7_KjU, null, sp3, null, semiBold3, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (14 & (i4 >> 3)) | 1597488, 0, 262056);
+                TextKt.m10796TextNvy7gAk(str2, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(6.0f), 0.0f, 0.0f, 0.0f, 14, null), jM11031getOnBackground0d7_KjU, null, sp3, null, semiBold3, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (14 & (i4 >> 3)) | 1597488, 0, 262056);
                 composerStartRestartGroup = composerStartRestartGroup;
                 if (num4 != null) {
                     composerStartRestartGroup.startReplaceGroup(444260473);
                     ComposerKt.sourceInformation(composerStartRestartGroup, "189@7337L31,191@7437L35,188@7289L269");
-                    IconKt.m10499Iconww6aTOc(VectorResources_androidKt.vectorResource(ImageVector.INSTANCE, num4.intValue(), composerStartRestartGroup, ((i4 >> 6) & 112) | 6), "充电中", SizeKt.m1115size3ABfNKs(PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(5.0f), 0.0f, 0.0f, 0.0f, 14, null), Dp.m8157constructorimpl(16.0f)), ColorResources_androidKt.colorResource(R.color.charge_green, composerStartRestartGroup, 0), composerStartRestartGroup, 432, 0);
+                    IconKt.m10511Iconww6aTOc(VectorResources_androidKt.vectorResource(ImageVector.INSTANCE, num4.intValue(), composerStartRestartGroup, ((i4 >> 6) & 112) | 6), "充电中", SizeKt.m1115size3ABfNKs(PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(5.0f), 0.0f, 0.0f, 0.0f, 14, null), Dp.m8157constructorimpl(16.0f)), ColorResources_androidKt.colorResource(R.color.charge_green, composerStartRestartGroup, 0), composerStartRestartGroup, 432, 0);
                     composerStartRestartGroup.endReplaceGroup();
                 } else {
                     composerStartRestartGroup.startReplaceGroup(444528902);
@@ -1272,32 +1275,32 @@ public final class HomeScreenKt {
             if (z5) {
                 composerStartRestartGroup.startReplaceGroup(-2063893725);
                 ComposerKt.sourceInformation(composerStartRestartGroup, "177@6825L11");
-                jM11020getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11040getPrimary0d7_KjU();
+                jM11032getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11052getPrimary0d7_KjU();
             } else {
                 composerStartRestartGroup.startReplaceGroup(-2063892561);
                 ComposerKt.sourceInformation(composerStartRestartGroup, "177@6861L11");
-                jM11020getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11020getOnBackgroundVariant0d7_KjU();
+                jM11032getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11032getOnBackgroundVariant0d7_KjU();
             }
             composerStartRestartGroup.endReplaceGroup();
-            IconKt.m10499Iconww6aTOc(imageVectorVectorResource4, (String) null, SizeKt.m1115size3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(16.0f)), jM11020getOnBackgroundVariant0d7_KjU, composerStartRestartGroup, 432, 0);
+            IconKt.m10511Iconww6aTOc(imageVectorVectorResource4, (String) null, SizeKt.m1115size3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(16.0f)), jM11032getOnBackgroundVariant0d7_KjU, composerStartRestartGroup, 432, 0);
             long sp4 = TextUnitKt.getSp(14);
             FontWeight semiBold4 = FontWeight.INSTANCE.getSemiBold();
             if (z5) {
                 composerStartRestartGroup.startReplaceGroup(-2063884573);
                 ComposerKt.sourceInformation(composerStartRestartGroup, "184@7111L11");
-                jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11040getPrimary0d7_KjU();
+                jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11052getPrimary0d7_KjU();
             } else {
                 composerStartRestartGroup.startReplaceGroup(-2063883416);
                 ComposerKt.sourceInformation(composerStartRestartGroup, "184@7147L11");
-                jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU();
+                jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU();
             }
             composerStartRestartGroup.endReplaceGroup();
-            TextKt.m10784TextNvy7gAk(str2, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(6.0f), 0.0f, 0.0f, 0.0f, 14, null), jM11019getOnBackground0d7_KjU, null, sp4, null, semiBold4, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (14 & (i4 >> 3)) | 1597488, 0, 262056);
+            TextKt.m10796TextNvy7gAk(str2, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(6.0f), 0.0f, 0.0f, 0.0f, 14, null), jM11031getOnBackground0d7_KjU, null, sp4, null, semiBold4, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (14 & (i4 >> 3)) | 1597488, 0, 262056);
             composerStartRestartGroup = composerStartRestartGroup;
             if (num4 != null) {
                 composerStartRestartGroup.startReplaceGroup(444260473);
                 ComposerKt.sourceInformation(composerStartRestartGroup, "189@7337L31,191@7437L35,188@7289L269");
-                IconKt.m10499Iconww6aTOc(VectorResources_androidKt.vectorResource(ImageVector.INSTANCE, num4.intValue(), composerStartRestartGroup, ((i4 >> 6) & 112) | 6), "充电中", SizeKt.m1115size3ABfNKs(PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(5.0f), 0.0f, 0.0f, 0.0f, 14, null), Dp.m8157constructorimpl(16.0f)), ColorResources_androidKt.colorResource(R.color.charge_green, composerStartRestartGroup, 0), composerStartRestartGroup, 432, 0);
+                IconKt.m10511Iconww6aTOc(VectorResources_androidKt.vectorResource(ImageVector.INSTANCE, num4.intValue(), composerStartRestartGroup, ((i4 >> 6) & 112) | 6), "充电中", SizeKt.m1115size3ABfNKs(PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(5.0f), 0.0f, 0.0f, 0.0f, 14, null), Dp.m8157constructorimpl(16.0f)), ColorResources_androidKt.colorResource(R.color.charge_green, composerStartRestartGroup, 0), composerStartRestartGroup, 432, 0);
                 composerStartRestartGroup.endReplaceGroup();
             } else {
                 composerStartRestartGroup.startReplaceGroup(444528902);
@@ -1389,9 +1392,9 @@ public final class HomeScreenKt {
     }
 
     private static final void StatusRow(final List<StatusItem> list, Composer composer, final int i) throws XmlPullParserException, IOException {
-        long jM11020getOnBackgroundVariant0d7_KjU;
+        long jM11032getOnBackgroundVariant0d7_KjU;
         int i2;
-        long jM11019getOnBackground0d7_KjU;
+        long jM11031getOnBackground0d7_KjU;
         Composer composerStartRestartGroup = composer.startRestartGroup(1454432436);
         ComposerKt.sourceInformation(composerStartRestartGroup, "C(StatusRow)N(items)238@8868L1360:HomeScreen.kt#6jejvd");
         int i3 = (i & 6) == 0 ? ((i & 8) == 0 ? composerStartRestartGroup.changed(list) : composerStartRestartGroup.changedInstance(list) ? 4 : 2) | i : i;
@@ -1474,16 +1477,16 @@ public final class HomeScreenKt {
                 if (statusItem.getHighlight()) {
                     composerStartRestartGroup.startReplaceGroup(1215150655);
                     ComposerKt.sourceInformation(composerStartRestartGroup, "250@9391L11");
-                    jM11020getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11040getPrimary0d7_KjU();
+                    jM11032getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11052getPrimary0d7_KjU();
                 } else {
                     composerStartRestartGroup.startReplaceGroup(1215151819);
                     ComposerKt.sourceInformation(composerStartRestartGroup, "250@9427L11");
-                    jM11020getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11020getOnBackgroundVariant0d7_KjU();
+                    jM11032getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11032getOnBackgroundVariant0d7_KjU();
                 }
                 composerStartRestartGroup.endReplaceGroup();
                 String str5 = str2;
                 String str6 = str;
-                IconKt.m10499Iconww6aTOc(imageVectorVectorResource, (String) null, SizeKt.m1115size3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(20.0f)), jM11020getOnBackgroundVariant0d7_KjU, composerStartRestartGroup, 432, 0);
+                IconKt.m10511Iconww6aTOc(imageVectorVectorResource, (String) null, SizeKt.m1115size3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(20.0f)), jM11032getOnBackgroundVariant0d7_KjU, composerStartRestartGroup, 432, 0);
                 Modifier modifierM1052paddingqDBjuR0$default = PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(8.0f), 0.0f, 0.0f, 0.0f, 14, null);
                 ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 1341605231, "CC(Column)N(modifier,verticalArrangement,horizontalAlignment,content)87@4443L61,88@4509L134:Column.kt#2w3rfo");
                 MeasurePolicy measurePolicyColumnMeasurePolicy = ColumnKt.columnMeasurePolicy(Arrangement.INSTANCE.getTop(), Alignment.INSTANCE.getStart(), composerStartRestartGroup, i4);
@@ -1518,17 +1521,17 @@ public final class HomeScreenKt {
                     composerStartRestartGroup.startReplaceGroup(560661161);
                     ComposerKt.sourceInformation(composerStartRestartGroup, "258@9831L11");
                     i2 = 6;
-                    jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11040getPrimary0d7_KjU();
+                    jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11052getPrimary0d7_KjU();
                 } else {
                     i2 = 6;
                     composerStartRestartGroup.startReplaceGroup(560662318);
                     ComposerKt.sourceInformation(composerStartRestartGroup, "258@9867L11");
-                    jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU();
+                    jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU();
                 }
                 composerStartRestartGroup.endReplaceGroup();
                 Composer composer2 = composerStartRestartGroup;
-                TextKt.m10784TextNvy7gAk(value, null, jM11019getOnBackground0d7_KjU, null, sp, null, semiBold, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, 1597440, 0, 262058);
-                TextKt.m10784TextNvy7gAk(statusItem.getLabel(), null, MiuixTheme.INSTANCE.getColorScheme(composer2, i2).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(11), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, 24576, 0, 262122);
+                TextKt.m10796TextNvy7gAk(value, null, jM11031getOnBackground0d7_KjU, null, sp, null, semiBold, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, 1597440, 0, 262058);
+                TextKt.m10796TextNvy7gAk(statusItem.getLabel(), null, MiuixTheme.INSTANCE.getColorScheme(composer2, i2).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(11), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, 24576, 0, 262122);
                 composerStartRestartGroup = composer2;
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
@@ -1659,7 +1662,7 @@ public final class HomeScreenKt {
                 ComposerKt.sourceInformation(composer2, "295@11135L11,292@11029L215");
                 f = 0.0f;
                 function0 = null;
-                TextKt.m10784TextNvy7gAk("处理中…", PaddingKt.m1052paddingqDBjuR0$default(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), 0.0f, 0.0f, 0.0f, Dp.m8157constructorimpl(8.0f), 7, null), MiuixTheme.INSTANCE.getColorScheme(composer2, 6).m11040getPrimary0d7_KjU(), null, TextUnitKt.getSp(12), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24630, 0, 262120);
+                TextKt.m10796TextNvy7gAk("处理中…", PaddingKt.m1052paddingqDBjuR0$default(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), 0.0f, 0.0f, 0.0f, Dp.m8157constructorimpl(8.0f), 7, null), MiuixTheme.INSTANCE.getColorScheme(composer2, 6).m11052getPrimary0d7_KjU(), null, TextUnitKt.getSp(12), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24630, 0, 262120);
                 composer2 = composer;
                 composer2.endReplaceGroup();
             } else {
@@ -1718,7 +1721,7 @@ public final class HomeScreenKt {
                 Function0 function1 = (Function0) objRememberedValue;
                 ComposerKt.sourceInformationMarkerEnd(composer2);
                 RowScopeInstance rowScopeInstance2 = rowScopeInstance;
-                CardKt.m10354Cardy8mjxYs(RowScope.weight$default(rowScopeInstance, Modifier.INSTANCE, 1.0f, false, 2, null), 0.0f, null, null, null, true, false, QuickControlCard$lambda$0(state) ? function0 : function1, null, ComposableLambdaKt.rememberComposableLambda(344398579, true, new Function3() { // from class: com.byd.lite.ui.home.HomeScreenKt$$ExternalSyntheticLambda4
+                CardKt.m10366Cardy8mjxYs(RowScope.weight$default(rowScopeInstance, Modifier.INSTANCE, 1.0f, false, 2, null), 0.0f, null, null, null, true, false, QuickControlCard$lambda$0(state) ? function0 : function1, null, ComposableLambdaKt.rememberComposableLambda(344398579, true, new Function3() { // from class: com.byd.lite.ui.home.HomeScreenKt$$ExternalSyntheticLambda4
                     @Override // kotlin.jvm.functions.Function3
                     public final Object invoke(Object obj, Object obj2, Object obj3) {
                         return HomeScreenKt.QuickControlCard$lambda$3$0$0$1(iIntValue, controlCommand, (ColumnScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -1785,8 +1788,8 @@ public final class HomeScreenKt {
             ComposerKt.sourceInformationMarkerStart(composer, 2093002350, "C89@4557L9:Column.kt#2w3rfo");
             ColumnScopeInstance columnScopeInstance = ColumnScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composer, -1036245132, "C324@12414L20,326@12537L11,323@12354L290,332@12822L11,329@12669L331:HomeScreen.kt#6jejvd");
-            IconKt.m10499Iconww6aTOc(VectorResources_androidKt.vectorResource(ImageVector.INSTANCE, i, composer, 6), (String) null, SizeKt.m1115size3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(24.0f)), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11040getPrimary0d7_KjU(), composer, 432, 0);
-            TextKt.m10784TextNvy7gAk(labelFor(controlCommand), PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, 0.0f, Dp.m8157constructorimpl(4.0f), 0.0f, 0.0f, 13, null), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11019getOnBackground0d7_KjU(), null, TextUnitKt.getSp(12), null, null, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8035getCentere0LSkKk()), 0L, 0, false, 0, 0, null, null, composer, 24624, 0, 261096);
+            IconKt.m10511Iconww6aTOc(VectorResources_androidKt.vectorResource(ImageVector.INSTANCE, i, composer, 6), (String) null, SizeKt.m1115size3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(24.0f)), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11052getPrimary0d7_KjU(), composer, 432, 0);
+            TextKt.m10796TextNvy7gAk(labelFor(controlCommand), PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, 0.0f, Dp.m8157constructorimpl(4.0f), 0.0f, 0.0f, 13, null), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11031getOnBackground0d7_KjU(), null, TextUnitKt.getSp(12), null, null, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8035getCentere0LSkKk()), 0L, 0, false, 0, 0, null, null, composer, 24624, 0, 261096);
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             composer.endNode();
@@ -1862,7 +1865,7 @@ public final class HomeScreenKt {
 
     static final Unit AcSettingsCard$lambda$3(VehicleState vehicleState, final MutableState mutableState, final Context context, Function0 function0, ColumnScope SectionCard, Composer composer, int i) {
         String str;
-        long jM11020getOnBackgroundVariant0d7_KjU;
+        long jM11032getOnBackgroundVariant0d7_KjU;
         Intrinsics.checkNotNullParameter(SectionCard, "$this$SectionCard");
         ComposerKt.sourceInformation(composer, "C350@13354L1173,377@14536L30,378@14575L525,394@15109L30,395@15148L612:HomeScreen.kt#6jejvd");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {
@@ -1928,8 +1931,8 @@ public final class HomeScreenKt {
             ComposerKt.sourceInformationMarkerStart(composer, 1456264949, "C101@5233L9:Row.kt#2w3rfo");
             RowScopeInstance rowScopeInstance2 = RowScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composer, -1375961800, "C357@13675L37,359@13799L11,356@13623L267,366@14079L11,362@13907L278:HomeScreen.kt#6jejvd");
-            IconKt.m10499Iconww6aTOc(VectorResources_androidKt.vectorResource(ImageVector.INSTANCE, R.drawable.ic_tile_ac, composer, 6), (String) null, SizeKt.m1115size3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(20.0f)), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11040getPrimary0d7_KjU(), composer, 432, 0);
-            TextKt.m10784TextNvy7gAk("空调设置", PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(8.0f), 0.0f, 0.0f, 0.0f, 14, null), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11019getOnBackground0d7_KjU(), null, TextUnitKt.getSp(15), null, FontWeight.INSTANCE.getSemiBold(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 1597494, 0, 262056);
+            IconKt.m10511Iconww6aTOc(VectorResources_androidKt.vectorResource(ImageVector.INSTANCE, R.drawable.ic_tile_ac, composer, 6), (String) null, SizeKt.m1115size3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(20.0f)), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11052getPrimary0d7_KjU(), composer, 432, 0);
+            TextKt.m10796TextNvy7gAk("空调设置", PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(8.0f), 0.0f, 0.0f, 0.0f, 14, null), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11031getOnBackground0d7_KjU(), null, TextUnitKt.getSp(15), null, FontWeight.INSTANCE.getSemiBold(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 1597494, 0, 262056);
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             composer.endNode();
@@ -1946,14 +1949,14 @@ public final class HomeScreenKt {
             if (vehicleState.getAcOn()) {
                 composer.startReplaceGroup(-1648178724);
                 ComposerKt.sourceInformation(composer, "374@14435L11");
-                jM11020getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11040getPrimary0d7_KjU();
+                jM11032getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11052getPrimary0d7_KjU();
             } else {
                 composer.startReplaceGroup(-1648177560);
                 ComposerKt.sourceInformation(composer, "374@14471L11");
-                jM11020getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11020getOnBackgroundVariant0d7_KjU();
+                jM11032getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11032getOnBackgroundVariant0d7_KjU();
             }
             composer.endReplaceGroup();
-            TextKt.m10784TextNvy7gAk(str, null, jM11020getOnBackgroundVariant0d7_KjU, null, sp, null, medium, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 1597440, 0, 262058);
+            TextKt.m10796TextNvy7gAk(str, null, jM11032getOnBackgroundVariant0d7_KjU, null, sp, null, medium, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 1597440, 0, 262058);
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             composer.endNode();
@@ -1989,8 +1992,8 @@ public final class HomeScreenKt {
             ComposerKt.sourceInformationMarkerStart(composer, 2093002350, "C89@4557L9:Column.kt#2w3rfo");
             ColumnScopeInstance columnScopeInstance = ColumnScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composer, -1367798359, "C386@14886L11,382@14719L206,391@15044L11,388@14938L152:HomeScreen.kt#6jejvd");
-            TextKt.m10784TextNvy7gAk(cycleLabel(AcSettingsCard$lambda$1(mutableState)), null, MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11019getOnBackground0d7_KjU(), null, TextUnitKt.getSp(26), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 1597440, 0, 262058);
-            TextKt.m10784TextNvy7gAk("循环模式", null, MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(12), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24582, 0, 262122);
+            TextKt.m10796TextNvy7gAk(cycleLabel(AcSettingsCard$lambda$1(mutableState)), null, MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11031getOnBackground0d7_KjU(), null, TextUnitKt.getSp(26), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 1597440, 0, 262058);
+            TextKt.m10796TextNvy7gAk("循环模式", null, MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(12), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24582, 0, 262122);
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             composer.endNode();
@@ -2039,8 +2042,8 @@ public final class HomeScreenKt {
                 composer.updateRememberedValue(objRememberedValue);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            ButtonKt.m10341ButtoneZJyerg((Function0) objRememberedValue, RowScope.weight$default(rowScopeInstance3, Modifier.INSTANCE, 1.0f, false, 2, null), false, 0.0f, 0.0f, 0.0f, null, null, null, null, ComposableSingletons$HomeScreenKt.INSTANCE.m8613getLambda$2133812102$app(), composer, 0, 6, PointerIconCompat.TYPE_GRAB);
-            ButtonKt.m10341ButtoneZJyerg(function0, RowScope.weight$default(rowScopeInstance3, Modifier.INSTANCE, 1.0f, false, 2, null), false, 0.0f, 0.0f, 0.0f, null, null, null, null, ComposableSingletons$HomeScreenKt.INSTANCE.m8614getLambda$358589199$app(), composer, 0, 6, PointerIconCompat.TYPE_GRAB);
+            ButtonKt.m10353ButtoneZJyerg((Function0) objRememberedValue, RowScope.weight$default(rowScopeInstance3, Modifier.INSTANCE, 1.0f, false, 2, null), false, 0.0f, 0.0f, 0.0f, null, null, null, null, ComposableSingletons$HomeScreenKt.INSTANCE.m8625getLambda$2133812102$app(), composer, 0, 6, PointerIconCompat.TYPE_GRAB);
+            ButtonKt.m10353ButtoneZJyerg(function0, RowScope.weight$default(rowScopeInstance3, Modifier.INSTANCE, 1.0f, false, 2, null), false, 0.0f, 0.0f, 0.0f, null, null, null, null, ComposableSingletons$HomeScreenKt.INSTANCE.m8626getLambda$358589199$app(), composer, 0, 6, PointerIconCompat.TYPE_GRAB);
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             composer.endNode();

@@ -1030,14 +1030,25 @@
 .method private static final AppRoot$lambda$8$0$0$0(Landroidx/compose/runtime/MutableState;)Lkotlin/Unit;
     .locals 1
 
+    invoke-static {}, Lcom/byd/lite/ui/AppBack;->handle()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+
+    :cond_0
     const/4 v0, 0x0
 
     .line 51
     invoke-static {p0, v0}, Lcom/byd/lite/ui/AppRootKt;->AppRoot$lambda$2(Landroidx/compose/runtime/MutableState;Lcom/byd/lite/ui/SubPage;)V
 
-    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
 
-    return-object p0
+    return-object v0
 .end method
 
 .method private static final AppRoot$lambda$8$1(Landroidx/compose/runtime/MutableState;Landroidx/compose/foundation/layout/RowScope;Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
@@ -1544,7 +1555,7 @@
 
     invoke-static {p2, p0}, Landroidx/compose/runtime/ComposerKt;->sourceInformation(Landroidx/compose/runtime/Composer;Ljava/lang/String;)V
 
-    invoke-static {p2, v4}, Lcom/byd/lite/ui/ac/ScheduleScreenKt;->ScheduleScreen(Landroidx/compose/runtime/Composer;I)V
+    invoke-static {p2, v4}, Lcom/byd/lite/ui/ac/SchedulePageKt;->SchedulePage(Landroidx/compose/runtime/Composer;I)V
 
     invoke-interface {p2}, Landroidx/compose/runtime/Composer;->endReplaceGroup()V
 

@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.util.Log;
 import androidx.core.app.NotificationCompat;
 import com.byd.lite.data.CarController;
+import com.byd.lite.widget.BgRefresh;
 import kotlin.coroutines.Continuation;
 import kotlin.jvm.functions.Function2;
 import kotlin.time.DurationKt;
@@ -30,6 +31,7 @@ public final class ChargeGuardReceiver extends BroadcastReceiver {
                 ChargeGuard.p(context).edit().putBoolean("session", false).putLong("change_at", 0L).apply();
                 break;
             case "android.intent.action.BOOT_COMPLETED":
+                BgRefresh.schedule(context);
                 if (ChargeGuard.p(context).getBoolean("enabled", false)) {
                     schedule(context);
                     break;

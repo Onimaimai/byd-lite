@@ -68,9 +68,8 @@
 .end method
 
 .method private static final controlParamsFor(Lcom/byd/lite/data/ControlCommand;Landroid/content/Context;)Lorg/json/JSONObject;
-    .locals 3
+    .locals 1
 
-    .line 162
     sget-object v0, Lcom/byd/lite/data/cloud/CloudCarDataSourceKt$WhenMappings;->$EnumSwitchMapping$0:[I
 
     invoke-virtual {p0}, Lcom/byd/lite/data/ControlCommand;->ordinal()I
@@ -83,67 +82,11 @@
 
     if-ne p0, v0, :cond_0
 
-    .line 166
-    sget-object p0, Lcom/byd/lite/ui/ac/AcScheduleStore;->INSTANCE:Lcom/byd/lite/ui/ac/AcScheduleStore;
-
-    invoke-virtual {p0, p1}, Lcom/byd/lite/ui/ac/AcScheduleStore;->load(Landroid/content/Context;)Lcom/byd/lite/ui/ac/AcSchedule;
+    invoke-static {p1}, Lcom/byd/lite/ui/ac/AcScheduleEngine;->remoteAcParams(Landroid/content/Context;)Lorg/json/JSONObject;
 
     move-result-object p0
 
-    .line 167
-    new-instance p1, Lorg/json/JSONObject;
-
-    invoke-direct {p1}, Lorg/json/JSONObject;-><init>()V
-
-    const/16 v1, 0x8
-
-    const/16 v2, 0x11
-
-    .line 168
-    invoke-static {v1, v0, v2}, Lkotlin/ranges/RangesKt;->coerceIn(III)I
-
-    move-result v1
-
-    const-string v2, "mainSettingTemp"
-
-    invoke-virtual {p1, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
-
-    .line 169
-    const-string v1, "cycleMode"
-
-    invoke-virtual {p0}, Lcom/byd/lite/ui/ac/AcSchedule;->getCycleMode()I
-
-    move-result p0
-
-    invoke-virtual {p1, v1, p0}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
-
-    .line 170
-    const-string p0, "remoteMode"
-
-    const/4 v1, 0x4
-
-    invoke-virtual {p1, p0, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
-
-    .line 171
-    const-string p0, "copilotSettingTemp"
-
-    const/4 v1, 0x0
-
-    invoke-virtual {p1, p0, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
-
-    .line 172
-    const-string p0, "timeSpan"
-
-    invoke-virtual {p1, p0, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
-
-    .line 174
-    const-string/jumbo p0, "ventilateStatus"
-
-    const/4 v0, 0x2
-
-    invoke-virtual {p1, p0, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
-
-    return-object p1
+    return-object p0
 
     :cond_0
     const/4 p0, 0x0

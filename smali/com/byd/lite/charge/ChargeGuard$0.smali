@@ -12,7 +12,7 @@
 
 # direct methods
 .method public synthetic constructor <init>(Landroid/content/Context;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -25,7 +25,7 @@
 
 # virtual methods
 .method public final run()V
-    .locals 0
+    .registers 1
 
     .line 0
     iget-object p0, p0, Lcom/byd/lite/charge/ChargeGuard$0;->f$0:Landroid/content/Context;

@@ -5,7 +5,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     invoke-direct {p0}, Landroid/app/Service;-><init>()V
 
@@ -15,7 +15,7 @@
 
 # virtual methods
 .method public onBind(Landroid/content/Intent;)Landroid/os/IBinder;
-    .locals 1
+    .registers 3
 
     const/4 v0, 0x0
 
@@ -23,7 +23,7 @@
 .end method
 
 .method public onStartCommand(Landroid/content/Intent;II)I
-    .locals 4
+    .registers 8
 
     const-string v0, "svc onStartCommand"
 
@@ -35,7 +35,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_null
 
     new-instance v1, Lcom/byd/lite/RemoteControlService$run;
 
@@ -43,7 +43,8 @@
 
     invoke-virtual {v1}, Lcom/byd/lite/RemoteControlService$run;->start()V
 
-    :cond_0
+    :cond_null
+
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -58,7 +59,7 @@
 
     const-wide/16 v3, 0x3a98
 
-    invoke-virtual {v0, v2, v3, p0}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+    invoke-virtual {v0, v2, v3, v4}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
     const/4 v0, 0x2
 

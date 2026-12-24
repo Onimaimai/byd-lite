@@ -39,7 +39,6 @@ import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 import top.yukonga.miuix.kmp.basic.CardKt;
-import top.yukonga.miuix.kmp.basic.DividerKt;
 import top.yukonga.miuix.kmp.basic.TextKt;
 import top.yukonga.miuix.kmp.theme.MiuixTheme;
 
@@ -58,7 +57,7 @@ public final class ComponentsKt {
     }
 
     static final Unit InfoRow_fWhpE4E$lambda$1(String str, String str2, Modifier modifier, long j, FontWeight fontWeight, boolean z, int i, int i2, Composer composer, int i3) {
-        m8612InfoRowfWhpE4E(str, str2, modifier, j, fontWeight, z, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
+        m8624InfoRowfWhpE4E(str, str2, modifier, j, fontWeight, z, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
@@ -105,7 +104,7 @@ public final class ComponentsKt {
                 ComposerKt.traceEventStart(518037446, i3, -1, "com.byd.lite.ui.components.SectionCard (Components.kt:31)");
             }
             function3 = content;
-            CardKt.m10353CardEUb7tLY(SizeKt.fillMaxWidth$default(modifier, 0.0f, 1, null), 0.0f, PaddingKt.m1042PaddingValuesYgX7TsA(Dp.m8157constructorimpl(16.0f), Dp.m8157constructorimpl(12.0f)), null, function3, composerStartRestartGroup, ((i3 << 9) & 57344) | 384, 10);
+            CardKt.m10365CardEUb7tLY(SizeKt.fillMaxWidth$default(modifier, 0.0f, 1, null), 0.0f, PaddingKt.m1042PaddingValuesYgX7TsA(Dp.m8157constructorimpl(16.0f), Dp.m8157constructorimpl(12.0f)), null, function3, composerStartRestartGroup, ((i3 << 9) & 57344) | 384, 10);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -173,7 +172,7 @@ public final class ComponentsKt {
                 }
                 modifier3 = companion;
                 composer2 = composerStartRestartGroup;
-                TextKt.m10784TextNvy7gAk(text, modifier3, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU(), null, TextUnitKt.getSp(15), null, FontWeight.INSTANCE.getSemiBold(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, (i3 & 14) | 1597440 | (i3 & 112), 0, 262056);
+                TextKt.m10796TextNvy7gAk(text, modifier3, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU(), null, TextUnitKt.getSp(15), null, FontWeight.INSTANCE.getSemiBold(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, (i3 & 14) | 1597440 | (i3 & 112), 0, 262056);
                 if (ComposerKt.isTraceInProgress()) {
                     ComposerKt.traceEventEnd();
                 }
@@ -210,7 +209,7 @@ public final class ComponentsKt {
             }
             modifier3 = companion;
             composer2 = composerStartRestartGroup;
-            TextKt.m10784TextNvy7gAk(text, modifier3, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU(), null, TextUnitKt.getSp(15), null, FontWeight.INSTANCE.getSemiBold(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, (i3 & 14) | 1597440 | (i3 & 112), 0, 262056);
+            TextKt.m10796TextNvy7gAk(text, modifier3, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU(), null, TextUnitKt.getSp(15), null, FontWeight.INSTANCE.getSemiBold(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, (i3 & 14) | 1597440 | (i3 & 112), 0, 262056);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -228,10 +227,10 @@ public final class ComponentsKt {
 
     /* JADX WARN: Code duplicated, block: B:100:0x0236  */
     /* JADX WARN: Code duplicated, block: B:103:0x031a  */
-    /* JADX WARN: Code duplicated, block: B:104:0x034b  */
-    /* JADX WARN: Code duplicated, block: B:107:0x036c  */
-    /* JADX WARN: Code duplicated, block: B:109:0x0375  */
-    /* JADX WARN: Code duplicated, block: B:112:0x0382  */
+    /* JADX WARN: Code duplicated, block: B:104:0x0348  */
+    /* JADX WARN: Code duplicated, block: B:107:0x0369  */
+    /* JADX WARN: Code duplicated, block: B:109:0x0372  */
+    /* JADX WARN: Code duplicated, block: B:112:0x037f  */
     /* JADX WARN: Code duplicated, block: B:114:? A[RETURN, SYNTHETIC] */
     /* JADX WARN: Code duplicated, block: B:30:0x005f  */
     /* JADX WARN: Code duplicated, block: B:35:0x006e  */
@@ -271,10 +270,10 @@ public final class ComponentsKt {
     /* JADX WARN: Code duplicated, block: B:96:0x0226  */
     /* JADX WARN: Code duplicated, block: B:99:0x0232  */
     /* JADX INFO: renamed from: InfoRow-fWhpE4E, reason: not valid java name */
-    public static final void m8612InfoRowfWhpE4E(final String label, final String value, Modifier modifier, long j, FontWeight fontWeight, boolean z, Composer composer, final int i, final int i2) {
+    public static final void m8624InfoRowfWhpE4E(final String label, final String value, Modifier modifier, long j, FontWeight fontWeight, boolean z, Composer composer, final int i, final int i2) {
         int i3;
         Modifier modifier2;
-        long jM11019getOnBackground0d7_KjU;
+        long jM11031getOnBackground0d7_KjU;
         int i4;
         FontWeight medium;
         int i5;
@@ -314,15 +313,15 @@ public final class ComponentsKt {
                 i3 |= composerStartRestartGroup.changed(modifier2) ? 256 : 128;
             }
             if ((i & 3072) == 0) {
-                jM11019getOnBackground0d7_KjU = j;
-                if ((i2 & 8) == 0 || !composerStartRestartGroup.changed(jM11019getOnBackground0d7_KjU)) {
+                jM11031getOnBackground0d7_KjU = j;
+                if ((i2 & 8) == 0 || !composerStartRestartGroup.changed(jM11031getOnBackground0d7_KjU)) {
                     i9 = 1024;
                 } else {
                     i9 = 2048;
                 }
                 i3 |= i9;
             } else {
-                jM11019getOnBackground0d7_KjU = j;
+                jM11031getOnBackground0d7_KjU = j;
             }
             i4 = i2 & 16;
             if (i4 != 0) {
@@ -359,7 +358,7 @@ public final class ComponentsKt {
                                 modifier2 = Modifier.INSTANCE;
                             }
                             if ((i2 & 8) != 0) {
-                                jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU();
+                                jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU();
                                 i3 &= -7169;
                             }
                             if (i4 != 0) {
@@ -368,7 +367,7 @@ public final class ComponentsKt {
                             if (i6 != 0) {
                                 i8 = i3;
                                 modifier4 = modifier2;
-                                j3 = jM11019getOnBackground0d7_KjU;
+                                j3 = jM11031getOnBackground0d7_KjU;
                                 fontWeight3 = medium;
                                 z5 = false;
                             }
@@ -434,11 +433,11 @@ public final class ComponentsKt {
                             ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -706776602, "C72@2363L11,69@2258L151,74@2422L204:Components.kt#qp1x42");
                             int i11 = i8;
                             Modifier modifier5 = modifier4;
-                            TextKt.m10784TextNvy7gAk(label, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i11 & 14) | 24576, 0, 262122);
+                            TextKt.m10796TextNvy7gAk(label, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i11 & 14) | 24576, 0, 262122);
                             int i12 = i11 >> 3;
                             long j4 = j3;
                             FontWeight fontWeight4 = fontWeight3;
-                            TextKt.m10784TextNvy7gAk(value, null, j4, null, TextUnitKt.getSp(14), null, fontWeight4, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8036getEnde0LSkKk()), 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i12 & 896) | (i12 & 14) | 24576 | (3670016 & (i11 << 6)), 0, 261034);
+                            TextKt.m10796TextNvy7gAk(value, null, j4, null, TextUnitKt.getSp(14), null, fontWeight4, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8036getEnde0LSkKk()), 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i12 & 896) | (i12 & 14) | 24576 | (3670016 & (i11 << 6)), 0, 261034);
                             medium = fontWeight4;
                             composerStartRestartGroup = composerStartRestartGroup;
                             ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
@@ -450,7 +449,7 @@ public final class ComponentsKt {
                             if (!z5) {
                                 composerStartRestartGroup.startReplaceGroup(-1602678340);
                                 ComposerKt.sourceInformation(composerStartRestartGroup, "83@2707L11,83@2670L93");
-                                DividerKt.m10429HorizontalDivider9IZ8Weo(null, 0.0f, Color.m5344copywmQWz5c$default(MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11036getOnSurfaceVariantActions0d7_KjU(), 0.15f, 0.0f, 0.0f, 0.0f, 14, null), composerStartRestartGroup, 0, 3);
+                                Color.m5344copywmQWz5c$default(MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11048getOnSurfaceVariantActions0d7_KjU(), 0.15f, 0.0f, 0.0f, 0.0f, 14, null);
                                 composerStartRestartGroup.endReplaceGroup();
                             } else {
                                 composerStartRestartGroup.startReplaceGroup(-1602565903);
@@ -476,7 +475,7 @@ public final class ComponentsKt {
                         }
                         i8 = i3;
                         modifier4 = modifier2;
-                        j3 = jM11019getOnBackground0d7_KjU;
+                        j3 = jM11031getOnBackground0d7_KjU;
                         fontWeight3 = medium;
                         z5 = z2;
                         composerStartRestartGroup.endDefaults();
@@ -541,11 +540,11 @@ public final class ComponentsKt {
                         ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -706776602, "C72@2363L11,69@2258L151,74@2422L204:Components.kt#qp1x42");
                         int i13 = i8;
                         Modifier modifier6 = modifier4;
-                        TextKt.m10784TextNvy7gAk(label, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i13 & 14) | 24576, 0, 262122);
+                        TextKt.m10796TextNvy7gAk(label, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i13 & 14) | 24576, 0, 262122);
                         int i14 = i13 >> 3;
                         long j5 = j3;
                         FontWeight fontWeight5 = fontWeight3;
-                        TextKt.m10784TextNvy7gAk(value, null, j5, null, TextUnitKt.getSp(14), null, fontWeight5, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8036getEnde0LSkKk()), 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i14 & 896) | (i14 & 14) | 24576 | (3670016 & (i13 << 6)), 0, 261034);
+                        TextKt.m10796TextNvy7gAk(value, null, j5, null, TextUnitKt.getSp(14), null, fontWeight5, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8036getEnde0LSkKk()), 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i14 & 896) | (i14 & 14) | 24576 | (3670016 & (i13 << 6)), 0, 261034);
                         medium = fontWeight5;
                         composerStartRestartGroup = composerStartRestartGroup;
                         ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
@@ -557,7 +556,7 @@ public final class ComponentsKt {
                         if (!z5) {
                             composerStartRestartGroup.startReplaceGroup(-1602678340);
                             ComposerKt.sourceInformation(composerStartRestartGroup, "83@2707L11,83@2670L93");
-                            DividerKt.m10429HorizontalDivider9IZ8Weo(null, 0.0f, Color.m5344copywmQWz5c$default(MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11036getOnSurfaceVariantActions0d7_KjU(), 0.15f, 0.0f, 0.0f, 0.0f, 14, null), composerStartRestartGroup, 0, 3);
+                            Color.m5344copywmQWz5c$default(MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11048getOnSurfaceVariantActions0d7_KjU(), 0.15f, 0.0f, 0.0f, 0.0f, 14, null);
                             composerStartRestartGroup.endReplaceGroup();
                         } else {
                             composerStartRestartGroup.startReplaceGroup(-1602565903);
@@ -578,7 +577,7 @@ public final class ComponentsKt {
                     } else {
                         composerStartRestartGroup.skipToGroupEnd();
                         modifier3 = modifier2;
-                        j2 = jM11019getOnBackground0d7_KjU;
+                        j2 = jM11031getOnBackground0d7_KjU;
                         z4 = z2;
                     }
                     fontWeight2 = medium;
@@ -607,7 +606,7 @@ public final class ComponentsKt {
                             modifier2 = Modifier.INSTANCE;
                         }
                         if ((i2 & 8) != 0) {
-                            jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU();
+                            jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU();
                             i3 &= -7169;
                         }
                         if (i4 != 0) {
@@ -616,13 +615,13 @@ public final class ComponentsKt {
                         if (i6 != 0) {
                             i8 = i3;
                             modifier4 = modifier2;
-                            j3 = jM11019getOnBackground0d7_KjU;
+                            j3 = jM11031getOnBackground0d7_KjU;
                             fontWeight3 = medium;
                             z5 = false;
                         } else {
                             i8 = i3;
                             modifier4 = modifier2;
-                            j3 = jM11019getOnBackground0d7_KjU;
+                            j3 = jM11031getOnBackground0d7_KjU;
                             fontWeight3 = medium;
                             z5 = z2;
                         }
@@ -631,7 +630,7 @@ public final class ComponentsKt {
                             modifier2 = Modifier.INSTANCE;
                         }
                         if ((i2 & 8) != 0) {
-                            jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU();
+                            jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU();
                             i3 &= -7169;
                         }
                         if (i4 != 0) {
@@ -640,13 +639,13 @@ public final class ComponentsKt {
                         if (i6 != 0) {
                             i8 = i3;
                             modifier4 = modifier2;
-                            j3 = jM11019getOnBackground0d7_KjU;
+                            j3 = jM11031getOnBackground0d7_KjU;
                             fontWeight3 = medium;
                             z5 = false;
                         } else {
                             i8 = i3;
                             modifier4 = modifier2;
-                            j3 = jM11019getOnBackground0d7_KjU;
+                            j3 = jM11031getOnBackground0d7_KjU;
                             fontWeight3 = medium;
                             z5 = z2;
                         }
@@ -713,11 +712,11 @@ public final class ComponentsKt {
                     ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -706776602, "C72@2363L11,69@2258L151,74@2422L204:Components.kt#qp1x42");
                     int i15 = i8;
                     Modifier modifier7 = modifier4;
-                    TextKt.m10784TextNvy7gAk(label, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i15 & 14) | 24576, 0, 262122);
+                    TextKt.m10796TextNvy7gAk(label, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i15 & 14) | 24576, 0, 262122);
                     int i16 = i15 >> 3;
                     long j6 = j3;
                     FontWeight fontWeight6 = fontWeight3;
-                    TextKt.m10784TextNvy7gAk(value, null, j6, null, TextUnitKt.getSp(14), null, fontWeight6, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8036getEnde0LSkKk()), 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i16 & 896) | (i16 & 14) | 24576 | (3670016 & (i15 << 6)), 0, 261034);
+                    TextKt.m10796TextNvy7gAk(value, null, j6, null, TextUnitKt.getSp(14), null, fontWeight6, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8036getEnde0LSkKk()), 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i16 & 896) | (i16 & 14) | 24576 | (3670016 & (i15 << 6)), 0, 261034);
                     medium = fontWeight6;
                     composerStartRestartGroup = composerStartRestartGroup;
                     ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
@@ -729,7 +728,7 @@ public final class ComponentsKt {
                     if (!z5) {
                         composerStartRestartGroup.startReplaceGroup(-1602678340);
                         ComposerKt.sourceInformation(composerStartRestartGroup, "83@2707L11,83@2670L93");
-                        DividerKt.m10429HorizontalDivider9IZ8Weo(null, 0.0f, Color.m5344copywmQWz5c$default(MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11036getOnSurfaceVariantActions0d7_KjU(), 0.15f, 0.0f, 0.0f, 0.0f, 14, null), composerStartRestartGroup, 0, 3);
+                        Color.m5344copywmQWz5c$default(MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11048getOnSurfaceVariantActions0d7_KjU(), 0.15f, 0.0f, 0.0f, 0.0f, 14, null);
                         composerStartRestartGroup.endReplaceGroup();
                     } else {
                         composerStartRestartGroup.startReplaceGroup(-1602565903);
@@ -750,7 +749,7 @@ public final class ComponentsKt {
                 } else {
                     composerStartRestartGroup.skipToGroupEnd();
                     modifier3 = modifier2;
-                    j2 = jM11019getOnBackground0d7_KjU;
+                    j2 = jM11031getOnBackground0d7_KjU;
                     z4 = z2;
                 }
                 fontWeight2 = medium;
@@ -790,7 +789,7 @@ public final class ComponentsKt {
                             modifier2 = Modifier.INSTANCE;
                         }
                         if ((i2 & 8) != 0) {
-                            jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU();
+                            jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU();
                             i3 &= -7169;
                         }
                         if (i4 != 0) {
@@ -799,13 +798,13 @@ public final class ComponentsKt {
                         if (i6 != 0) {
                             i8 = i3;
                             modifier4 = modifier2;
-                            j3 = jM11019getOnBackground0d7_KjU;
+                            j3 = jM11031getOnBackground0d7_KjU;
                             fontWeight3 = medium;
                             z5 = false;
                         } else {
                             i8 = i3;
                             modifier4 = modifier2;
-                            j3 = jM11019getOnBackground0d7_KjU;
+                            j3 = jM11031getOnBackground0d7_KjU;
                             fontWeight3 = medium;
                             z5 = z2;
                         }
@@ -814,7 +813,7 @@ public final class ComponentsKt {
                             modifier2 = Modifier.INSTANCE;
                         }
                         if ((i2 & 8) != 0) {
-                            jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU();
+                            jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU();
                             i3 &= -7169;
                         }
                         if (i4 != 0) {
@@ -823,13 +822,13 @@ public final class ComponentsKt {
                         if (i6 != 0) {
                             i8 = i3;
                             modifier4 = modifier2;
-                            j3 = jM11019getOnBackground0d7_KjU;
+                            j3 = jM11031getOnBackground0d7_KjU;
                             fontWeight3 = medium;
                             z5 = false;
                         } else {
                             i8 = i3;
                             modifier4 = modifier2;
-                            j3 = jM11019getOnBackground0d7_KjU;
+                            j3 = jM11031getOnBackground0d7_KjU;
                             fontWeight3 = medium;
                             z5 = z2;
                         }
@@ -896,11 +895,11 @@ public final class ComponentsKt {
                     ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -706776602, "C72@2363L11,69@2258L151,74@2422L204:Components.kt#qp1x42");
                     int i17 = i8;
                     Modifier modifier8 = modifier4;
-                    TextKt.m10784TextNvy7gAk(label, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i17 & 14) | 24576, 0, 262122);
+                    TextKt.m10796TextNvy7gAk(label, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i17 & 14) | 24576, 0, 262122);
                     int i18 = i17 >> 3;
                     long j7 = j3;
                     FontWeight fontWeight7 = fontWeight3;
-                    TextKt.m10784TextNvy7gAk(value, null, j7, null, TextUnitKt.getSp(14), null, fontWeight7, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8036getEnde0LSkKk()), 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i18 & 896) | (i18 & 14) | 24576 | (3670016 & (i17 << 6)), 0, 261034);
+                    TextKt.m10796TextNvy7gAk(value, null, j7, null, TextUnitKt.getSp(14), null, fontWeight7, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8036getEnde0LSkKk()), 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i18 & 896) | (i18 & 14) | 24576 | (3670016 & (i17 << 6)), 0, 261034);
                     medium = fontWeight7;
                     composerStartRestartGroup = composerStartRestartGroup;
                     ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
@@ -912,7 +911,7 @@ public final class ComponentsKt {
                     if (!z5) {
                         composerStartRestartGroup.startReplaceGroup(-1602678340);
                         ComposerKt.sourceInformation(composerStartRestartGroup, "83@2707L11,83@2670L93");
-                        DividerKt.m10429HorizontalDivider9IZ8Weo(null, 0.0f, Color.m5344copywmQWz5c$default(MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11036getOnSurfaceVariantActions0d7_KjU(), 0.15f, 0.0f, 0.0f, 0.0f, 14, null), composerStartRestartGroup, 0, 3);
+                        Color.m5344copywmQWz5c$default(MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11048getOnSurfaceVariantActions0d7_KjU(), 0.15f, 0.0f, 0.0f, 0.0f, 14, null);
                         composerStartRestartGroup.endReplaceGroup();
                     } else {
                         composerStartRestartGroup.startReplaceGroup(-1602565903);
@@ -933,7 +932,7 @@ public final class ComponentsKt {
                 } else {
                     composerStartRestartGroup.skipToGroupEnd();
                     modifier3 = modifier2;
-                    j2 = jM11019getOnBackground0d7_KjU;
+                    j2 = jM11031getOnBackground0d7_KjU;
                     z4 = z2;
                 }
                 fontWeight2 = medium;
@@ -962,7 +961,7 @@ public final class ComponentsKt {
                         modifier2 = Modifier.INSTANCE;
                     }
                     if ((i2 & 8) != 0) {
-                        jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU();
+                        jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU();
                         i3 &= -7169;
                     }
                     if (i4 != 0) {
@@ -971,13 +970,13 @@ public final class ComponentsKt {
                     if (i6 != 0) {
                         i8 = i3;
                         modifier4 = modifier2;
-                        j3 = jM11019getOnBackground0d7_KjU;
+                        j3 = jM11031getOnBackground0d7_KjU;
                         fontWeight3 = medium;
                         z5 = false;
                     } else {
                         i8 = i3;
                         modifier4 = modifier2;
-                        j3 = jM11019getOnBackground0d7_KjU;
+                        j3 = jM11031getOnBackground0d7_KjU;
                         fontWeight3 = medium;
                         z5 = z2;
                     }
@@ -986,7 +985,7 @@ public final class ComponentsKt {
                         modifier2 = Modifier.INSTANCE;
                     }
                     if ((i2 & 8) != 0) {
-                        jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU();
+                        jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU();
                         i3 &= -7169;
                     }
                     if (i4 != 0) {
@@ -995,13 +994,13 @@ public final class ComponentsKt {
                     if (i6 != 0) {
                         i8 = i3;
                         modifier4 = modifier2;
-                        j3 = jM11019getOnBackground0d7_KjU;
+                        j3 = jM11031getOnBackground0d7_KjU;
                         fontWeight3 = medium;
                         z5 = false;
                     } else {
                         i8 = i3;
                         modifier4 = modifier2;
-                        j3 = jM11019getOnBackground0d7_KjU;
+                        j3 = jM11031getOnBackground0d7_KjU;
                         fontWeight3 = medium;
                         z5 = z2;
                     }
@@ -1068,11 +1067,11 @@ public final class ComponentsKt {
                 ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -706776602, "C72@2363L11,69@2258L151,74@2422L204:Components.kt#qp1x42");
                 int i19 = i8;
                 Modifier modifier9 = modifier4;
-                TextKt.m10784TextNvy7gAk(label, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i19 & 14) | 24576, 0, 262122);
+                TextKt.m10796TextNvy7gAk(label, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i19 & 14) | 24576, 0, 262122);
                 int i110 = i19 >> 3;
                 long j8 = j3;
                 FontWeight fontWeight8 = fontWeight3;
-                TextKt.m10784TextNvy7gAk(value, null, j8, null, TextUnitKt.getSp(14), null, fontWeight8, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8036getEnde0LSkKk()), 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i110 & 896) | (i110 & 14) | 24576 | (3670016 & (i19 << 6)), 0, 261034);
+                TextKt.m10796TextNvy7gAk(value, null, j8, null, TextUnitKt.getSp(14), null, fontWeight8, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8036getEnde0LSkKk()), 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i110 & 896) | (i110 & 14) | 24576 | (3670016 & (i19 << 6)), 0, 261034);
                 medium = fontWeight8;
                 composerStartRestartGroup = composerStartRestartGroup;
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
@@ -1084,7 +1083,7 @@ public final class ComponentsKt {
                 if (!z5) {
                     composerStartRestartGroup.startReplaceGroup(-1602678340);
                     ComposerKt.sourceInformation(composerStartRestartGroup, "83@2707L11,83@2670L93");
-                    DividerKt.m10429HorizontalDivider9IZ8Weo(null, 0.0f, Color.m5344copywmQWz5c$default(MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11036getOnSurfaceVariantActions0d7_KjU(), 0.15f, 0.0f, 0.0f, 0.0f, 14, null), composerStartRestartGroup, 0, 3);
+                    Color.m5344copywmQWz5c$default(MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11048getOnSurfaceVariantActions0d7_KjU(), 0.15f, 0.0f, 0.0f, 0.0f, 14, null);
                     composerStartRestartGroup.endReplaceGroup();
                 } else {
                     composerStartRestartGroup.startReplaceGroup(-1602565903);
@@ -1105,7 +1104,7 @@ public final class ComponentsKt {
             } else {
                 composerStartRestartGroup.skipToGroupEnd();
                 modifier3 = modifier2;
-                j2 = jM11019getOnBackground0d7_KjU;
+                j2 = jM11031getOnBackground0d7_KjU;
                 z4 = z2;
             }
             fontWeight2 = medium;
@@ -1122,7 +1121,7 @@ public final class ComponentsKt {
         i3 |= 384;
         modifier2 = modifier;
         if ((i & 3072) == 0) {
-            jM11019getOnBackground0d7_KjU = j;
+            jM11031getOnBackground0d7_KjU = j;
             if ((i2 & 8) == 0) {
                 i9 = 1024;
             } else {
@@ -1130,7 +1129,7 @@ public final class ComponentsKt {
             }
             i3 |= i9;
         } else {
-            jM11019getOnBackground0d7_KjU = j;
+            jM11031getOnBackground0d7_KjU = j;
         }
         i4 = i2 & 16;
         if (i4 != 0) {
@@ -1167,7 +1166,7 @@ public final class ComponentsKt {
                             modifier2 = Modifier.INSTANCE;
                         }
                         if ((i2 & 8) != 0) {
-                            jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU();
+                            jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU();
                             i3 &= -7169;
                         }
                         if (i4 != 0) {
@@ -1176,13 +1175,13 @@ public final class ComponentsKt {
                         if (i6 != 0) {
                             i8 = i3;
                             modifier4 = modifier2;
-                            j3 = jM11019getOnBackground0d7_KjU;
+                            j3 = jM11031getOnBackground0d7_KjU;
                             fontWeight3 = medium;
                             z5 = false;
                         } else {
                             i8 = i3;
                             modifier4 = modifier2;
-                            j3 = jM11019getOnBackground0d7_KjU;
+                            j3 = jM11031getOnBackground0d7_KjU;
                             fontWeight3 = medium;
                             z5 = z2;
                         }
@@ -1191,7 +1190,7 @@ public final class ComponentsKt {
                             modifier2 = Modifier.INSTANCE;
                         }
                         if ((i2 & 8) != 0) {
-                            jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU();
+                            jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU();
                             i3 &= -7169;
                         }
                         if (i4 != 0) {
@@ -1200,13 +1199,13 @@ public final class ComponentsKt {
                         if (i6 != 0) {
                             i8 = i3;
                             modifier4 = modifier2;
-                            j3 = jM11019getOnBackground0d7_KjU;
+                            j3 = jM11031getOnBackground0d7_KjU;
                             fontWeight3 = medium;
                             z5 = false;
                         } else {
                             i8 = i3;
                             modifier4 = modifier2;
-                            j3 = jM11019getOnBackground0d7_KjU;
+                            j3 = jM11031getOnBackground0d7_KjU;
                             fontWeight3 = medium;
                             z5 = z2;
                         }
@@ -1273,11 +1272,11 @@ public final class ComponentsKt {
                     ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -706776602, "C72@2363L11,69@2258L151,74@2422L204:Components.kt#qp1x42");
                     int i111 = i8;
                     Modifier modifier10 = modifier4;
-                    TextKt.m10784TextNvy7gAk(label, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i111 & 14) | 24576, 0, 262122);
+                    TextKt.m10796TextNvy7gAk(label, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i111 & 14) | 24576, 0, 262122);
                     int i112 = i111 >> 3;
                     long j9 = j3;
                     FontWeight fontWeight9 = fontWeight3;
-                    TextKt.m10784TextNvy7gAk(value, null, j9, null, TextUnitKt.getSp(14), null, fontWeight9, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8036getEnde0LSkKk()), 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i112 & 896) | (i112 & 14) | 24576 | (3670016 & (i111 << 6)), 0, 261034);
+                    TextKt.m10796TextNvy7gAk(value, null, j9, null, TextUnitKt.getSp(14), null, fontWeight9, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8036getEnde0LSkKk()), 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i112 & 896) | (i112 & 14) | 24576 | (3670016 & (i111 << 6)), 0, 261034);
                     medium = fontWeight9;
                     composerStartRestartGroup = composerStartRestartGroup;
                     ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
@@ -1289,7 +1288,7 @@ public final class ComponentsKt {
                     if (!z5) {
                         composerStartRestartGroup.startReplaceGroup(-1602678340);
                         ComposerKt.sourceInformation(composerStartRestartGroup, "83@2707L11,83@2670L93");
-                        DividerKt.m10429HorizontalDivider9IZ8Weo(null, 0.0f, Color.m5344copywmQWz5c$default(MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11036getOnSurfaceVariantActions0d7_KjU(), 0.15f, 0.0f, 0.0f, 0.0f, 14, null), composerStartRestartGroup, 0, 3);
+                        Color.m5344copywmQWz5c$default(MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11048getOnSurfaceVariantActions0d7_KjU(), 0.15f, 0.0f, 0.0f, 0.0f, 14, null);
                         composerStartRestartGroup.endReplaceGroup();
                     } else {
                         composerStartRestartGroup.startReplaceGroup(-1602565903);
@@ -1310,7 +1309,7 @@ public final class ComponentsKt {
                 } else {
                     composerStartRestartGroup.skipToGroupEnd();
                     modifier3 = modifier2;
-                    j2 = jM11019getOnBackground0d7_KjU;
+                    j2 = jM11031getOnBackground0d7_KjU;
                     z4 = z2;
                 }
                 fontWeight2 = medium;
@@ -1339,7 +1338,7 @@ public final class ComponentsKt {
                         modifier2 = Modifier.INSTANCE;
                     }
                     if ((i2 & 8) != 0) {
-                        jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU();
+                        jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU();
                         i3 &= -7169;
                     }
                     if (i4 != 0) {
@@ -1348,13 +1347,13 @@ public final class ComponentsKt {
                     if (i6 != 0) {
                         i8 = i3;
                         modifier4 = modifier2;
-                        j3 = jM11019getOnBackground0d7_KjU;
+                        j3 = jM11031getOnBackground0d7_KjU;
                         fontWeight3 = medium;
                         z5 = false;
                     } else {
                         i8 = i3;
                         modifier4 = modifier2;
-                        j3 = jM11019getOnBackground0d7_KjU;
+                        j3 = jM11031getOnBackground0d7_KjU;
                         fontWeight3 = medium;
                         z5 = z2;
                     }
@@ -1363,7 +1362,7 @@ public final class ComponentsKt {
                         modifier2 = Modifier.INSTANCE;
                     }
                     if ((i2 & 8) != 0) {
-                        jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU();
+                        jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU();
                         i3 &= -7169;
                     }
                     if (i4 != 0) {
@@ -1372,13 +1371,13 @@ public final class ComponentsKt {
                     if (i6 != 0) {
                         i8 = i3;
                         modifier4 = modifier2;
-                        j3 = jM11019getOnBackground0d7_KjU;
+                        j3 = jM11031getOnBackground0d7_KjU;
                         fontWeight3 = medium;
                         z5 = false;
                     } else {
                         i8 = i3;
                         modifier4 = modifier2;
-                        j3 = jM11019getOnBackground0d7_KjU;
+                        j3 = jM11031getOnBackground0d7_KjU;
                         fontWeight3 = medium;
                         z5 = z2;
                     }
@@ -1445,11 +1444,11 @@ public final class ComponentsKt {
                 ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -706776602, "C72@2363L11,69@2258L151,74@2422L204:Components.kt#qp1x42");
                 int i113 = i8;
                 Modifier modifier11 = modifier4;
-                TextKt.m10784TextNvy7gAk(label, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i113 & 14) | 24576, 0, 262122);
+                TextKt.m10796TextNvy7gAk(label, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i113 & 14) | 24576, 0, 262122);
                 int i114 = i113 >> 3;
                 long j10 = j3;
                 FontWeight fontWeight10 = fontWeight3;
-                TextKt.m10784TextNvy7gAk(value, null, j10, null, TextUnitKt.getSp(14), null, fontWeight10, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8036getEnde0LSkKk()), 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i114 & 896) | (i114 & 14) | 24576 | (3670016 & (i113 << 6)), 0, 261034);
+                TextKt.m10796TextNvy7gAk(value, null, j10, null, TextUnitKt.getSp(14), null, fontWeight10, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8036getEnde0LSkKk()), 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i114 & 896) | (i114 & 14) | 24576 | (3670016 & (i113 << 6)), 0, 261034);
                 medium = fontWeight10;
                 composerStartRestartGroup = composerStartRestartGroup;
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
@@ -1461,7 +1460,7 @@ public final class ComponentsKt {
                 if (!z5) {
                     composerStartRestartGroup.startReplaceGroup(-1602678340);
                     ComposerKt.sourceInformation(composerStartRestartGroup, "83@2707L11,83@2670L93");
-                    DividerKt.m10429HorizontalDivider9IZ8Weo(null, 0.0f, Color.m5344copywmQWz5c$default(MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11036getOnSurfaceVariantActions0d7_KjU(), 0.15f, 0.0f, 0.0f, 0.0f, 14, null), composerStartRestartGroup, 0, 3);
+                    Color.m5344copywmQWz5c$default(MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11048getOnSurfaceVariantActions0d7_KjU(), 0.15f, 0.0f, 0.0f, 0.0f, 14, null);
                     composerStartRestartGroup.endReplaceGroup();
                 } else {
                     composerStartRestartGroup.startReplaceGroup(-1602565903);
@@ -1482,7 +1481,7 @@ public final class ComponentsKt {
             } else {
                 composerStartRestartGroup.skipToGroupEnd();
                 modifier3 = modifier2;
-                j2 = jM11019getOnBackground0d7_KjU;
+                j2 = jM11031getOnBackground0d7_KjU;
                 z4 = z2;
             }
             fontWeight2 = medium;
@@ -1522,7 +1521,7 @@ public final class ComponentsKt {
                         modifier2 = Modifier.INSTANCE;
                     }
                     if ((i2 & 8) != 0) {
-                        jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU();
+                        jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU();
                         i3 &= -7169;
                     }
                     if (i4 != 0) {
@@ -1531,13 +1530,13 @@ public final class ComponentsKt {
                     if (i6 != 0) {
                         i8 = i3;
                         modifier4 = modifier2;
-                        j3 = jM11019getOnBackground0d7_KjU;
+                        j3 = jM11031getOnBackground0d7_KjU;
                         fontWeight3 = medium;
                         z5 = false;
                     } else {
                         i8 = i3;
                         modifier4 = modifier2;
-                        j3 = jM11019getOnBackground0d7_KjU;
+                        j3 = jM11031getOnBackground0d7_KjU;
                         fontWeight3 = medium;
                         z5 = z2;
                     }
@@ -1546,7 +1545,7 @@ public final class ComponentsKt {
                         modifier2 = Modifier.INSTANCE;
                     }
                     if ((i2 & 8) != 0) {
-                        jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU();
+                        jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU();
                         i3 &= -7169;
                     }
                     if (i4 != 0) {
@@ -1555,13 +1554,13 @@ public final class ComponentsKt {
                     if (i6 != 0) {
                         i8 = i3;
                         modifier4 = modifier2;
-                        j3 = jM11019getOnBackground0d7_KjU;
+                        j3 = jM11031getOnBackground0d7_KjU;
                         fontWeight3 = medium;
                         z5 = false;
                     } else {
                         i8 = i3;
                         modifier4 = modifier2;
-                        j3 = jM11019getOnBackground0d7_KjU;
+                        j3 = jM11031getOnBackground0d7_KjU;
                         fontWeight3 = medium;
                         z5 = z2;
                     }
@@ -1628,11 +1627,11 @@ public final class ComponentsKt {
                 ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -706776602, "C72@2363L11,69@2258L151,74@2422L204:Components.kt#qp1x42");
                 int i115 = i8;
                 Modifier modifier12 = modifier4;
-                TextKt.m10784TextNvy7gAk(label, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i115 & 14) | 24576, 0, 262122);
+                TextKt.m10796TextNvy7gAk(label, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i115 & 14) | 24576, 0, 262122);
                 int i116 = i115 >> 3;
                 long j11 = j3;
                 FontWeight fontWeight11 = fontWeight3;
-                TextKt.m10784TextNvy7gAk(value, null, j11, null, TextUnitKt.getSp(14), null, fontWeight11, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8036getEnde0LSkKk()), 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i116 & 896) | (i116 & 14) | 24576 | (3670016 & (i115 << 6)), 0, 261034);
+                TextKt.m10796TextNvy7gAk(value, null, j11, null, TextUnitKt.getSp(14), null, fontWeight11, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8036getEnde0LSkKk()), 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i116 & 896) | (i116 & 14) | 24576 | (3670016 & (i115 << 6)), 0, 261034);
                 medium = fontWeight11;
                 composerStartRestartGroup = composerStartRestartGroup;
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
@@ -1644,7 +1643,7 @@ public final class ComponentsKt {
                 if (!z5) {
                     composerStartRestartGroup.startReplaceGroup(-1602678340);
                     ComposerKt.sourceInformation(composerStartRestartGroup, "83@2707L11,83@2670L93");
-                    DividerKt.m10429HorizontalDivider9IZ8Weo(null, 0.0f, Color.m5344copywmQWz5c$default(MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11036getOnSurfaceVariantActions0d7_KjU(), 0.15f, 0.0f, 0.0f, 0.0f, 14, null), composerStartRestartGroup, 0, 3);
+                    Color.m5344copywmQWz5c$default(MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11048getOnSurfaceVariantActions0d7_KjU(), 0.15f, 0.0f, 0.0f, 0.0f, 14, null);
                     composerStartRestartGroup.endReplaceGroup();
                 } else {
                     composerStartRestartGroup.startReplaceGroup(-1602565903);
@@ -1665,7 +1664,7 @@ public final class ComponentsKt {
             } else {
                 composerStartRestartGroup.skipToGroupEnd();
                 modifier3 = modifier2;
-                j2 = jM11019getOnBackground0d7_KjU;
+                j2 = jM11031getOnBackground0d7_KjU;
                 z4 = z2;
             }
             fontWeight2 = medium;
@@ -1694,7 +1693,7 @@ public final class ComponentsKt {
                     modifier2 = Modifier.INSTANCE;
                 }
                 if ((i2 & 8) != 0) {
-                    jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU();
+                    jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU();
                     i3 &= -7169;
                 }
                 if (i4 != 0) {
@@ -1703,13 +1702,13 @@ public final class ComponentsKt {
                 if (i6 != 0) {
                     i8 = i3;
                     modifier4 = modifier2;
-                    j3 = jM11019getOnBackground0d7_KjU;
+                    j3 = jM11031getOnBackground0d7_KjU;
                     fontWeight3 = medium;
                     z5 = false;
                 } else {
                     i8 = i3;
                     modifier4 = modifier2;
-                    j3 = jM11019getOnBackground0d7_KjU;
+                    j3 = jM11031getOnBackground0d7_KjU;
                     fontWeight3 = medium;
                     z5 = z2;
                 }
@@ -1718,7 +1717,7 @@ public final class ComponentsKt {
                     modifier2 = Modifier.INSTANCE;
                 }
                 if ((i2 & 8) != 0) {
-                    jM11019getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU();
+                    jM11031getOnBackground0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU();
                     i3 &= -7169;
                 }
                 if (i4 != 0) {
@@ -1727,13 +1726,13 @@ public final class ComponentsKt {
                 if (i6 != 0) {
                     i8 = i3;
                     modifier4 = modifier2;
-                    j3 = jM11019getOnBackground0d7_KjU;
+                    j3 = jM11031getOnBackground0d7_KjU;
                     fontWeight3 = medium;
                     z5 = false;
                 } else {
                     i8 = i3;
                     modifier4 = modifier2;
-                    j3 = jM11019getOnBackground0d7_KjU;
+                    j3 = jM11031getOnBackground0d7_KjU;
                     fontWeight3 = medium;
                     z5 = z2;
                 }
@@ -1800,11 +1799,11 @@ public final class ComponentsKt {
             ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -706776602, "C72@2363L11,69@2258L151,74@2422L204:Components.kt#qp1x42");
             int i117 = i8;
             Modifier modifier13 = modifier4;
-            TextKt.m10784TextNvy7gAk(label, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i117 & 14) | 24576, 0, 262122);
+            TextKt.m10796TextNvy7gAk(label, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i117 & 14) | 24576, 0, 262122);
             int i118 = i117 >> 3;
             long j12 = j3;
             FontWeight fontWeight12 = fontWeight3;
-            TextKt.m10784TextNvy7gAk(value, null, j12, null, TextUnitKt.getSp(14), null, fontWeight12, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8036getEnde0LSkKk()), 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i118 & 896) | (i118 & 14) | 24576 | (3670016 & (i117 << 6)), 0, 261034);
+            TextKt.m10796TextNvy7gAk(value, null, j12, null, TextUnitKt.getSp(14), null, fontWeight12, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8036getEnde0LSkKk()), 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, (i118 & 896) | (i118 & 14) | 24576 | (3670016 & (i117 << 6)), 0, 261034);
             medium = fontWeight12;
             composerStartRestartGroup = composerStartRestartGroup;
             ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
@@ -1816,7 +1815,7 @@ public final class ComponentsKt {
             if (!z5) {
                 composerStartRestartGroup.startReplaceGroup(-1602678340);
                 ComposerKt.sourceInformation(composerStartRestartGroup, "83@2707L11,83@2670L93");
-                DividerKt.m10429HorizontalDivider9IZ8Weo(null, 0.0f, Color.m5344copywmQWz5c$default(MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11036getOnSurfaceVariantActions0d7_KjU(), 0.15f, 0.0f, 0.0f, 0.0f, 14, null), composerStartRestartGroup, 0, 3);
+                Color.m5344copywmQWz5c$default(MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11048getOnSurfaceVariantActions0d7_KjU(), 0.15f, 0.0f, 0.0f, 0.0f, 14, null);
                 composerStartRestartGroup.endReplaceGroup();
             } else {
                 composerStartRestartGroup.startReplaceGroup(-1602565903);
@@ -1837,7 +1836,7 @@ public final class ComponentsKt {
         } else {
             composerStartRestartGroup.skipToGroupEnd();
             modifier3 = modifier2;
-            j2 = jM11019getOnBackground0d7_KjU;
+            j2 = jM11031getOnBackground0d7_KjU;
             z4 = z2;
         }
         fontWeight2 = medium;
@@ -1903,7 +1902,7 @@ public final class ComponentsKt {
                     ComposerKt.traceEventStart(-1234574154, i4, -1, "com.byd.lite.ui.components.BatteryBar (Components.kt:90)");
                 }
                 float fCoerceIn = RangesKt.coerceIn(i, 0, 100) / 100.0f;
-                Modifier modifierM285backgroundbw27NRU = BackgroundKt.m285backgroundbw27NRU(SizeKt.m1101height3ABfNKs(SizeKt.fillMaxWidth$default(companion, 0.0f, 1, null), Dp.m8157constructorimpl(10.0f)), MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11044getSecondaryContainer0d7_KjU(), RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(5.0f)));
+                Modifier modifierM285backgroundbw27NRU = BackgroundKt.m285backgroundbw27NRU(SizeKt.m1101height3ABfNKs(SizeKt.fillMaxWidth$default(companion, 0.0f, 1, null), Dp.m8157constructorimpl(10.0f)), MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11056getSecondaryContainer0d7_KjU(), RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(5.0f)));
                 ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 1042775818, "CC(Box)N(modifier,contentAlignment,propagateMinConstraints,content)71@3424L131:Box.kt#2w3rfo");
                 MeasurePolicy measurePolicyMaybeCachedBoxMeasurePolicy = BoxKt.maybeCachedBoxMeasurePolicy(Alignment.INSTANCE.getTopStart(), false);
                 ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -1159599143, "CC(Layout)N(content,modifier,measurePolicy)81@3355L27,84@3521L415:Layout.kt#80mrfh");
@@ -1930,7 +1929,7 @@ public final class ComponentsKt {
                 ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 1833054614, "C72@3469L9:Box.kt#2w3rfo");
                 BoxScopeInstance boxScopeInstance = BoxScopeInstance.INSTANCE;
                 ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 1903200007, "C102@3273L11,98@3126L204:Components.kt#qp1x42");
-                BoxKt.Box(BackgroundKt.m285backgroundbw27NRU(SizeKt.m1101height3ABfNKs(SizeKt.fillMaxWidth(Modifier.INSTANCE, fCoerceIn), Dp.m8157constructorimpl(10.0f)), MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11040getPrimary0d7_KjU(), RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(5.0f))), composerStartRestartGroup, 0);
+                BoxKt.Box(BackgroundKt.m285backgroundbw27NRU(SizeKt.m1101height3ABfNKs(SizeKt.fillMaxWidth(Modifier.INSTANCE, fCoerceIn), Dp.m8157constructorimpl(10.0f)), MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11052getPrimary0d7_KjU(), RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(5.0f))), composerStartRestartGroup, 0);
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
                 composerStartRestartGroup.endNode();
@@ -1971,7 +1970,7 @@ public final class ComponentsKt {
                 ComposerKt.traceEventStart(-1234574154, i4, -1, "com.byd.lite.ui.components.BatteryBar (Components.kt:90)");
             }
             float fCoerceIn2 = RangesKt.coerceIn(i, 0, 100) / 100.0f;
-            Modifier modifierM285backgroundbw27NRU2 = BackgroundKt.m285backgroundbw27NRU(SizeKt.m1101height3ABfNKs(SizeKt.fillMaxWidth$default(companion, 0.0f, 1, null), Dp.m8157constructorimpl(10.0f)), MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11044getSecondaryContainer0d7_KjU(), RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(5.0f)));
+            Modifier modifierM285backgroundbw27NRU2 = BackgroundKt.m285backgroundbw27NRU(SizeKt.m1101height3ABfNKs(SizeKt.fillMaxWidth$default(companion, 0.0f, 1, null), Dp.m8157constructorimpl(10.0f)), MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11056getSecondaryContainer0d7_KjU(), RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(5.0f)));
             ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 1042775818, "CC(Box)N(modifier,contentAlignment,propagateMinConstraints,content)71@3424L131:Box.kt#2w3rfo");
             MeasurePolicy measurePolicyMaybeCachedBoxMeasurePolicy2 = BoxKt.maybeCachedBoxMeasurePolicy(Alignment.INSTANCE.getTopStart(), false);
             ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -1159599143, "CC(Layout)N(content,modifier,measurePolicy)81@3355L27,84@3521L415:Layout.kt#80mrfh");
@@ -1998,7 +1997,7 @@ public final class ComponentsKt {
             ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 1833054614, "C72@3469L9:Box.kt#2w3rfo");
             BoxScopeInstance boxScopeInstance2 = BoxScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 1903200007, "C102@3273L11,98@3126L204:Components.kt#qp1x42");
-            BoxKt.Box(BackgroundKt.m285backgroundbw27NRU(SizeKt.m1101height3ABfNKs(SizeKt.fillMaxWidth(Modifier.INSTANCE, fCoerceIn2), Dp.m8157constructorimpl(10.0f)), MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11040getPrimary0d7_KjU(), RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(5.0f))), composerStartRestartGroup, 0);
+            BoxKt.Box(BackgroundKt.m285backgroundbw27NRU(SizeKt.m1101height3ABfNKs(SizeKt.fillMaxWidth(Modifier.INSTANCE, fCoerceIn2), Dp.m8157constructorimpl(10.0f)), MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11052getPrimary0d7_KjU(), RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(5.0f))), composerStartRestartGroup, 0);
             ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
             ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
             composerStartRestartGroup.endNode();
@@ -2165,13 +2164,13 @@ public final class ComponentsKt {
                         ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -803150017, "C121@3769L11,116@3582L222:Components.kt#qp1x42");
                         Modifier modifier4 = companion;
                         i12 = i4;
-                        TextKt.m10784TextNvy7gAk(value, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU(), null, TextUnitKt.getSp(i11), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, TextUnitKt.getSp(i11 + 4), 0, false, 0, 0, null, null, composerStartRestartGroup, (i4 & 14) | 1572864, 0, 260010);
+                        TextKt.m10796TextNvy7gAk(value, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU(), null, TextUnitKt.getSp(i11), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, TextUnitKt.getSp(i11 + 4), 0, false, 0, 0, null, null, composerStartRestartGroup, (i4 & 14) | 1572864, 0, 260010);
                         composer2 = composerStartRestartGroup;
                         if (str4 != null) {
                             composer2.startReplaceGroup(-802897585);
                             ComposerKt.sourceInformation(composer2, "127@3949L11,124@3845L224");
                             str5 = str4;
-                            TextKt.m10784TextNvy7gAk(str5, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(2.0f), 0.0f, 0.0f, Dp.m8157constructorimpl(6.0f), 6, null), MiuixTheme.INSTANCE.getColorScheme(composer2, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(16), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, ((i12 >> 3) & 14) | 24624, 0, 262120);
+                            TextKt.m10796TextNvy7gAk(str5, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(2.0f), 0.0f, 0.0f, Dp.m8157constructorimpl(6.0f), 6, null), MiuixTheme.INSTANCE.getColorScheme(composer2, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(16), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, ((i12 >> 3) & 14) | 24624, 0, 262120);
                             composer2.endReplaceGroup();
                         } else {
                             str5 = str4;
@@ -2262,13 +2261,13 @@ public final class ComponentsKt {
                     ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -803150017, "C121@3769L11,116@3582L222:Components.kt#qp1x42");
                     Modifier modifier5 = companion;
                     i12 = i4;
-                    TextKt.m10784TextNvy7gAk(value, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU(), null, TextUnitKt.getSp(i11), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, TextUnitKt.getSp(i11 + 4), 0, false, 0, 0, null, null, composerStartRestartGroup, (i4 & 14) | 1572864, 0, 260010);
+                    TextKt.m10796TextNvy7gAk(value, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU(), null, TextUnitKt.getSp(i11), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, TextUnitKt.getSp(i11 + 4), 0, false, 0, 0, null, null, composerStartRestartGroup, (i4 & 14) | 1572864, 0, 260010);
                     composer2 = composerStartRestartGroup;
                     if (str4 != null) {
                         composer2.startReplaceGroup(-802897585);
                         ComposerKt.sourceInformation(composer2, "127@3949L11,124@3845L224");
                         str5 = str4;
-                        TextKt.m10784TextNvy7gAk(str5, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(2.0f), 0.0f, 0.0f, Dp.m8157constructorimpl(6.0f), 6, null), MiuixTheme.INSTANCE.getColorScheme(composer2, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(16), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, ((i12 >> 3) & 14) | 24624, 0, 262120);
+                        TextKt.m10796TextNvy7gAk(str5, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(2.0f), 0.0f, 0.0f, Dp.m8157constructorimpl(6.0f), 6, null), MiuixTheme.INSTANCE.getColorScheme(composer2, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(16), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, ((i12 >> 3) & 14) | 24624, 0, 262120);
                         composer2.endReplaceGroup();
                     } else {
                         str5 = str4;
@@ -2370,13 +2369,13 @@ public final class ComponentsKt {
                     ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -803150017, "C121@3769L11,116@3582L222:Components.kt#qp1x42");
                     Modifier modifier6 = companion;
                     i12 = i4;
-                    TextKt.m10784TextNvy7gAk(value, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU(), null, TextUnitKt.getSp(i11), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, TextUnitKt.getSp(i11 + 4), 0, false, 0, 0, null, null, composerStartRestartGroup, (i4 & 14) | 1572864, 0, 260010);
+                    TextKt.m10796TextNvy7gAk(value, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU(), null, TextUnitKt.getSp(i11), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, TextUnitKt.getSp(i11 + 4), 0, false, 0, 0, null, null, composerStartRestartGroup, (i4 & 14) | 1572864, 0, 260010);
                     composer2 = composerStartRestartGroup;
                     if (str4 != null) {
                         composer2.startReplaceGroup(-802897585);
                         ComposerKt.sourceInformation(composer2, "127@3949L11,124@3845L224");
                         str5 = str4;
-                        TextKt.m10784TextNvy7gAk(str5, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(2.0f), 0.0f, 0.0f, Dp.m8157constructorimpl(6.0f), 6, null), MiuixTheme.INSTANCE.getColorScheme(composer2, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(16), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, ((i12 >> 3) & 14) | 24624, 0, 262120);
+                        TextKt.m10796TextNvy7gAk(str5, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(2.0f), 0.0f, 0.0f, Dp.m8157constructorimpl(6.0f), 6, null), MiuixTheme.INSTANCE.getColorScheme(composer2, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(16), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, ((i12 >> 3) & 14) | 24624, 0, 262120);
                         composer2.endReplaceGroup();
                     } else {
                         str5 = str4;
@@ -2467,13 +2466,13 @@ public final class ComponentsKt {
                 ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -803150017, "C121@3769L11,116@3582L222:Components.kt#qp1x42");
                 Modifier modifier7 = companion;
                 i12 = i4;
-                TextKt.m10784TextNvy7gAk(value, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU(), null, TextUnitKt.getSp(i11), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, TextUnitKt.getSp(i11 + 4), 0, false, 0, 0, null, null, composerStartRestartGroup, (i4 & 14) | 1572864, 0, 260010);
+                TextKt.m10796TextNvy7gAk(value, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU(), null, TextUnitKt.getSp(i11), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, TextUnitKt.getSp(i11 + 4), 0, false, 0, 0, null, null, composerStartRestartGroup, (i4 & 14) | 1572864, 0, 260010);
                 composer2 = composerStartRestartGroup;
                 if (str4 != null) {
                     composer2.startReplaceGroup(-802897585);
                     ComposerKt.sourceInformation(composer2, "127@3949L11,124@3845L224");
                     str5 = str4;
-                    TextKt.m10784TextNvy7gAk(str5, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(2.0f), 0.0f, 0.0f, Dp.m8157constructorimpl(6.0f), 6, null), MiuixTheme.INSTANCE.getColorScheme(composer2, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(16), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, ((i12 >> 3) & 14) | 24624, 0, 262120);
+                    TextKt.m10796TextNvy7gAk(str5, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(2.0f), 0.0f, 0.0f, Dp.m8157constructorimpl(6.0f), 6, null), MiuixTheme.INSTANCE.getColorScheme(composer2, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(16), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, ((i12 >> 3) & 14) | 24624, 0, 262120);
                     composer2.endReplaceGroup();
                 } else {
                     str5 = str4;
@@ -2586,13 +2585,13 @@ public final class ComponentsKt {
                     ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -803150017, "C121@3769L11,116@3582L222:Components.kt#qp1x42");
                     Modifier modifier8 = companion;
                     i12 = i4;
-                    TextKt.m10784TextNvy7gAk(value, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU(), null, TextUnitKt.getSp(i11), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, TextUnitKt.getSp(i11 + 4), 0, false, 0, 0, null, null, composerStartRestartGroup, (i4 & 14) | 1572864, 0, 260010);
+                    TextKt.m10796TextNvy7gAk(value, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU(), null, TextUnitKt.getSp(i11), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, TextUnitKt.getSp(i11 + 4), 0, false, 0, 0, null, null, composerStartRestartGroup, (i4 & 14) | 1572864, 0, 260010);
                     composer2 = composerStartRestartGroup;
                     if (str4 != null) {
                         composer2.startReplaceGroup(-802897585);
                         ComposerKt.sourceInformation(composer2, "127@3949L11,124@3845L224");
                         str5 = str4;
-                        TextKt.m10784TextNvy7gAk(str5, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(2.0f), 0.0f, 0.0f, Dp.m8157constructorimpl(6.0f), 6, null), MiuixTheme.INSTANCE.getColorScheme(composer2, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(16), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, ((i12 >> 3) & 14) | 24624, 0, 262120);
+                        TextKt.m10796TextNvy7gAk(str5, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(2.0f), 0.0f, 0.0f, Dp.m8157constructorimpl(6.0f), 6, null), MiuixTheme.INSTANCE.getColorScheme(composer2, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(16), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, ((i12 >> 3) & 14) | 24624, 0, 262120);
                         composer2.endReplaceGroup();
                     } else {
                         str5 = str4;
@@ -2683,13 +2682,13 @@ public final class ComponentsKt {
                 ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -803150017, "C121@3769L11,116@3582L222:Components.kt#qp1x42");
                 Modifier modifier9 = companion;
                 i12 = i4;
-                TextKt.m10784TextNvy7gAk(value, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU(), null, TextUnitKt.getSp(i11), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, TextUnitKt.getSp(i11 + 4), 0, false, 0, 0, null, null, composerStartRestartGroup, (i4 & 14) | 1572864, 0, 260010);
+                TextKt.m10796TextNvy7gAk(value, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU(), null, TextUnitKt.getSp(i11), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, TextUnitKt.getSp(i11 + 4), 0, false, 0, 0, null, null, composerStartRestartGroup, (i4 & 14) | 1572864, 0, 260010);
                 composer2 = composerStartRestartGroup;
                 if (str4 != null) {
                     composer2.startReplaceGroup(-802897585);
                     ComposerKt.sourceInformation(composer2, "127@3949L11,124@3845L224");
                     str5 = str4;
-                    TextKt.m10784TextNvy7gAk(str5, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(2.0f), 0.0f, 0.0f, Dp.m8157constructorimpl(6.0f), 6, null), MiuixTheme.INSTANCE.getColorScheme(composer2, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(16), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, ((i12 >> 3) & 14) | 24624, 0, 262120);
+                    TextKt.m10796TextNvy7gAk(str5, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(2.0f), 0.0f, 0.0f, Dp.m8157constructorimpl(6.0f), 6, null), MiuixTheme.INSTANCE.getColorScheme(composer2, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(16), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, ((i12 >> 3) & 14) | 24624, 0, 262120);
                     composer2.endReplaceGroup();
                 } else {
                     str5 = str4;
@@ -2791,13 +2790,13 @@ public final class ComponentsKt {
                 ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -803150017, "C121@3769L11,116@3582L222:Components.kt#qp1x42");
                 Modifier modifier10 = companion;
                 i12 = i4;
-                TextKt.m10784TextNvy7gAk(value, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU(), null, TextUnitKt.getSp(i11), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, TextUnitKt.getSp(i11 + 4), 0, false, 0, 0, null, null, composerStartRestartGroup, (i4 & 14) | 1572864, 0, 260010);
+                TextKt.m10796TextNvy7gAk(value, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU(), null, TextUnitKt.getSp(i11), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, TextUnitKt.getSp(i11 + 4), 0, false, 0, 0, null, null, composerStartRestartGroup, (i4 & 14) | 1572864, 0, 260010);
                 composer2 = composerStartRestartGroup;
                 if (str4 != null) {
                     composer2.startReplaceGroup(-802897585);
                     ComposerKt.sourceInformation(composer2, "127@3949L11,124@3845L224");
                     str5 = str4;
-                    TextKt.m10784TextNvy7gAk(str5, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(2.0f), 0.0f, 0.0f, Dp.m8157constructorimpl(6.0f), 6, null), MiuixTheme.INSTANCE.getColorScheme(composer2, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(16), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, ((i12 >> 3) & 14) | 24624, 0, 262120);
+                    TextKt.m10796TextNvy7gAk(str5, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(2.0f), 0.0f, 0.0f, Dp.m8157constructorimpl(6.0f), 6, null), MiuixTheme.INSTANCE.getColorScheme(composer2, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(16), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, ((i12 >> 3) & 14) | 24624, 0, 262120);
                     composer2.endReplaceGroup();
                 } else {
                     str5 = str4;
@@ -2888,13 +2887,13 @@ public final class ComponentsKt {
             ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -803150017, "C121@3769L11,116@3582L222:Components.kt#qp1x42");
             Modifier modifier11 = companion;
             i12 = i4;
-            TextKt.m10784TextNvy7gAk(value, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11019getOnBackground0d7_KjU(), null, TextUnitKt.getSp(i11), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, TextUnitKt.getSp(i11 + 4), 0, false, 0, 0, null, null, composerStartRestartGroup, (i4 & 14) | 1572864, 0, 260010);
+            TextKt.m10796TextNvy7gAk(value, null, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11031getOnBackground0d7_KjU(), null, TextUnitKt.getSp(i11), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, TextUnitKt.getSp(i11 + 4), 0, false, 0, 0, null, null, composerStartRestartGroup, (i4 & 14) | 1572864, 0, 260010);
             composer2 = composerStartRestartGroup;
             if (str4 != null) {
                 composer2.startReplaceGroup(-802897585);
                 ComposerKt.sourceInformation(composer2, "127@3949L11,124@3845L224");
                 str5 = str4;
-                TextKt.m10784TextNvy7gAk(str5, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(2.0f), 0.0f, 0.0f, Dp.m8157constructorimpl(6.0f), 6, null), MiuixTheme.INSTANCE.getColorScheme(composer2, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(16), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, ((i12 >> 3) & 14) | 24624, 0, 262120);
+                TextKt.m10796TextNvy7gAk(str5, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(2.0f), 0.0f, 0.0f, Dp.m8157constructorimpl(6.0f), 6, null), MiuixTheme.INSTANCE.getColorScheme(composer2, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(16), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, ((i12 >> 3) & 14) | 24624, 0, 262120);
                 composer2.endReplaceGroup();
             } else {
                 str5 = str4;
@@ -2948,7 +2947,7 @@ public final class ComponentsKt {
         final Modifier modifier3;
         ScopeUpdateScope scopeUpdateScopeEndRestartGroup;
         Modifier.Companion companion;
-        long jM11010getDisabledOnSurface0d7_KjU;
+        long jM11022getDisabledOnSurface0d7_KjU;
         Function0<ComposeUiNode> constructor;
         Intrinsics.checkNotNullParameter(text, "text");
         Composer composerStartRestartGroup = composer.startRestartGroup(-2137909727);
@@ -2988,11 +2987,11 @@ public final class ComponentsKt {
                 if (z) {
                     composerStartRestartGroup.startReplaceGroup(-1536875352);
                     ComposerKt.sourceInformation(composerStartRestartGroup, "141@4258L11");
-                    jM11010getDisabledOnSurface0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11040getPrimary0d7_KjU();
+                    jM11022getDisabledOnSurface0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11052getPrimary0d7_KjU();
                 } else {
                     composerStartRestartGroup.startReplaceGroup(-1536874190);
                     ComposerKt.sourceInformation(composerStartRestartGroup, "141@4294L11");
-                    jM11010getDisabledOnSurface0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11010getDisabledOnSurface0d7_KjU();
+                    jM11022getDisabledOnSurface0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11022getDisabledOnSurface0d7_KjU();
                 }
                 composerStartRestartGroup.endReplaceGroup();
                 Alignment.Vertical centerVertically = Alignment.INSTANCE.getCenterVertically();
@@ -3022,10 +3021,10 @@ public final class ComponentsKt {
                 ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 1456264949, "C101@5233L9:Row.kt#2w3rfo");
                 RowScopeInstance rowScopeInstance = RowScopeInstance.INSTANCE;
                 ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 1945768298, "C143@4411L175,149@4595L196:Components.kt#qp1x42");
-                BoxKt.Box(BackgroundKt.m285backgroundbw27NRU(SizeKt.fillMaxWidth(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(8.0f)), 0.02f), jM11010getDisabledOnSurface0d7_KjU, RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(4.0f))), composerStartRestartGroup, 0);
+                BoxKt.Box(BackgroundKt.m285backgroundbw27NRU(SizeKt.fillMaxWidth(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(8.0f)), 0.02f), jM11022getDisabledOnSurface0d7_KjU, RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(4.0f))), composerStartRestartGroup, 0);
                 composer2 = composerStartRestartGroup;
                 Modifier modifier4 = companion;
-                TextKt.m10784TextNvy7gAk(text, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(6.0f), 0.0f, 0.0f, 0.0f, 14, null), jM11010getDisabledOnSurface0d7_KjU, null, TextUnitKt.getSp(13), null, FontWeight.INSTANCE.getMedium(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, (i3 & 14) | 1597488, 0, 262056);
+                TextKt.m10796TextNvy7gAk(text, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(6.0f), 0.0f, 0.0f, 0.0f, 14, null), jM11022getDisabledOnSurface0d7_KjU, null, TextUnitKt.getSp(13), null, FontWeight.INSTANCE.getMedium(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, (i3 & 14) | 1597488, 0, 262056);
                 ComposerKt.sourceInformationMarkerEnd(composer2);
                 ComposerKt.sourceInformationMarkerEnd(composer2);
                 composer2.endNode();
@@ -3070,11 +3069,11 @@ public final class ComponentsKt {
             if (z) {
                 composerStartRestartGroup.startReplaceGroup(-1536875352);
                 ComposerKt.sourceInformation(composerStartRestartGroup, "141@4258L11");
-                jM11010getDisabledOnSurface0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11040getPrimary0d7_KjU();
+                jM11022getDisabledOnSurface0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11052getPrimary0d7_KjU();
             } else {
                 composerStartRestartGroup.startReplaceGroup(-1536874190);
                 ComposerKt.sourceInformation(composerStartRestartGroup, "141@4294L11");
-                jM11010getDisabledOnSurface0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11010getDisabledOnSurface0d7_KjU();
+                jM11022getDisabledOnSurface0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11022getDisabledOnSurface0d7_KjU();
             }
             composerStartRestartGroup.endReplaceGroup();
             Alignment.Vertical centerVertically2 = Alignment.INSTANCE.getCenterVertically();
@@ -3104,10 +3103,10 @@ public final class ComponentsKt {
             ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 1456264949, "C101@5233L9:Row.kt#2w3rfo");
             RowScopeInstance rowScopeInstance2 = RowScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 1945768298, "C143@4411L175,149@4595L196:Components.kt#qp1x42");
-            BoxKt.Box(BackgroundKt.m285backgroundbw27NRU(SizeKt.fillMaxWidth(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(8.0f)), 0.02f), jM11010getDisabledOnSurface0d7_KjU, RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(4.0f))), composerStartRestartGroup, 0);
+            BoxKt.Box(BackgroundKt.m285backgroundbw27NRU(SizeKt.fillMaxWidth(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(8.0f)), 0.02f), jM11022getDisabledOnSurface0d7_KjU, RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(4.0f))), composerStartRestartGroup, 0);
             composer2 = composerStartRestartGroup;
             Modifier modifier5 = companion;
-            TextKt.m10784TextNvy7gAk(text, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(6.0f), 0.0f, 0.0f, 0.0f, 14, null), jM11010getDisabledOnSurface0d7_KjU, null, TextUnitKt.getSp(13), null, FontWeight.INSTANCE.getMedium(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, (i3 & 14) | 1597488, 0, 262056);
+            TextKt.m10796TextNvy7gAk(text, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, Dp.m8157constructorimpl(6.0f), 0.0f, 0.0f, 0.0f, 14, null), jM11022getDisabledOnSurface0d7_KjU, null, TextUnitKt.getSp(13), null, FontWeight.INSTANCE.getMedium(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, (i3 & 14) | 1597488, 0, 262056);
             ComposerKt.sourceInformationMarkerEnd(composer2);
             ComposerKt.sourceInformationMarkerEnd(composer2);
             composer2.endNode();

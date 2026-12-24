@@ -28,7 +28,7 @@ public final class ComposableSingletons$SettingsScreenKt {
     public static final ComposableSingletons$SettingsScreenKt INSTANCE = new ComposableSingletons$SettingsScreenKt();
 
     /* JADX INFO: renamed from: lambda$-1414314632, reason: not valid java name */
-    private static Function3<LazyItemScope, Composer, Integer, Unit> f55lambda$1414314632 = ComposableLambdaKt.composableLambdaInstance(-1414314632, false, new Function3() { // from class: com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt$$ExternalSyntheticLambda0
+    private static Function3<LazyItemScope, Composer, Integer, Unit> f65lambda$1414314632 = ComposableLambdaKt.composableLambdaInstance(-1414314632, false, new Function3() { // from class: com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt$$ExternalSyntheticLambda0
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$SettingsScreenKt.lambda__1414314632$lambda$0((LazyItemScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -72,7 +72,7 @@ public final class ComposableSingletons$SettingsScreenKt {
     });
 
     /* JADX INFO: renamed from: lambda$-326548135, reason: not valid java name */
-    private static Function3<LazyItemScope, Composer, Integer, Unit> f59lambda$326548135 = ComposableLambdaKt.composableLambdaInstance(-326548135, false, new Function3() { // from class: com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt$$ExternalSyntheticLambda2
+    private static Function3<LazyItemScope, Composer, Integer, Unit> f69lambda$326548135 = ComposableLambdaKt.composableLambdaInstance(-326548135, false, new Function3() { // from class: com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt$$ExternalSyntheticLambda2
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$SettingsScreenKt.lambda__326548135$lambda$0((LazyItemScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -80,7 +80,7 @@ public final class ComposableSingletons$SettingsScreenKt {
     });
 
     /* JADX INFO: renamed from: lambda$-2031994145, reason: not valid java name */
-    private static Function3<LazyItemScope, Composer, Integer, Unit> f57lambda$2031994145 = ComposableLambdaKt.composableLambdaInstance(-2031994145, false, new Function3() { // from class: com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt$$ExternalSyntheticLambda3
+    private static Function3<LazyItemScope, Composer, Integer, Unit> f67lambda$2031994145 = ComposableLambdaKt.composableLambdaInstance(-2031994145, false, new Function3() { // from class: com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt$$ExternalSyntheticLambda3
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$SettingsScreenKt.lambda__2031994145$lambda$0((LazyItemScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -88,7 +88,7 @@ public final class ComposableSingletons$SettingsScreenKt {
     });
 
     /* JADX INFO: renamed from: lambda$-661693193, reason: not valid java name */
-    private static Function3<ColumnScope, Composer, Integer, Unit> f60lambda$661693193 = ComposableLambdaKt.composableLambdaInstance(-661693193, false, new Function3() { // from class: com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt$$ExternalSyntheticLambda4
+    private static Function3<ColumnScope, Composer, Integer, Unit> f70lambda$661693193 = ComposableLambdaKt.composableLambdaInstance(-661693193, false, new Function3() { // from class: com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt$$ExternalSyntheticLambda4
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$SettingsScreenKt.lambda__661693193$lambda$0((ColumnScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -102,7 +102,7 @@ public final class ComposableSingletons$SettingsScreenKt {
     });
 
     /* JADX INFO: renamed from: lambda$-1614105443, reason: not valid java name */
-    private static Function3<LazyItemScope, Composer, Integer, Unit> f56lambda$1614105443 = ComposableLambdaKt.composableLambdaInstance(-1614105443, false, new Function3() { // from class: com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt$$ExternalSyntheticLambda6
+    private static Function3<LazyItemScope, Composer, Integer, Unit> f66lambda$1614105443 = ComposableLambdaKt.composableLambdaInstance(-1614105443, false, new Function3() { // from class: com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt$$ExternalSyntheticLambda6
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$SettingsScreenKt.lambda__1614105443$lambda$0((LazyItemScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -110,7 +110,7 @@ public final class ComposableSingletons$SettingsScreenKt {
     });
 
     /* JADX INFO: renamed from: lambda$-243804491, reason: not valid java name */
-    private static Function3<ColumnScope, Composer, Integer, Unit> f58lambda$243804491 = ComposableLambdaKt.composableLambdaInstance(-243804491, false, new Function3() { // from class: com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt$$ExternalSyntheticLambda7
+    private static Function3<ColumnScope, Composer, Integer, Unit> f68lambda$243804491 = ComposableLambdaKt.composableLambdaInstance(-243804491, false, new Function3() { // from class: com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt$$ExternalSyntheticLambda7
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$SettingsScreenKt.lambda__243804491$lambda$0((ColumnScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -124,33 +124,33 @@ public final class ComposableSingletons$SettingsScreenKt {
     });
 
     /* JADX INFO: renamed from: getLambda$-1414314632$app, reason: not valid java name */
-    public final Function3<LazyItemScope, Composer, Integer, Unit> m8615getLambda$1414314632$app() {
-        return f55lambda$1414314632;
+    public final Function3<LazyItemScope, Composer, Integer, Unit> m8627getLambda$1414314632$app() {
+        return f65lambda$1414314632;
     }
 
     /* JADX INFO: renamed from: getLambda$-1614105443$app, reason: not valid java name */
-    public final Function3<LazyItemScope, Composer, Integer, Unit> m8616getLambda$1614105443$app() {
-        return f56lambda$1614105443;
+    public final Function3<LazyItemScope, Composer, Integer, Unit> m8628getLambda$1614105443$app() {
+        return f66lambda$1614105443;
     }
 
     /* JADX INFO: renamed from: getLambda$-2031994145$app, reason: not valid java name */
-    public final Function3<LazyItemScope, Composer, Integer, Unit> m8617getLambda$2031994145$app() {
-        return f57lambda$2031994145;
+    public final Function3<LazyItemScope, Composer, Integer, Unit> m8629getLambda$2031994145$app() {
+        return f67lambda$2031994145;
     }
 
     /* JADX INFO: renamed from: getLambda$-243804491$app, reason: not valid java name */
-    public final Function3<ColumnScope, Composer, Integer, Unit> m8618getLambda$243804491$app() {
-        return f58lambda$243804491;
+    public final Function3<ColumnScope, Composer, Integer, Unit> m8630getLambda$243804491$app() {
+        return f68lambda$243804491;
     }
 
     /* JADX INFO: renamed from: getLambda$-326548135$app, reason: not valid java name */
-    public final Function3<LazyItemScope, Composer, Integer, Unit> m8619getLambda$326548135$app() {
-        return f59lambda$326548135;
+    public final Function3<LazyItemScope, Composer, Integer, Unit> m8631getLambda$326548135$app() {
+        return f69lambda$326548135;
     }
 
     /* JADX INFO: renamed from: getLambda$-661693193$app, reason: not valid java name */
-    public final Function3<ColumnScope, Composer, Integer, Unit> m8620getLambda$661693193$app() {
-        return f60lambda$661693193;
+    public final Function3<ColumnScope, Composer, Integer, Unit> m8632getLambda$661693193$app() {
+        return f70lambda$661693193;
     }
 
     public final Function3<LazyItemScope, Composer, Integer, Unit> getLambda$1194102460$app() {
@@ -192,7 +192,7 @@ public final class ComposableSingletons$SettingsScreenKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(-1414314632, i, -1, "com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt.lambda$-1414314632.<anonymous> (SettingsScreen.kt:60)");
             }
-            SmallTitleKt.m10671SmallTitlecf5BqRc("数据源", null, 0L, null, composer, 6, 14);
+            SmallTitleKt.m10683SmallTitlecf5BqRc("数据源", null, 0L, null, composer, 6, 14);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -209,7 +209,7 @@ public final class ComposableSingletons$SettingsScreenKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(358325056, i, -1, "com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt.lambda$358325056.<anonymous> (SettingsScreen.kt:87)");
             }
-            SmallTitleKt.m10671SmallTitlecf5BqRc("车况轮询", null, 0L, null, composer, 6, 14);
+            SmallTitleKt.m10683SmallTitlecf5BqRc("车况轮询", null, 0L, null, composer, 6, 14);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -226,7 +226,7 @@ public final class ComposableSingletons$SettingsScreenKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(776213758, i, -1, "com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt.lambda$776213758.<anonymous> (SettingsScreen.kt:143)");
             }
-            SmallTitleKt.m10671SmallTitlecf5BqRc("云端登录", null, 0L, null, composer, 6, 14);
+            SmallTitleKt.m10683SmallTitlecf5BqRc("云端登录", null, 0L, null, composer, 6, 14);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -245,7 +245,7 @@ public final class ComposableSingletons$SettingsScreenKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(1328042454, i, -1, "com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt.lambda$1328042454.<anonymous> (SettingsScreen.kt:179)");
             }
-            TextKt.m10784TextNvy7gAk("保存并登录", null, 0L, null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 6, 0, 262142);
+            TextKt.m10796TextNvy7gAk("保存并登录", null, 0L, null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 6, 0, 262142);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -260,7 +260,7 @@ public final class ComposableSingletons$SettingsScreenKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(1194102460, i, -1, "com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt.lambda$1194102460.<anonymous> (SettingsScreen.kt:198)");
             }
-            SmallTitleKt.m10671SmallTitlecf5BqRc("云端调试", null, 0L, null, composer, 6, 14);
+            SmallTitleKt.m10683SmallTitlecf5BqRc("云端调试", null, 0L, null, composer, 6, 14);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -277,7 +277,7 @@ public final class ComposableSingletons$SettingsScreenKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(1611991162, i, -1, "com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt.lambda$1611991162.<anonymous> (SettingsScreen.kt:262)");
             }
-            SmallTitleKt.m10671SmallTitlecf5BqRc("桌面小部件", null, 0L, null, composer, 6, 14);
+            SmallTitleKt.m10683SmallTitlecf5BqRc("桌面小部件", null, 0L, null, composer, 6, 14);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -314,7 +314,7 @@ public final class ComposableSingletons$SettingsScreenKt {
                 ComposerKt.traceEventStart(611472640, i, -1, "com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt.lambda$611472640.<anonymous> (SettingsScreen.kt:265)");
             }
             ComponentsKt.CardTitle("HyperOS 小部件", null, composer, 6, 2);
-            TextKt.m10784TextNvy7gAk("长按桌面 → 小部件 → 全部应用 → 安卓小部件 → 「车辆控制（大 / 小）」。", SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(13), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24630, 0, 262120);
+            TextKt.m10796TextNvy7gAk("长按桌面 → 小部件 → 全部应用 → 安卓小部件 → 「车辆控制（大 / 小）」。", SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(13), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24630, 0, 262120);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -329,7 +329,7 @@ public final class ComposableSingletons$SettingsScreenKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(-2031994145, i, -1, "com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt.lambda$-2031994145.<anonymous> (SettingsScreen.kt:275)");
             }
-            SmallTitleKt.m10671SmallTitlecf5BqRc("控制中心", null, 0L, null, composer, 6, 14);
+            SmallTitleKt.m10683SmallTitlecf5BqRc("控制中心", null, 0L, null, composer, 6, 14);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -348,7 +348,7 @@ public final class ComposableSingletons$SettingsScreenKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(324433854, i, -1, "com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt.lambda$324433854.<anonymous> (SettingsScreen.kt:277)");
             }
-            ComponentsKt.SectionCard(null, f60lambda$661693193, composer, 48, 1);
+            ComponentsKt.SectionCard(null, f70lambda$661693193, composer, 48, 1);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -366,7 +366,7 @@ public final class ComposableSingletons$SettingsScreenKt {
                 ComposerKt.traceEventStart(-661693193, i, -1, "com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt.lambda$-661693193.<anonymous> (SettingsScreen.kt:278)");
             }
             ComponentsKt.CardTitle("快捷磁贴", null, composer, 6, 2);
-            TextKt.m10784TextNvy7gAk("下拉控制中心 → 编辑 → 添加：车锁 / 空调 / 寻车。", SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(13), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24630, 0, 262120);
+            TextKt.m10796TextNvy7gAk("下拉控制中心 → 编辑 → 添加：车锁 / 空调 / 寻车。", SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(13), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24630, 0, 262120);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -381,7 +381,7 @@ public final class ComposableSingletons$SettingsScreenKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(-1614105443, i, -1, "com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt.lambda$-1614105443.<anonymous> (SettingsScreen.kt:288)");
             }
-            SmallTitleKt.m10671SmallTitlecf5BqRc("关于", null, 0L, null, composer, 6, 14);
+            SmallTitleKt.m10683SmallTitlecf5BqRc("关于", null, 0L, null, composer, 6, 14);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -400,7 +400,7 @@ public final class ComposableSingletons$SettingsScreenKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(742322556, i, -1, "com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt.lambda$742322556.<anonymous> (SettingsScreen.kt:290)");
             }
-            ComponentsKt.SectionCard(null, f58lambda$243804491, composer, 48, 1);
+            ComponentsKt.SectionCard(null, f68lambda$243804491, composer, 48, 1);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -418,10 +418,10 @@ public final class ComposableSingletons$SettingsScreenKt {
                 ComposerKt.traceEventStart(-243804491, i, -1, "com.byd.lite.ui.settings.ComposableSingletons$SettingsScreenKt.lambda$-243804491.<anonymous> (SettingsScreen.kt:291)");
             }
             ComponentsKt.CardTitle("比亚迪轻控", null, composer, 6, 2);
-            ComponentsKt.m8612InfoRowfWhpE4E("版本", "1.0.0 (1)", null, 0L, null, false, composer, 6, 60);
-            ComponentsKt.m8612InfoRowfWhpE4E("UI", "Miuix (HyperOS 风格)", null, 0L, null, false, composer, 54, 60);
-            ComponentsKt.m8612InfoRowfWhpE4E("云端协议", "NEO_CLOUD / WBSK / AES / SHA1_MIXED", null, 0L, null, true, composer, 196662, 28);
-            TextKt.m10784TextNvy7gAk("仅用于个人学习与自用，UI 风格参考小米 HyperOS（Miuix 开源库），云端协议参考 byd-geek 与官方 App。", PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, 0.0f, Dp.m8157constructorimpl(8.0f), 0.0f, 0.0f, 13, null), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(12), null, FontWeight.INSTANCE.getNormal(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 1597488, 0, 262056);
+            ComponentsKt.m8624InfoRowfWhpE4E("版本", "1.0.0 (1)", null, 0L, null, false, composer, 6, 60);
+            ComponentsKt.m8624InfoRowfWhpE4E("UI", "Miuix (HyperOS 风格)", null, 0L, null, false, composer, 54, 60);
+            ComponentsKt.m8624InfoRowfWhpE4E("云端协议", "NEO_CLOUD / WBSK / AES / SHA1_MIXED", null, 0L, null, true, composer, 196662, 28);
+            TextKt.m10796TextNvy7gAk("仅用于个人学习与自用，UI 风格参考小米 HyperOS（Miuix 开源库），云端协议参考 byd-geek 与官方 App。", PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, 0.0f, Dp.m8157constructorimpl(8.0f), 0.0f, 0.0f, 13, null), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(12), null, FontWeight.INSTANCE.getNormal(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 1597488, 0, 262056);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }

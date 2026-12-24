@@ -340,7 +340,7 @@ public final class ScheduleScreenKt {
                 composer.startReplaceGroup(1829907085);
                 ComposerKt.sourceInformation(composer, "82@3190L30,83@3291L11,83@3241L82,84@3344L29,88@3540L239,85@3394L408");
                 SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(12.0f)), composer, 6);
-                TextKt.m10784TextNvy7gAk("选择星期", null, MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(13), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24582, 0, 262122);
+                TextKt.m10796TextNvy7gAk("选择星期", null, MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(13), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24582, 0, 262122);
                 SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(6.0f)), composer, 6);
                 List<Pair<Integer, String>> list = WEEKDAY_LABELS;
                 Set<Integer> weekdays = ScheduleScreen$lambda$1(mutableState).getWeekdays();
@@ -483,8 +483,8 @@ public final class ScheduleScreenKt {
                 composer.updateRememberedValue(objRememberedValue2);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            NumberPickerKt.m10549NumberPickeryKJFJhA(hour, function1, modifierM1120width3ABfNKs, false, intRange, (Function1) objRememberedValue2, 3, false, null, null, 0.0f, composer, 1769904, 0, 1928);
-            TextKt.m10784TextNvy7gAk(":", PaddingKt.m1050paddingVpY3zN4$default(Modifier.INSTANCE, Dp.m8157constructorimpl(4.0f), 0.0f, 2, null), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11019getOnBackground0d7_KjU(), null, TextUnitKt.getSp(30), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 1597494, 0, 262056);
+            NumberPickerKt.m10561NumberPickeryKJFJhA(hour, function1, modifierM1120width3ABfNKs, false, intRange, (Function1) objRememberedValue2, 3, false, null, null, 0.0f, composer, 1769904, 0, 1928);
+            TextKt.m10796TextNvy7gAk(":", PaddingKt.m1050paddingVpY3zN4$default(Modifier.INSTANCE, Dp.m8157constructorimpl(4.0f), 0.0f, 2, null), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11031getOnBackground0d7_KjU(), null, TextUnitKt.getSp(30), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 1597494, 0, 262056);
             int minute = ScheduleScreen$lambda$1(mutableState).getMinute();
             IntRange intRange2 = new IntRange(0, 59);
             Modifier modifierM1120width3ABfNKs2 = SizeKt.m1120width3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(96.0f));
@@ -513,7 +513,7 @@ public final class ScheduleScreenKt {
                 composer.updateRememberedValue(objRememberedValue4);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            NumberPickerKt.m10549NumberPickeryKJFJhA(minute, function2, modifierM1120width3ABfNKs2, false, intRange2, (Function1) objRememberedValue4, 3, false, null, null, 0.0f, composer, 1769904, 0, 1928);
+            NumberPickerKt.m10561NumberPickeryKJFJhA(minute, function2, modifierM1120width3ABfNKs2, false, intRange2, (Function1) objRememberedValue4, 3, false, null, null, 0.0f, composer, 1769904, 0, 1928);
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             composer.endNode();
@@ -659,7 +659,7 @@ public final class ScheduleScreenKt {
             long jNextTrigger = ScheduleScreen$lambda$1(mutableState).getEnabled() ? AcScheduler.INSTANCE.nextTrigger(ScheduleScreen$lambda$1(mutableState), System.currentTimeMillis()) : 0L;
             String str = jNextTrigger > 0 ? new SimpleDateFormat("MM-dd HH:mm", Locale.getDefault()).format(new Date(jNextTrigger)) : "未启用";
             Intrinsics.checkNotNull(str);
-            ComponentsKt.m8612InfoRowfWhpE4E("下次触发", str, null, 0L, null, true, composer, 196614, 28);
+            ComponentsKt.m8624InfoRowfWhpE4E("下次触发", str, null, 0L, null, true, composer, 196614, 28);
             SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(12.0f)), composer, 6);
             ComposerKt.sourceInformationMarkerStart(composer, 769355229, "CC(remember):ScheduleScreen.kt#9igjgp");
             boolean zChangedInstance = composer.changedInstance(context);
@@ -674,7 +674,7 @@ public final class ScheduleScreenKt {
                 composer.updateRememberedValue(objRememberedValue);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            ButtonKt.m10341ButtoneZJyerg((Function0) objRememberedValue, SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), false, 0.0f, 0.0f, 0.0f, null, null, null, null, ComposableSingletons$ScheduleScreenKt.INSTANCE.m8601getLambda$207015500$app(), composer, 48, 6, PointerIconCompat.TYPE_GRAB);
+            ButtonKt.m10353ButtoneZJyerg((Function0) objRememberedValue, SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), false, 0.0f, 0.0f, 0.0f, null, null, null, null, ComposableSingletons$ScheduleScreenKt.INSTANCE.m8611getLambda$207015500$app(), composer, 48, 6, PointerIconCompat.TYPE_GRAB);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -765,7 +765,7 @@ public final class ScheduleScreenKt {
                     composerStartRestartGroup.updateRememberedValue(objRememberedValue);
                 }
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-                CardKt.m10354Cardy8mjxYs(modifierWeight$default, 0.0f, null, null, null, true, false, (Function0) objRememberedValue, null, ComposableLambdaKt.rememberComposableLambda(1471491772, z2, new Function3() { // from class: com.byd.lite.ui.ac.ScheduleScreenKt$$ExternalSyntheticLambda4
+                CardKt.m10366Cardy8mjxYs(modifierWeight$default, 0.0f, null, null, null, true, false, (Function0) objRememberedValue, null, ComposableLambdaKt.rememberComposableLambda(1471491772, z2, new Function3() { // from class: com.byd.lite.ui.ac.ScheduleScreenKt$$ExternalSyntheticLambda4
                     @Override // kotlin.jvm.functions.Function3
                     public final Object invoke(Object obj, Object obj2, Object obj3) {
                         return ScheduleScreenKt.ChoiceRow$lambda$0$0$1(zAreEqual, str, (ColumnScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -807,7 +807,7 @@ public final class ScheduleScreenKt {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final Unit ChoiceRow$lambda$0$0$1(boolean z, String str, ColumnScope Card, Composer composer, int i) {
-        long jM11020getOnBackgroundVariant0d7_KjU;
+        long jM11032getOnBackgroundVariant0d7_KjU;
         Intrinsics.checkNotNullParameter(Card, "$this$Card");
         ComposerKt.sourceInformation(composer, "C179@6932L430:ScheduleScreen.kt#k8u622");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {
@@ -822,14 +822,14 @@ public final class ScheduleScreenKt {
             if (z) {
                 composer.startReplaceGroup(1059360259);
                 ComposerKt.sourceInformation(composer, "183@7144L11");
-                jM11020getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11040getPrimary0d7_KjU();
+                jM11032getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11052getPrimary0d7_KjU();
             } else {
                 composer.startReplaceGroup(1059361423);
                 ComposerKt.sourceInformation(composer, "183@7180L11");
-                jM11020getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11020getOnBackgroundVariant0d7_KjU();
+                jM11032getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11032getOnBackgroundVariant0d7_KjU();
             }
             composer.endReplaceGroup();
-            TextKt.m10784TextNvy7gAk(str, PaddingKt.m1050paddingVpY3zN4$default(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), 0.0f, Dp.m8157constructorimpl(10.0f), 1, null), jM11020getOnBackgroundVariant0d7_KjU, null, sp, null, semiBold, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8035getCentere0LSkKk()), 0L, 0, false, 0, 0, null, null, composer, 24624, 0, 261032);
+            TextKt.m10796TextNvy7gAk(str, PaddingKt.m1050paddingVpY3zN4$default(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), 0.0f, Dp.m8157constructorimpl(10.0f), 1, null), jM11032getOnBackgroundVariant0d7_KjU, null, sp, null, semiBold, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8035getCentere0LSkKk()), 0L, 0, false, 0, 0, null, null, composer, 24624, 0, 261032);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -912,7 +912,7 @@ public final class ScheduleScreenKt {
                     composerStartRestartGroup.updateRememberedValue(objRememberedValue);
                 }
                 ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-                CardKt.m10354Cardy8mjxYs(modifierWeight$default, 0.0f, null, null, null, true, false, (Function0) objRememberedValue, null, ComposableLambdaKt.rememberComposableLambda(-1240280520, z2, new Function3() { // from class: com.byd.lite.ui.ac.ScheduleScreenKt$$ExternalSyntheticLambda12
+                CardKt.m10366Cardy8mjxYs(modifierWeight$default, 0.0f, null, null, null, true, false, (Function0) objRememberedValue, null, ComposableLambdaKt.rememberComposableLambda(-1240280520, z2, new Function3() { // from class: com.byd.lite.ui.ac.ScheduleScreenKt$$ExternalSyntheticLambda12
                     @Override // kotlin.jvm.functions.Function3
                     public final Object invoke(Object obj, Object obj2, Object obj3) {
                         return ScheduleScreenKt.MultiChipRow$lambda$0$0$1(zContains, str, (ColumnScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -954,7 +954,7 @@ public final class ScheduleScreenKt {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final Unit MultiChipRow$lambda$0$0$1(boolean z, String str, ColumnScope Card, Composer composer, int i) {
-        long jM11020getOnBackgroundVariant0d7_KjU;
+        long jM11032getOnBackgroundVariant0d7_KjU;
         Intrinsics.checkNotNullParameter(Card, "$this$Card");
         ComposerKt.sourceInformation(composer, "C201@7841L430:ScheduleScreen.kt#k8u622");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {
@@ -969,14 +969,14 @@ public final class ScheduleScreenKt {
             if (z) {
                 composer.startReplaceGroup(2091336319);
                 ComposerKt.sourceInformation(composer, "205@8053L11");
-                jM11020getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11040getPrimary0d7_KjU();
+                jM11032getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11052getPrimary0d7_KjU();
             } else {
                 composer.startReplaceGroup(2091337483);
                 ComposerKt.sourceInformation(composer, "205@8089L11");
-                jM11020getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11020getOnBackgroundVariant0d7_KjU();
+                jM11032getOnBackgroundVariant0d7_KjU = MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11032getOnBackgroundVariant0d7_KjU();
             }
             composer.endReplaceGroup();
-            TextKt.m10784TextNvy7gAk(str, PaddingKt.m1050paddingVpY3zN4$default(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), 0.0f, Dp.m8157constructorimpl(10.0f), 1, null), jM11020getOnBackgroundVariant0d7_KjU, null, sp, null, semiBold, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8035getCentere0LSkKk()), 0L, 0, false, 0, 0, null, null, composer, 24624, 0, 261032);
+            TextKt.m10796TextNvy7gAk(str, PaddingKt.m1050paddingVpY3zN4$default(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), 0.0f, Dp.m8157constructorimpl(10.0f), 1, null), jM11032getOnBackgroundVariant0d7_KjU, null, sp, null, semiBold, null, 0L, null, TextAlign.m8028boximpl(TextAlign.INSTANCE.m8035getCentere0LSkKk()), 0L, 0, false, 0, 0, null, null, composer, 24624, 0, 261032);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }

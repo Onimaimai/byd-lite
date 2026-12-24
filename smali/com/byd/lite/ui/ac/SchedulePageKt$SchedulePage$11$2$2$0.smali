@@ -1,4 +1,4 @@
-.class public final synthetic Lcom/byd/lite/charge/ComposableSingletons$ChargeGuardEntryKt$lambda-1$1$0;
+.class public final synthetic Lcom/byd/lite/ui/ac/SchedulePageKt$SchedulePage$11$2$2$0;
 .super Ljava/lang/Object;
 .source "D8$$SyntheticClass"
 
@@ -8,7 +8,7 @@
 
 # direct methods
 .method public synthetic constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -19,12 +19,16 @@
 
 # virtual methods
 .method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 0
+    .registers 2
 
     .line 0
-    check-cast p1, Landroid/content/Context;
+    check-cast p1, Ljava/lang/Integer;
 
-    invoke-static {p1}, Lcom/byd/lite/charge/ComposableSingletons$ChargeGuardEntryKt$lambda-1$1;->invoke$lambda$1$lambda$0(Landroid/content/Context;)Lcom/byd/lite/charge/ChargeGuardRowView;
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+
+    move-result p0
+
+    invoke-static {p0}, Lcom/byd/lite/ui/ac/SchedulePageKt$SchedulePage$11$2$2;->invoke$lambda$7$lambda$3$lambda$2$lambda$1$lambda$0(I)Ljava/lang/CharSequence;
 
     move-result-object p0
 

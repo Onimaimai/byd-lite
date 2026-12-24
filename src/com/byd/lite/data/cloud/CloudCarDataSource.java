@@ -6,6 +6,7 @@ import com.byd.lite.data.BaseCarDataSource;
 import com.byd.lite.data.ControlCommand;
 import com.byd.lite.data.ControlResult;
 import com.byd.lite.data.VehicleState;
+import com.byd.lite.trip.CloudObservation;
 import kotlin.Metadata;
 import kotlin.Result;
 import kotlin.ResultKt;
@@ -67,14 +68,14 @@ public final class CloudCarDataSource extends BaseCarDataSource {
     /* JADX INFO: compiled from: CloudCarDataSource.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 560)
     @DebugMetadata(c = "com.byd.lite.data.cloud.CloudCarDataSource", f = "CloudCarDataSource.kt", i = {0, 1, 1, 1}, l = {67, 70}, m = "ensureVehicle", n = {"cfg", "cfg", "s", "c"}, nl = {68, 71}, s = {"L$0", "L$0", "L$1", "L$2"}, v = 2)
-    static final class C03391 extends ContinuationImpl {
+    static final class C03411 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         Object L$2;
         int label;
         /* synthetic */ Object result;
 
-        C03391(Continuation<? super C03391> continuation) {
+        C03411(Continuation<? super C03411> continuation) {
             super(continuation);
         }
 
@@ -90,7 +91,7 @@ public final class CloudCarDataSource extends BaseCarDataSource {
     /* JADX INFO: compiled from: CloudCarDataSource.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 560)
     @DebugMetadata(c = "com.byd.lite.data.cloud.CloudCarDataSource", f = "CloudCarDataSource.kt", i = {0, 0, 1, 1, 1, 2, 2, 2}, l = {121, 122, 122}, m = "refresh", n = {"cfg", "$this$refresh_u24lambda_u240", "cfg", "$this$refresh_u24lambda_u240", "vin", "cfg", "$this$refresh_u24lambda_u240", "vin"}, nl = {122, 122, 123}, s = {"L$0", "L$1", "L$0", "L$1", "L$2", "L$0", "L$1", "L$2"}, v = 2)
-    static final class C03401 extends ContinuationImpl {
+    static final class C03421 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         Object L$2;
@@ -99,7 +100,7 @@ public final class CloudCarDataSource extends BaseCarDataSource {
         int label;
         /* synthetic */ Object result;
 
-        C03401(Continuation<? super C03401> continuation) {
+        C03421(Continuation<? super C03421> continuation) {
             super(continuation);
         }
 
@@ -115,7 +116,7 @@ public final class CloudCarDataSource extends BaseCarDataSource {
     /* JADX INFO: compiled from: CloudCarDataSource.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 560)
     @DebugMetadata(c = "com.byd.lite.data.cloud.CloudCarDataSource", f = "CloudCarDataSource.kt", i = {0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2}, l = {145, 147, 147}, m = "send", n = {"command", "params", "cfg", "$this$send_u24lambda_u240", "command", "params", "cfg", "$this$send_u24lambda_u240", "vin", "controlParams", "command", "params", "cfg", "$this$send_u24lambda_u240", "vin", "controlParams"}, nl = {146, 147, 148}, s = {"L$0", "L$1", "L$2", "L$3", "L$0", "L$1", "L$2", "L$3", "L$4", "L$5", "L$0", "L$1", "L$2", "L$3", "L$4", "L$5"}, v = 2)
-    static final class C03411 extends ContinuationImpl {
+    static final class C03431 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         Object L$2;
@@ -126,7 +127,7 @@ public final class CloudCarDataSource extends BaseCarDataSource {
         int label;
         /* synthetic */ Object result;
 
-        C03411(Continuation<? super C03411> continuation) {
+        C03431(Continuation<? super C03431> continuation) {
             super(continuation);
         }
 
@@ -290,7 +291,7 @@ public final class CloudCarDataSource extends BaseCarDataSource {
     /* JADX WARN: Code duplicated, block: B:76:? A[RETURN, SYNTHETIC] */
     /* JADX WARN: Code duplicated, block: B:7:0x0018  */
     public final Object ensureVehicle(CloudConfig cloudConfig, Continuation<? super String> continuation) throws Throwable {
-        C03391 c03391;
+        C03411 c03411;
         CloudConfig cloudConfig2;
         Object objEnsureSession;
         CloudConfig cloudConfig3;
@@ -310,22 +311,22 @@ public final class CloudCarDataSource extends BaseCarDataSource {
         String imageUrl;
         String vin2;
         boolean z;
-        if (continuation instanceof C03391) {
-            c03391 = (C03391) continuation;
-            if ((c03391.label & Integer.MIN_VALUE) != 0) {
-                c03391.label -= Integer.MIN_VALUE;
+        if (continuation instanceof C03411) {
+            c03411 = (C03411) continuation;
+            if ((c03411.label & Integer.MIN_VALUE) != 0) {
+                c03411.label -= Integer.MIN_VALUE;
             } else {
-                c03391 = new C03391(continuation);
+                c03411 = new C03411(continuation);
             }
         } else {
-            c03391 = new C03391(continuation);
+            c03411 = new C03411(continuation);
         }
-        Object obj = c03391.result;
+        Object obj = c03411.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i = c03391.label;
+        int i = c03411.label;
         if (i != 0) {
             if (i == 1) {
-                CloudConfig cloudConfig4 = (CloudConfig) c03391.L$0;
+                CloudConfig cloudConfig4 = (CloudConfig) c03411.L$0;
                 ResultKt.throwOnFailure(obj);
                 objEnsureSession = obj;
                 cloudConfig2 = cloudConfig4;
@@ -333,8 +334,8 @@ public final class CloudCarDataSource extends BaseCarDataSource {
                 if (i != 2) {
                     throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                 }
-                bydGeekApi = (BydGeekApi) c03391.L$2;
-                cloudConfig3 = (CloudConfig) c03391.L$0;
+                bydGeekApi = (BydGeekApi) c03411.L$2;
+                cloudConfig3 = (CloudConfig) c03411.L$0;
                 ResultKt.throwOnFailure(obj);
             }
             JSONArray jSONArray = (JSONArray) obj;
@@ -414,20 +415,20 @@ public final class CloudCarDataSource extends BaseCarDataSource {
         }
         ResultKt.throwOnFailure(obj);
         cloudConfig2 = cloudConfig;
-        c03391.L$0 = cloudConfig2;
-        c03391.label = 1;
-        objEnsureSession = ensureSession(c03391);
+        c03411.L$0 = cloudConfig2;
+        c03411.label = 1;
+        objEnsureSession = ensureSession(c03411);
         if (objEnsureSession != coroutine_suspended) {
         }
         return coroutine_suspended;
         BydSession bydSession = (BydSession) objEnsureSession;
         BydGeekApi bydGeekApiClient = client(cloudConfig2);
         if (!this.vehicleLoaded) {
-            c03391.L$0 = cloudConfig2;
-            c03391.L$1 = SpillingKt.nullOutSpilledVariable(bydSession);
-            c03391.L$2 = bydGeekApiClient;
-            c03391.label = 2;
-            Object objVehicleList = bydGeekApiClient.vehicleList(bydSession, c03391);
+            c03411.L$0 = cloudConfig2;
+            c03411.L$1 = SpillingKt.nullOutSpilledVariable(bydSession);
+            c03411.L$2 = bydGeekApiClient;
+            c03411.label = 2;
+            Object objVehicleList = bydGeekApiClient.vehicleList(bydSession, c03411);
             if (objVehicleList != coroutine_suspended) {
                 cloudConfig3 = cloudConfig2;
                 obj = objVehicleList;
@@ -523,39 +524,39 @@ public final class CloudCarDataSource extends BaseCarDataSource {
         return list.optJSONObject(0);
     }
 
-    /* JADX WARN: Code duplicated, block: B:41:0x00e8  */
-    /* JADX WARN: Code duplicated, block: B:44:0x00fc A[Catch: all -> 0x0071, TryCatch #0 {all -> 0x0071, blocks: (B:14:0x0039, B:42:0x00e9, B:44:0x00fc, B:46:0x0119, B:45:0x0102, B:19:0x005a, B:38:0x00c9, B:22:0x006c, B:34:0x00a3, B:30:0x008e), top: B:63:0x0025 }] */
-    /* JADX WARN: Code duplicated, block: B:45:0x0102 A[Catch: all -> 0x0071, TryCatch #0 {all -> 0x0071, blocks: (B:14:0x0039, B:42:0x00e9, B:44:0x00fc, B:46:0x0119, B:45:0x0102, B:19:0x005a, B:38:0x00c9, B:22:0x006c, B:34:0x00a3, B:30:0x008e), top: B:63:0x0025 }] */
-    /* JADX WARN: Code duplicated, block: B:51:0x0130  */
-    /* JADX WARN: Code duplicated, block: B:53:0x0136  */
+    /* JADX WARN: Code duplicated, block: B:41:0x00e5  */
+    /* JADX WARN: Code duplicated, block: B:44:0x00fd A[Catch: all -> 0x0072, TryCatch #0 {all -> 0x0072, blocks: (B:14:0x003a, B:42:0x00e7, B:44:0x00fd, B:46:0x011a, B:45:0x0103, B:19:0x005b, B:38:0x00ca, B:22:0x006d, B:34:0x00a4, B:30:0x008f), top: B:63:0x0025 }] */
+    /* JADX WARN: Code duplicated, block: B:45:0x0103 A[Catch: all -> 0x0072, TryCatch #0 {all -> 0x0072, blocks: (B:14:0x003a, B:42:0x00e7, B:44:0x00fd, B:46:0x011a, B:45:0x0103, B:19:0x005b, B:38:0x00ca, B:22:0x006d, B:34:0x00a4, B:30:0x008f), top: B:63:0x0025 }] */
+    /* JADX WARN: Code duplicated, block: B:51:0x0131  */
+    /* JADX WARN: Code duplicated, block: B:53:0x0137  */
     /* JADX WARN: Code duplicated, block: B:7:0x0014  */
     @Override // com.byd.lite.data.CarDataSource
     public Object refresh(Continuation<? super Unit> continuation) {
-        C03401 c03401;
-        Object objM8649constructorimpl;
-        Throwable thM8652exceptionOrNullimpl;
+        C03421 c03421;
+        Object objM8661constructorimpl;
+        Throwable thM8664exceptionOrNullimpl;
         String message;
         String message2;
         CloudConfig cloudConfig;
         CloudCarDataSource cloudCarDataSource;
-        String str;
         BydGeekApi bydGeekApi;
+        String str;
         String str2;
         CloudCarDataSource cloudCarDataSource2;
         JSONObject jSONObject;
-        if (continuation instanceof C03401) {
-            c03401 = (C03401) continuation;
-            if ((c03401.label & Integer.MIN_VALUE) != 0) {
-                c03401.label -= Integer.MIN_VALUE;
+        if (continuation instanceof C03421) {
+            c03421 = (C03421) continuation;
+            if ((c03421.label & Integer.MIN_VALUE) != 0) {
+                c03421.label -= Integer.MIN_VALUE;
             } else {
-                c03401 = new C03401(continuation);
+                c03421 = new C03421(continuation);
             }
         } else {
-            c03401 = new C03401(continuation);
+            c03421 = new C03421(continuation);
         }
-        Object fullStatus = c03401.result;
+        Object fullStatus = c03421.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i = c03401.label;
+        int i = c03421.label;
         try {
             if (i == 0) {
                 ResultKt.throwOnFailure(fullStatus);
@@ -566,10 +567,10 @@ public final class CloudCarDataSource extends BaseCarDataSource {
                 }
                 Result.Companion companion = Result.INSTANCE;
                 CloudCarDataSource cloudCarDataSource3 = this;
-                c03401.L$0 = cloudConfigInvoke;
-                c03401.L$1 = this;
-                c03401.label = 1;
-                Object objEnsureVehicle = ensureVehicle(cloudConfigInvoke, c03401);
+                c03421.L$0 = cloudConfigInvoke;
+                c03421.L$1 = this;
+                c03421.label = 1;
+                Object objEnsureVehicle = ensureVehicle(cloudConfigInvoke, c03421);
                 if (objEnsureVehicle != coroutine_suspended) {
                     cloudConfig = cloudConfigInvoke;
                     fullStatus = objEnsureVehicle;
@@ -578,31 +579,30 @@ public final class CloudCarDataSource extends BaseCarDataSource {
                 return coroutine_suspended;
             }
             if (i == 1) {
-                cloudCarDataSource = (CloudCarDataSource) c03401.L$1;
-                CloudConfig cloudConfig2 = (CloudConfig) c03401.L$0;
+                cloudCarDataSource = (CloudCarDataSource) c03421.L$1;
+                CloudConfig cloudConfig2 = (CloudConfig) c03421.L$0;
                 ResultKt.throwOnFailure(fullStatus);
                 cloudConfig = cloudConfig2;
             } else {
                 if (i == 2) {
-                    BydGeekApi bydGeekApi2 = (BydGeekApi) c03401.L$4;
-                    String str3 = (String) c03401.L$3;
-                    String str4 = (String) c03401.L$2;
-                    CloudCarDataSource cloudCarDataSource4 = (CloudCarDataSource) c03401.L$1;
-                    cloudConfig = (CloudConfig) c03401.L$0;
+                    BydGeekApi bydGeekApi2 = (BydGeekApi) c03421.L$4;
+                    String str3 = (String) c03421.L$3;
+                    CloudCarDataSource cloudCarDataSource4 = (CloudCarDataSource) c03421.L$1;
+                    cloudConfig = (CloudConfig) c03421.L$0;
                     ResultKt.throwOnFailure(fullStatus);
                     bydGeekApi = bydGeekApi2;
                     cloudCarDataSource = cloudCarDataSource4;
-                    str = str4;
-                    str2 = str3;
+                    str = str3;
                     int i2 = cloudCarDataSource.idType;
-                    c03401.L$0 = SpillingKt.nullOutSpilledVariable(cloudConfig);
-                    c03401.L$1 = cloudCarDataSource;
-                    c03401.L$2 = SpillingKt.nullOutSpilledVariable(str);
-                    c03401.L$3 = null;
-                    c03401.L$4 = null;
-                    c03401.label = 3;
-                    fullStatus = bydGeekApi.getFullStatus(str2, (BydSession) fullStatus, i2, c03401);
+                    c03421.L$0 = SpillingKt.nullOutSpilledVariable(cloudConfig);
+                    c03421.L$1 = cloudCarDataSource;
+                    c03421.L$2 = str;
+                    c03421.L$3 = null;
+                    c03421.L$4 = null;
+                    c03421.label = 3;
+                    fullStatus = bydGeekApi.getFullStatus(str, (BydSession) fullStatus, i2, c03421);
                     if (fullStatus != coroutine_suspended) {
+                        str2 = str;
                         cloudCarDataSource2 = cloudCarDataSource;
                     }
                     return coroutine_suspended;
@@ -610,10 +610,12 @@ public final class CloudCarDataSource extends BaseCarDataSource {
                 if (i != 3) {
                     throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                 }
-                cloudCarDataSource2 = (CloudCarDataSource) c03401.L$1;
+                str2 = (String) c03421.L$2;
+                cloudCarDataSource2 = (CloudCarDataSource) c03421.L$1;
                 ResultKt.throwOnFailure(fullStatus);
             }
             jSONObject = (JSONObject) fullStatus;
+            CloudObservation.record(jSONObject, str2);
             String string = jSONObject.toString();
             Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
             cloudCarDataSource2.rawStatus = string;
@@ -623,47 +625,48 @@ public final class CloudCarDataSource extends BaseCarDataSource {
                 cloudCarDataSource2.getMutable().setValue(CloudCarDataSourceKt.toVehicleState(jSONObject, cloudCarDataSource2.getMutable().getValue()));
                 cloudCarDataSource2.lastError = null;
             }
-            objM8649constructorimpl = Result.m8649constructorimpl(Unit.INSTANCE);
-            thM8652exceptionOrNullimpl = Result.m8652exceptionOrNullimpl(objM8649constructorimpl);
-            if (thM8652exceptionOrNullimpl != null) {
-                message = thM8652exceptionOrNullimpl.getMessage();
+            objM8661constructorimpl = Result.m8661constructorimpl(Unit.INSTANCE);
+            thM8664exceptionOrNullimpl = Result.m8664exceptionOrNullimpl(objM8661constructorimpl);
+            if (thM8664exceptionOrNullimpl != null) {
+                message = thM8664exceptionOrNullimpl.getMessage();
                 if (message == null) {
                     message = "刷新失败";
                 }
                 this.lastError = message;
-                Log.w("BYDLite", "refresh failed", thM8652exceptionOrNullimpl);
-                if ((thM8652exceptionOrNullimpl instanceof BydGeekApi.ApiException) && (message2 = thM8652exceptionOrNullimpl.getMessage()) != null && StringsKt.contains$default((CharSequence) message2, (CharSequence) "登录", false, 2, (Object) null)) {
+                Log.w("BYDLite", "refresh failed", thM8664exceptionOrNullimpl);
+                if ((thM8664exceptionOrNullimpl instanceof BydGeekApi.ApiException) && (message2 = thM8664exceptionOrNullimpl.getMessage()) != null && StringsKt.contains$default((CharSequence) message2, (CharSequence) "登录", false, 2, (Object) null)) {
                     this.session = new BydSession(null, null, null, null, 15, null);
                     this.vehicleLoaded = false;
                     CloudConfigStore.INSTANCE.clearSession(this.context);
                 }
             }
             return Unit.INSTANCE;
-            String str5 = (String) fullStatus;
+            String str4 = (String) fullStatus;
             BydGeekApi bydGeekApiClient = cloudCarDataSource.client(cloudConfig);
-            c03401.L$0 = SpillingKt.nullOutSpilledVariable(cloudConfig);
-            c03401.L$1 = cloudCarDataSource;
-            c03401.L$2 = SpillingKt.nullOutSpilledVariable(str5);
-            c03401.L$3 = str5;
-            c03401.L$4 = bydGeekApiClient;
-            c03401.label = 2;
-            Object objEnsureSession = cloudCarDataSource.ensureSession(c03401);
+            c03421.L$0 = SpillingKt.nullOutSpilledVariable(cloudConfig);
+            c03421.L$1 = cloudCarDataSource;
+            c03421.L$2 = SpillingKt.nullOutSpilledVariable(str4);
+            c03421.L$3 = str4;
+            c03421.L$4 = bydGeekApiClient;
+            c03421.label = 2;
+            Object objEnsureSession = cloudCarDataSource.ensureSession(c03421);
             if (objEnsureSession != coroutine_suspended) {
-                str = str5;
                 bydGeekApi = bydGeekApiClient;
                 fullStatus = objEnsureSession;
-                str2 = str;
+                str = str4;
                 int i3 = cloudCarDataSource.idType;
-                c03401.L$0 = SpillingKt.nullOutSpilledVariable(cloudConfig);
-                c03401.L$1 = cloudCarDataSource;
-                c03401.L$2 = SpillingKt.nullOutSpilledVariable(str);
-                c03401.L$3 = null;
-                c03401.L$4 = null;
-                c03401.label = 3;
-                fullStatus = bydGeekApi.getFullStatus(str2, (BydSession) fullStatus, i3, c03401);
+                c03421.L$0 = SpillingKt.nullOutSpilledVariable(cloudConfig);
+                c03421.L$1 = cloudCarDataSource;
+                c03421.L$2 = str;
+                c03421.L$3 = null;
+                c03421.L$4 = null;
+                c03421.label = 3;
+                fullStatus = bydGeekApi.getFullStatus(str, (BydSession) fullStatus, i3, c03421);
                 if (fullStatus != coroutine_suspended) {
+                    str2 = str;
                     cloudCarDataSource2 = cloudCarDataSource;
                     jSONObject = (JSONObject) fullStatus;
+                    CloudObservation.record(jSONObject, str2);
                     String string2 = jSONObject.toString();
                     Intrinsics.checkNotNullExpressionValue(string2, "toString(...)");
                     cloudCarDataSource2.rawStatus = string2;
@@ -673,16 +676,16 @@ public final class CloudCarDataSource extends BaseCarDataSource {
                         cloudCarDataSource2.getMutable().setValue(CloudCarDataSourceKt.toVehicleState(jSONObject, cloudCarDataSource2.getMutable().getValue()));
                         cloudCarDataSource2.lastError = null;
                     }
-                    objM8649constructorimpl = Result.m8649constructorimpl(Unit.INSTANCE);
-                    thM8652exceptionOrNullimpl = Result.m8652exceptionOrNullimpl(objM8649constructorimpl);
-                    if (thM8652exceptionOrNullimpl != null) {
-                        message = thM8652exceptionOrNullimpl.getMessage();
+                    objM8661constructorimpl = Result.m8661constructorimpl(Unit.INSTANCE);
+                    thM8664exceptionOrNullimpl = Result.m8664exceptionOrNullimpl(objM8661constructorimpl);
+                    if (thM8664exceptionOrNullimpl != null) {
+                        message = thM8664exceptionOrNullimpl.getMessage();
                         if (message == null) {
                             message = "刷新失败";
                         }
                         this.lastError = message;
-                        Log.w("BYDLite", "refresh failed", thM8652exceptionOrNullimpl);
-                        if (thM8652exceptionOrNullimpl instanceof BydGeekApi.ApiException) {
+                        Log.w("BYDLite", "refresh failed", thM8664exceptionOrNullimpl);
+                        if (thM8664exceptionOrNullimpl instanceof BydGeekApi.ApiException) {
                             this.session = new BydSession(null, null, null, null, 15, null);
                             this.vehicleLoaded = false;
                             CloudConfigStore.INSTANCE.clearSession(this.context);
@@ -694,7 +697,7 @@ public final class CloudCarDataSource extends BaseCarDataSource {
             return coroutine_suspended;
         } catch (Throwable th) {
             Result.Companion companion2 = Result.INSTANCE;
-            objM8649constructorimpl = Result.m8649constructorimpl(ResultKt.createFailure(th));
+            objM8661constructorimpl = Result.m8661constructorimpl(ResultKt.createFailure(th));
         }
     }
 
@@ -707,7 +710,7 @@ public final class CloudCarDataSource extends BaseCarDataSource {
     /* JADX WARN: Code duplicated, block: B:85:0x0242  */
     @Override // com.byd.lite.data.CarDataSource
     public Object send(ControlCommand controlCommand, JSONObject jSONObject, Continuation<? super ControlResult> continuation) {
-        C03411 c03411;
+        C03431 c03431;
         ControlCommand controlCommand2;
         CloudConfig cloudConfig;
         JSONObject jSONObject2;
@@ -723,26 +726,26 @@ public final class CloudCarDataSource extends BaseCarDataSource {
         JSONObject jSONObject4;
         ControlCommand controlCommand5;
         Object objControl$default;
-        Object objM8649constructorimpl;
-        Throwable thM8652exceptionOrNullimpl;
+        Object objM8661constructorimpl;
+        Throwable thM8664exceptionOrNullimpl;
         String message;
         JSONObject jSONObject5;
         ControlResult.Failure failure;
         CloudCarDataSource cloudCarDataSource2 = this;
-        if (continuation instanceof C03411) {
-            c03411 = (C03411) continuation;
-            if ((c03411.label & Integer.MIN_VALUE) != 0) {
-                c03411.label -= Integer.MIN_VALUE;
+        if (continuation instanceof C03431) {
+            c03431 = (C03431) continuation;
+            if ((c03431.label & Integer.MIN_VALUE) != 0) {
+                c03431.label -= Integer.MIN_VALUE;
             } else {
-                c03411 = cloudCarDataSource2.new C03411(continuation);
+                c03431 = cloudCarDataSource2.new C03431(continuation);
             }
         } else {
-            c03411 = cloudCarDataSource2.new C03411(continuation);
+            c03431 = cloudCarDataSource2.new C03431(continuation);
         }
-        C03411 c03412 = c03411;
-        Object obj = c03412.result;
+        C03431 c03432 = c03431;
+        Object obj = c03432.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i = c03412.label;
+        int i = c03432.label;
         if (i == 0) {
             ResultKt.throwOnFailure(obj);
             CloudConfig cloudConfigInvoke = cloudCarDataSource2.configProvider.invoke();
@@ -753,12 +756,12 @@ public final class CloudCarDataSource extends BaseCarDataSource {
                 Result.Companion companion = Result.INSTANCE;
                 controlCommand2 = controlCommand;
                 try {
-                    c03412.L$0 = controlCommand2;
-                    c03412.L$1 = jSONObject;
-                    c03412.L$2 = cloudConfigInvoke;
-                    c03412.L$3 = cloudCarDataSource2;
-                    c03412.label = 1;
-                    Object objEnsureVehicle = cloudCarDataSource2.ensureVehicle(cloudConfigInvoke, c03412);
+                    c03432.L$0 = controlCommand2;
+                    c03432.L$1 = jSONObject;
+                    c03432.L$2 = cloudConfigInvoke;
+                    c03432.L$3 = cloudCarDataSource2;
+                    c03432.label = 1;
+                    Object objEnsureVehicle = cloudCarDataSource2.ensureVehicle(cloudConfigInvoke, c03432);
                     if (objEnsureVehicle != coroutine_suspended) {
                         cloudConfig = cloudConfigInvoke;
                         obj = objEnsureVehicle;
@@ -778,10 +781,10 @@ public final class CloudCarDataSource extends BaseCarDataSource {
             }
         } else {
             if (i == 1) {
-                cloudCarDataSource2 = (CloudCarDataSource) c03412.L$3;
-                CloudConfig cloudConfig2 = (CloudConfig) c03412.L$2;
-                jSONObject2 = (JSONObject) c03412.L$1;
-                ControlCommand controlCommand6 = (ControlCommand) c03412.L$0;
+                cloudCarDataSource2 = (CloudCarDataSource) c03432.L$3;
+                CloudConfig cloudConfig2 = (CloudConfig) c03432.L$2;
+                jSONObject2 = (JSONObject) c03432.L$1;
+                ControlCommand controlCommand6 = (ControlCommand) c03432.L$0;
                 try {
                     ResultKt.throwOnFailure(obj);
                     cloudConfig = cloudConfig2;
@@ -796,7 +799,7 @@ public final class CloudCarDataSource extends BaseCarDataSource {
                     if (i != 3) {
                         throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                     }
-                    controlCommand3 = (ControlCommand) c03412.L$0;
+                    controlCommand3 = (ControlCommand) c03432.L$0;
                     try {
                         ResultKt.throwOnFailure(obj);
                         objControl$default = obj;
@@ -809,34 +812,34 @@ public final class CloudCarDataSource extends BaseCarDataSource {
                             } else {
                                 failure = new ControlResult.Failure(controlCommand3.getLabel() + " 失败：" + jSONObject5.optString("message") + " (" + jSONObject5.optString("code") + ")");
                             }
-                            objM8649constructorimpl = Result.m8649constructorimpl(failure);
+                            objM8661constructorimpl = Result.m8661constructorimpl(failure);
                         } catch (Throwable th4) {
                             th = th4;
                             Result.Companion companion2 = Result.INSTANCE;
-                            objM8649constructorimpl = Result.m8649constructorimpl(ResultKt.createFailure(th));
+                            objM8661constructorimpl = Result.m8661constructorimpl(ResultKt.createFailure(th));
                         }
                     } catch (Throwable th5) {
                         th = th5;
                         str = "control ";
                     }
-                    thM8652exceptionOrNullimpl = Result.m8652exceptionOrNullimpl(objM8649constructorimpl);
-                    if (thM8652exceptionOrNullimpl == null) {
-                        return objM8649constructorimpl;
+                    thM8664exceptionOrNullimpl = Result.m8664exceptionOrNullimpl(objM8661constructorimpl);
+                    if (thM8664exceptionOrNullimpl == null) {
+                        return objM8661constructorimpl;
                     }
-                    Log.w("BYDLite", str + controlCommand3.getType() + " exception", thM8652exceptionOrNullimpl);
-                    message = thM8652exceptionOrNullimpl.getMessage();
+                    Log.w("BYDLite", str + controlCommand3.getType() + " exception", thM8664exceptionOrNullimpl);
+                    message = thM8664exceptionOrNullimpl.getMessage();
                     if (message == null) {
                         message = "网络错误";
                     }
                     return new ControlResult.Failure(message);
                 }
-                BydGeekApi bydGeekApi2 = (BydGeekApi) c03412.L$6;
-                JSONObject jSONObject6 = (JSONObject) c03412.L$5;
-                String str3 = (String) c03412.L$4;
-                cloudCarDataSource = (CloudCarDataSource) c03412.L$3;
-                cloudConfig = (CloudConfig) c03412.L$2;
-                jSONObject4 = (JSONObject) c03412.L$1;
-                ControlCommand controlCommand7 = (ControlCommand) c03412.L$0;
+                BydGeekApi bydGeekApi2 = (BydGeekApi) c03432.L$6;
+                JSONObject jSONObject6 = (JSONObject) c03432.L$5;
+                String str3 = (String) c03432.L$4;
+                cloudCarDataSource = (CloudCarDataSource) c03432.L$3;
+                cloudConfig = (CloudConfig) c03432.L$2;
+                jSONObject4 = (JSONObject) c03432.L$1;
+                ControlCommand controlCommand7 = (ControlCommand) c03432.L$0;
                 try {
                     ResultKt.throwOnFailure(obj);
                     bydGeekApi = bydGeekApi2;
@@ -849,18 +852,18 @@ public final class CloudCarDataSource extends BaseCarDataSource {
                         String type = controlCommand4.getType();
                         try {
                             int i2 = cloudCarDataSource.idType;
-                            c03412.L$0 = controlCommand4;
-                            c03412.L$1 = SpillingKt.nullOutSpilledVariable(jSONObject4);
-                            c03412.L$2 = SpillingKt.nullOutSpilledVariable(cloudConfig);
-                            c03412.L$3 = SpillingKt.nullOutSpilledVariable(cloudCarDataSource);
-                            c03412.L$4 = SpillingKt.nullOutSpilledVariable(str2);
-                            c03412.L$5 = SpillingKt.nullOutSpilledVariable(jSONObject3);
-                            c03412.L$6 = null;
-                            c03412.label = 3;
+                            c03432.L$0 = controlCommand4;
+                            c03432.L$1 = SpillingKt.nullOutSpilledVariable(jSONObject4);
+                            c03432.L$2 = SpillingKt.nullOutSpilledVariable(cloudConfig);
+                            c03432.L$3 = SpillingKt.nullOutSpilledVariable(cloudCarDataSource);
+                            c03432.L$4 = SpillingKt.nullOutSpilledVariable(str2);
+                            c03432.L$5 = SpillingKt.nullOutSpilledVariable(jSONObject3);
+                            c03432.L$6 = null;
+                            c03432.label = 3;
                             controlCommand5 = controlCommand4;
                             str = "control ";
                             try {
-                                objControl$default = BydGeekApi.control$default(bydGeekApi, bydSession, str2, type, jSONObject3, null, null, i2, c03412, 48, null);
+                                objControl$default = BydGeekApi.control$default(bydGeekApi, bydSession, str2, type, jSONObject3, null, null, i2, c03432, 48, null);
                                 if (objControl$default != coroutine_suspended) {
                                     controlCommand3 = controlCommand5;
                                     jSONObject5 = (JSONObject) objControl$default;
@@ -870,13 +873,13 @@ public final class CloudCarDataSource extends BaseCarDataSource {
                                     } else {
                                         failure = new ControlResult.Failure(controlCommand3.getLabel() + " 失败：" + jSONObject5.optString("message") + " (" + jSONObject5.optString("code") + ")");
                                     }
-                                    objM8649constructorimpl = Result.m8649constructorimpl(failure);
-                                    thM8652exceptionOrNullimpl = Result.m8652exceptionOrNullimpl(objM8649constructorimpl);
-                                    if (thM8652exceptionOrNullimpl == null) {
-                                        return objM8649constructorimpl;
+                                    objM8661constructorimpl = Result.m8661constructorimpl(failure);
+                                    thM8664exceptionOrNullimpl = Result.m8664exceptionOrNullimpl(objM8661constructorimpl);
+                                    if (thM8664exceptionOrNullimpl == null) {
+                                        return objM8661constructorimpl;
                                     }
-                                    Log.w("BYDLite", str + controlCommand3.getType() + " exception", thM8652exceptionOrNullimpl);
-                                    message = thM8652exceptionOrNullimpl.getMessage();
+                                    Log.w("BYDLite", str + controlCommand3.getType() + " exception", thM8664exceptionOrNullimpl);
+                                    message = thM8664exceptionOrNullimpl.getMessage();
                                     if (message == null) {
                                         message = "网络错误";
                                     }
@@ -904,13 +907,13 @@ public final class CloudCarDataSource extends BaseCarDataSource {
                 }
             }
             Result.Companion companion3 = Result.INSTANCE;
-            objM8649constructorimpl = Result.m8649constructorimpl(ResultKt.createFailure(th));
-            thM8652exceptionOrNullimpl = Result.m8652exceptionOrNullimpl(objM8649constructorimpl);
-            if (thM8652exceptionOrNullimpl == null) {
-                return objM8649constructorimpl;
+            objM8661constructorimpl = Result.m8661constructorimpl(ResultKt.createFailure(th));
+            thM8664exceptionOrNullimpl = Result.m8664exceptionOrNullimpl(objM8661constructorimpl);
+            if (thM8664exceptionOrNullimpl == null) {
+                return objM8661constructorimpl;
             }
-            Log.w("BYDLite", str + controlCommand3.getType() + " exception", thM8652exceptionOrNullimpl);
-            message = thM8652exceptionOrNullimpl.getMessage();
+            Log.w("BYDLite", str + controlCommand3.getType() + " exception", thM8664exceptionOrNullimpl);
+            message = thM8664exceptionOrNullimpl.getMessage();
             if (message == null) {
                 message = "网络错误";
             }
@@ -929,15 +932,15 @@ public final class CloudCarDataSource extends BaseCarDataSource {
             jSONObjectControlParamsFor = jSONObject2;
         }
         BydGeekApi bydGeekApiClient = cloudCarDataSource2.client(cloudConfig);
-        c03412.L$0 = controlCommand2;
-        c03412.L$1 = SpillingKt.nullOutSpilledVariable(jSONObject2);
-        c03412.L$2 = SpillingKt.nullOutSpilledVariable(cloudConfig);
-        c03412.L$3 = cloudCarDataSource2;
-        c03412.L$4 = str4;
-        c03412.L$5 = jSONObjectControlParamsFor;
-        c03412.L$6 = bydGeekApiClient;
-        c03412.label = 2;
-        objEnsureSession = cloudCarDataSource2.ensureSession(c03412);
+        c03432.L$0 = controlCommand2;
+        c03432.L$1 = SpillingKt.nullOutSpilledVariable(jSONObject2);
+        c03432.L$2 = SpillingKt.nullOutSpilledVariable(cloudConfig);
+        c03432.L$3 = cloudCarDataSource2;
+        c03432.L$4 = str4;
+        c03432.L$5 = jSONObjectControlParamsFor;
+        c03432.L$6 = bydGeekApiClient;
+        c03432.label = 2;
+        objEnsureSession = cloudCarDataSource2.ensureSession(c03432);
         if (objEnsureSession != coroutine_suspended) {
             JSONObject jSONObject7 = jSONObject2;
             cloudCarDataSource = cloudCarDataSource2;
@@ -949,17 +952,17 @@ public final class CloudCarDataSource extends BaseCarDataSource {
             BydSession bydSession2 = (BydSession) objEnsureSession;
             String type2 = controlCommand4.getType();
             int i3 = cloudCarDataSource.idType;
-            c03412.L$0 = controlCommand4;
-            c03412.L$1 = SpillingKt.nullOutSpilledVariable(jSONObject4);
-            c03412.L$2 = SpillingKt.nullOutSpilledVariable(cloudConfig);
-            c03412.L$3 = SpillingKt.nullOutSpilledVariable(cloudCarDataSource);
-            c03412.L$4 = SpillingKt.nullOutSpilledVariable(str2);
-            c03412.L$5 = SpillingKt.nullOutSpilledVariable(jSONObject3);
-            c03412.L$6 = null;
-            c03412.label = 3;
+            c03432.L$0 = controlCommand4;
+            c03432.L$1 = SpillingKt.nullOutSpilledVariable(jSONObject4);
+            c03432.L$2 = SpillingKt.nullOutSpilledVariable(cloudConfig);
+            c03432.L$3 = SpillingKt.nullOutSpilledVariable(cloudCarDataSource);
+            c03432.L$4 = SpillingKt.nullOutSpilledVariable(str2);
+            c03432.L$5 = SpillingKt.nullOutSpilledVariable(jSONObject3);
+            c03432.L$6 = null;
+            c03432.label = 3;
             controlCommand5 = controlCommand4;
             str = "control ";
-            objControl$default = BydGeekApi.control$default(bydGeekApi, bydSession2, str2, type2, jSONObject3, null, null, i3, c03412, 48, null);
+            objControl$default = BydGeekApi.control$default(bydGeekApi, bydSession2, str2, type2, jSONObject3, null, null, i3, c03432, 48, null);
             if (objControl$default != coroutine_suspended) {
                 controlCommand3 = controlCommand5;
                 jSONObject5 = (JSONObject) objControl$default;
@@ -969,13 +972,13 @@ public final class CloudCarDataSource extends BaseCarDataSource {
                 } else {
                     failure = new ControlResult.Failure(controlCommand3.getLabel() + " 失败：" + jSONObject5.optString("message") + " (" + jSONObject5.optString("code") + ")");
                 }
-                objM8649constructorimpl = Result.m8649constructorimpl(failure);
-                thM8652exceptionOrNullimpl = Result.m8652exceptionOrNullimpl(objM8649constructorimpl);
-                if (thM8652exceptionOrNullimpl == null) {
-                    return objM8649constructorimpl;
+                objM8661constructorimpl = Result.m8661constructorimpl(failure);
+                thM8664exceptionOrNullimpl = Result.m8664exceptionOrNullimpl(objM8661constructorimpl);
+                if (thM8664exceptionOrNullimpl == null) {
+                    return objM8661constructorimpl;
                 }
-                Log.w("BYDLite", str + controlCommand3.getType() + " exception", thM8652exceptionOrNullimpl);
-                message = thM8652exceptionOrNullimpl.getMessage();
+                Log.w("BYDLite", str + controlCommand3.getType() + " exception", thM8664exceptionOrNullimpl);
+                message = thM8664exceptionOrNullimpl.getMessage();
                 if (message == null) {
                     message = "网络错误";
                 }

@@ -2,7 +2,7 @@
 
 一个自制的比亚迪车控 App：用手机远程查看车辆状态、下发控制指令。单 Activity + Jetpack Compose 实现，界面偏工具化，重点是响应速度与可扩展的快捷入口（桌面小组件、快捷设置磁贴）。
 
-当前版本 **1.0.0**（versionCode 1），包名 `com.byd.lite`。
+当前版本 **1.1.8**（versionCode 10），包名 `com.byd.lite`。
 
 ## 功能
 
@@ -12,8 +12,10 @@
   - 桌面小组件两套（大/小），支持直接下发控制与刷新。
   - 三个快捷设置磁贴：锁车、空调、寻车。
   - `ContentProvider` / `Service` / 透明 `Activity` 三种外部调用方式，供同签名应用集成。
-- **空调定时**：按重复规则在指定时间开启空调。
+- **空调预约**：支持多条预约、每条多个时间点；动作支持开启空调 / 车门解锁 / 车门上锁；可设温度、开启时长（10–30 分钟）、内外循环。远程开空调有独立默认参数。App 启动、手机重启与覆盖安装后自动重排闹钟。
 - **充电守护**：在时间窗内监测充电是否停滞（SOC 长时间不变），异常时发通知提醒，支持稍后提醒与停止。
+- **动态续航与行程**：按近期行程电耗估算动态续航（首页、小组件同步），最近行程卡片显示耗电百分比、预计剩余可行驶里程、50km 平均电耗与轨迹示意图；行程数据随小组件后台刷新。
+- **小组件**：两套桌面小组件显示续航/刷新时间，支持直接下发控制与刷新。
 - **双数据源**：`Mock` 假数据用于无车调试，`Cloud` 走真实云端接口，设置页可切换。
 
 ## 技术栈
@@ -35,7 +37,7 @@
 ├── AndroidManifest.xml     # 组件与权限声明
 ├── apktool.yml             # 资源与包信息元数据
 ├── res/                    # 布局、drawable、字符串、widget 配置
-├── src/com/byd/            # 应用代码（Java 形式，83 个文件 / 315 个类）
+├── src/com/byd/            # 应用代码（Java 形式，125 个文件）
 ├── smali/com/byd/          # 与 src 对应的 smali，便于逐指令核对
 └── docs/
     ├── architecture.md     # 组件、数据流、存储、充电守护逻辑
@@ -59,7 +61,8 @@
 | AES / MD5 / 签名工具 | `src/com/byd/lite/data/cloud/BydCloudCrypto.java` |
 | 首页与快捷控制 | `src/com/byd/lite/ui/home/HomeScreenKt.java` |
 | 设置页 | `src/com/byd/lite/ui/settings/SettingsScreenKt.java` |
-| 空调定时 | `src/com/byd/lite/ui/ac/` |
+| 空调预约 | `src/com/byd/lite/ui/ac/`（AcScheduleEngine / SchedulePageKt / AcScheduleBootReceiver） |
+| 动态续航 / 行程 | `src/com/byd/lite/range/`、`src/com/byd/lite/trip/` |
 | 充电守护 | `src/com/byd/lite/charge/ChargeGuard.java` |
 | 小组件 | `src/com/byd/lite/widget/` |
 | 快捷磁贴 | `src/com/byd/lite/qs/` |

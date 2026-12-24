@@ -134,10 +134,28 @@
     .line 26
     invoke-super {p0, p1, p2}, Landroid/appwidget/AppWidgetProvider;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V
 
+    invoke-static {p1}, Lcom/byd/lite/widget/BgRefresh;->schedule(Landroid/content/Context;)V
+
     .line 27
     invoke-virtual {p2}, Landroid/content/Intent;->getAction()Ljava/lang/String;
 
     move-result-object v0
+
+    const-string v1, "com.byd.lite.widget.BG_REFRESH"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_bg
+
+    invoke-static {p1}, Lcom/byd/lite/trip/TripCloud;->refreshInBackground(Landroid/content/Context;)V
+
+    invoke-static {p1}, Lcom/byd/lite/widget/BgRefresh;->refresh(Landroid/content/Context;)V
+
+    return-void
+
+    :cond_bg
 
     if-eqz v0, :cond_5
 
@@ -170,6 +188,8 @@
 
     .line 34
     :cond_1
+    invoke-static {p1}, Lcom/byd/lite/trip/TripCloud;->refreshInBackground(Landroid/content/Context;)V
+
     new-instance p2, Lcom/byd/lite/widget/BaseVehicleWidgetProvider$onReceive$2;
 
     invoke-direct {p2, v3}, Lcom/byd/lite/widget/BaseVehicleWidgetProvider$onReceive$2;-><init>(Lkotlin/coroutines/Continuation;)V
@@ -227,6 +247,22 @@
     return-void
 .end method
 
+.method public onEnabled(Landroid/content/Context;)V
+    .locals 0
+
+    invoke-static {p1}, Lcom/byd/lite/widget/BgRefresh;->schedule(Landroid/content/Context;)V
+
+    return-void
+.end method
+
+.method public onDisabled(Landroid/content/Context;)V
+    .locals 0
+
+    invoke-static {p1}, Lcom/byd/lite/widget/BgRefresh;->cancel(Landroid/content/Context;)V
+
+    return-void
+.end method
+
 .method public onUpdate(Landroid/content/Context;Landroid/appwidget/AppWidgetManager;[I)V
     .locals 0
 
@@ -255,6 +291,8 @@
     const/4 p3, 0x2
 
     invoke-static {p0, p1, p2, p3, p2}, Lcom/byd/lite/widget/WidgetRenderer;->updateAll$default(Lcom/byd/lite/widget/WidgetRenderer;Landroid/content/Context;Lcom/byd/lite/data/VehicleState;ILjava/lang/Object;)V
+
+    invoke-static {p1}, Lcom/byd/lite/widget/BgRefresh;->schedule(Landroid/content/Context;)V
 
     return-void
 .end method

@@ -9,6 +9,7 @@ import android.util.Log;
 import com.byd.lite.charge.ChargeGuard;
 import com.byd.lite.data.CarController;
 import com.byd.lite.data.VehicleState;
+import com.byd.lite.range.RangeDisplay;
 import com.byd.lite.widget.WidgetRenderer;
 import kotlin.Metadata;
 import kotlin.Unit;
@@ -26,6 +27,7 @@ public final class BydLiteApp extends Application {
     @Override // android.app.Application
     public void onCreate() {
         super.onCreate();
+        RangeDisplay.init(this);
         Log.w("BYDLite", "app onCreate");
         CarController.INSTANCE.ensureInit(this);
         CarController.INSTANCE.setOnStateChanged(new Function2() { // from class: com.byd.lite.BydLiteApp$$ExternalSyntheticLambda0

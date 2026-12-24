@@ -5,7 +5,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     invoke-direct {p0}, Landroid/app/Activity;-><init>()V
 
@@ -15,7 +15,7 @@
 
 # virtual methods
 .method protected onCreate(Landroid/os/Bundle;)V
-    .locals 3
+    .registers 5
 
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
@@ -29,7 +29,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_end
 
     new-instance v1, Lcom/byd/lite/RemoteControlActivity$run;
 
@@ -37,7 +37,7 @@
 
     invoke-virtual {v1}, Lcom/byd/lite/RemoteControlActivity$run;->start()V
 
-    :cond_0
+    :cond_end
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -52,7 +52,7 @@
 
     const-wide/16 v2, 0x61a8
 
-    invoke-virtual {v0, v1, v2, p0}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
     return-void
 .end method

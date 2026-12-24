@@ -49,7 +49,7 @@ public final class CloudConfigStore {
     }
 
     public final synchronized void init(Context context) {
-        Object objM8649constructorimpl;
+        Object objM8661constructorimpl;
         Intrinsics.checkNotNullParameter(context, "context");
         if (initialized) {
             return;
@@ -61,16 +61,16 @@ public final class CloudConfigStore {
             CloudConfigStore cloudConfigStore = this;
             String string = sharedPreferences.getString("mode", "Mock");
             Intrinsics.checkNotNull(string);
-            objM8649constructorimpl = Result.m8649constructorimpl(SourceMode.valueOf(string));
+            objM8661constructorimpl = Result.m8661constructorimpl(SourceMode.valueOf(string));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.INSTANCE;
-            objM8649constructorimpl = Result.m8649constructorimpl(ResultKt.createFailure(th));
+            objM8661constructorimpl = Result.m8661constructorimpl(ResultKt.createFailure(th));
         }
         SourceMode sourceMode = SourceMode.Mock;
-        if (Result.m8655isFailureimpl(objM8649constructorimpl)) {
-            objM8649constructorimpl = sourceMode;
+        if (Result.m8667isFailureimpl(objM8661constructorimpl)) {
+            objM8661constructorimpl = sourceMode;
         }
-        mode = (SourceMode) objM8649constructorimpl;
+        mode = (SourceMode) objM8661constructorimpl;
         String string2 = sharedPreferences.getString("baseUrl", "https://dilinksuperappserver-cn.byd.auto");
         Intrinsics.checkNotNull(string2);
         String string3 = sharedPreferences.getString(HintConstants.AUTOFILL_HINT_USERNAME, "");

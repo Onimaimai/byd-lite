@@ -55,6 +55,12 @@
                 <action android:name="com.byd.lite.action.AC_SCHEDULE"/>
             </intent-filter>
         </receiver>
+        <receiver android:exported="false" android:name="com.byd.lite.ui.ac.AcScheduleBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
         <activity android:excludeFromRecents="true" android:exported="true" android:name="com.byd.lite.RemoteControlActivity" android:noHistory="true" android:permission="com.byd.lite.permission.REMOTE_CONTROL" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
         <service android:exported="true" android:label="RemoteControl" android:name="com.byd.lite.RemoteControlService" android:permission="com.byd.lite.permission.REMOTE_CONTROL">
             <intent-filter>

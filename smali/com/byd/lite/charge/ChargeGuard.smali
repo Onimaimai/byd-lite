@@ -29,13 +29,13 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 0
+    .registers 0
 
     return-void
 .end method
 
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 31
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -44,7 +44,7 @@
 .end method
 
 .method static alert(Landroid/content/Context;IJZ)V
-    .locals 4
+    .registers 9
 
     const-wide/32 v0, 0xea60
 
@@ -89,7 +89,7 @@
 .end method
 
 .method static cancelNotif(Landroid/content/Context;)V
-    .locals 1
+    .registers 2
 
     .line 251
     const-string v0, "notification"
@@ -108,20 +108,20 @@
 .end method
 
 .method static fmt(J)Ljava/lang/String;
-    .locals 3
+    .registers 5
 
     const-wide/16 v0, 0x0
 
     cmp-long v0, p0, v0
 
-    if-gtz v0, :cond_0
+    if-gtz v0, :cond_9
 
     .line 255
     const-string p0, "--"
 
     return-object p0
 
-    :cond_0
+    :cond_9
     new-instance v0, Ljava/text/SimpleDateFormat;
 
     const-string v1, "MM-dd HH:mm"
@@ -144,7 +144,7 @@
 .end method
 
 .method static hhmm(I)Ljava/lang/String;
-    .locals 2
+    .registers 3
 
     .line 88
     rem-int/lit16 p0, p0, 0x5a0
@@ -184,7 +184,7 @@
 .end method
 
 .method public static inWindow(Landroid/content/Context;)Z
-    .locals 4
+    .registers 5
 
     .line 69
     invoke-static {p0}, Lcom/byd/lite/charge/ChargeGuard;->windowEnabled(Landroid/content/Context;)Z
@@ -193,12 +193,12 @@
 
     const/4 v1, 0x1
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_8
 
     return v1
 
     .line 70
-    :cond_0
+    :cond_8
     invoke-static {p0}, Lcom/byd/lite/charge/ChargeGuard;->windowStart(Landroid/content/Context;)I
 
     move-result v0
@@ -208,46 +208,46 @@
 
     move-result p0
 
-    if-ne v0, p0, :cond_1
+    if-ne v0, p0, :cond_13
 
     return v1
 
     .line 73
-    :cond_1
+    :cond_13
     invoke-static {}, Lcom/byd/lite/charge/ChargeGuard;->nowMinutes()I
 
     move-result v2
 
     const/4 v3, 0x0
 
-    if-ge v0, p0, :cond_3
+    if-ge v0, p0, :cond_20
 
-    if-lt v2, v0, :cond_2
+    if-lt v2, v0, :cond_1f
 
-    if-ge v2, p0, :cond_2
+    if-ge v2, p0, :cond_1f
 
     return v1
 
-    :cond_2
+    :cond_1f
     return v3
 
-    :cond_3
-    if-ge v2, v0, :cond_5
+    :cond_20
+    if-ge v2, v0, :cond_26
 
-    if-ge v2, p0, :cond_4
+    if-ge v2, p0, :cond_25
 
-    goto :goto_0
+    goto :goto_26
 
-    :cond_4
+    :cond_25
     return v3
 
-    :cond_5
-    :goto_0
+    :cond_26
+    :goto_26
     return v1
 .end method
 
 .method static synthetic lambda$playRing$0(Landroid/content/Context;)V
-    .locals 0
+    .registers 1
 
     .line 200
     invoke-static {p0}, Lcom/byd/lite/charge/ChargeGuard;->stopRing(Landroid/content/Context;)V
@@ -256,25 +256,25 @@
 .end method
 
 .method static millisToWindowStart(Landroid/content/Context;)J
-    .locals 4
+    .registers 5
 
     .line 79
     invoke-static {p0}, Lcom/byd/lite/charge/ChargeGuard;->windowEnabled(Landroid/content/Context;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_20
 
     invoke-static {p0}, Lcom/byd/lite/charge/ChargeGuard;->inWindow(Landroid/content/Context;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_d
 
-    goto :goto_0
+    goto :goto_20
 
     .line 80
-    :cond_0
+    :cond_d
     invoke-static {p0}, Lcom/byd/lite/charge/ChargeGuard;->windowStart(Landroid/content/Context;)I
 
     move-result p0
@@ -286,11 +286,11 @@
 
     sub-int/2addr p0, v0
 
-    if-gtz p0, :cond_1
+    if-gtz p0, :cond_1a
 
     add-int/lit16 p0, p0, 0x5a0
 
-    :cond_1
+    :cond_1a
     int-to-long v0, p0
 
     const-wide/32 v2, 0xea60
@@ -299,15 +299,15 @@
 
     return-wide v0
 
-    :cond_2
-    :goto_0
+    :cond_20
+    :goto_20
     const-wide/16 v0, 0x0
 
     return-wide v0
 .end method
 
 .method static nowMinutes()I
-    .locals 3
+    .registers 3
 
     .line 63
     invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
@@ -335,7 +335,7 @@
 .end method
 
 .method public static onState(Landroid/content/Context;Lcom/byd/lite/data/VehicleState;)V
-    .locals 18
+    .registers 20
 
     .line 110
     :try_start_0
@@ -346,15 +346,15 @@
     move-result-object v0
 
     sget-object v1, Lcom/byd/lite/data/cloud/SourceMode;->Cloud:Lcom/byd/lite/data/cloud/SourceMode;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_8
+    .catchall {:try_start_0 .. :try_end_8} :catchall_da
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_c
 
-    goto/16 :goto_3
+    goto/16 :goto_da
 
     .line 114
-    :cond_0
+    :cond_c
     invoke-static/range {p0 .. p0}, Lcom/byd/lite/charge/ChargeGuard;->p(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v0
@@ -408,62 +408,62 @@
 
     move-result-wide v14
 
-    if-eqz v8, :cond_3
+    if-eqz v8, :cond_44
 
-    if-ltz v9, :cond_1
+    if-ltz v9, :cond_3e
 
-    if-lt v4, v9, :cond_2
+    if-lt v4, v9, :cond_42
 
-    :cond_1
+    :cond_3e
     const/16 v6, 0x64
 
-    if-lt v4, v6, :cond_3
+    if-lt v4, v6, :cond_44
 
-    :cond_2
+    :cond_42
     move-wide v14, v12
 
     const/4 v8, 0x0
 
-    :cond_3
+    :cond_44
     const/4 v6, 0x1
 
-    if-eqz v3, :cond_4
+    if-eqz v3, :cond_4b
 
-    if-nez v8, :cond_4
+    if-nez v8, :cond_4b
 
     move-wide v14, v1
 
     move v8, v6
 
-    :cond_4
-    if-eqz v8, :cond_6
+    :cond_4b
+    if-eqz v8, :cond_5b
 
-    if-eqz v3, :cond_5
+    if-eqz v3, :cond_55
 
-    if-eq v4, v9, :cond_5
+    if-eq v4, v9, :cond_55
 
     .line 136
     invoke-static/range {p0 .. p0}, Lcom/byd/lite/charge/ChargeGuard;->stopRing(Landroid/content/Context;)V
 
-    goto :goto_0
+    goto :goto_59
 
-    :cond_5
+    :cond_55
     cmp-long v9, v14, v12
 
-    if-nez v9, :cond_7
+    if-nez v9, :cond_5e
 
-    :goto_0
+    :goto_59
     move-wide v14, v1
 
-    goto :goto_1
+    goto :goto_5e
 
     .line 141
-    :cond_6
+    :cond_5b
     invoke-static/range {p0 .. p0}, Lcom/byd/lite/charge/ChargeGuard;->stopRing(Landroid/content/Context;)V
 
     .line 143
-    :cond_7
-    :goto_1
+    :cond_5e
+    :goto_5e
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object v9
@@ -518,20 +518,20 @@
 
     move-result-object v7
 
-    if-eqz v5, :cond_8
+    if-eqz v5, :cond_95
 
     .line 150
     invoke-static/range {p0 .. p0}, Lcom/byd/lite/charge/ChargeGuardReceiver;->schedule(Landroid/content/Context;)V
 
     .line 151
-    :cond_8
+    :cond_95
     invoke-static/range {p0 .. p0}, Lcom/byd/lite/charge/ChargeGuard;->inWindow(Landroid/content/Context;)Z
 
     move-result v9
 
-    if-eqz v8, :cond_a
+    if-eqz v8, :cond_a8
 
-    if-nez v3, :cond_9
+    if-nez v3, :cond_a5
 
     .line 152
     const-string v8, "alert_not_charging"
@@ -540,18 +540,18 @@
 
     move-result v8
 
-    if-eqz v8, :cond_a
+    if-eqz v8, :cond_a8
 
-    :cond_9
-    if-eqz v9, :cond_a
+    :cond_a5
+    if-eqz v9, :cond_a8
 
-    goto :goto_2
+    goto :goto_a9
 
-    :cond_a
+    :cond_a8
     const/4 v6, 0x0
 
-    :goto_2
-    if-nez v9, :cond_b
+    :goto_a9
+    if-nez v9, :cond_b1
 
     .line 155
     invoke-static/range {p0 .. p0}, Lcom/byd/lite/charge/ChargeGuard;->stopRing(Landroid/content/Context;)V
@@ -559,10 +559,10 @@
     .line 156
     invoke-static/range {p0 .. p0}, Lcom/byd/lite/charge/ChargeGuard;->cancelNotif(Landroid/content/Context;)V
 
-    :cond_b
-    if-eqz v6, :cond_c
+    :cond_b1
+    if-eqz v6, :cond_d7
 
-    if-eqz v5, :cond_c
+    if-eqz v5, :cond_d7
 
     sub-long v5, v1, v14
 
@@ -573,7 +573,7 @@
 
     cmp-long v8, v5, v8
 
-    if-ltz v8, :cond_c
+    if-ltz v8, :cond_d7
 
     .line 159
     const-string v8, "alert_at"
@@ -590,7 +590,7 @@
 
     cmp-long v0, v9, v11
 
-    if-ltz v0, :cond_c
+    if-ltz v0, :cond_d7
 
     .line 160
     invoke-interface {v7, v8, v1, v2}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
@@ -601,16 +601,16 @@
     invoke-static {v0, v4, v5, v6, v3}, Lcom/byd/lite/charge/ChargeGuard;->alert(Landroid/content/Context;IJZ)V
 
     .line 163
-    :cond_c
+    :cond_d7
     invoke-interface {v7}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    :catchall_0
-    :goto_3
+    :catchall_da
+    :goto_da
     return-void
 .end method
 
 .method public static p(Landroid/content/Context;)Landroid/content/SharedPreferences;
-    .locals 2
+    .registers 3
 
     .line 46
     const-string v0, "byd_lite_charge_guard"
@@ -625,7 +625,7 @@
 .end method
 
 .method static playRing(Landroid/content/Context;)V
-    .locals 8
+    .registers 9
 
     .line 173
     invoke-static {p0}, Lcom/byd/lite/charge/ChargeGuard;->stopRing(Landroid/content/Context;)V
@@ -645,16 +645,16 @@
 
     move v5, v4
 
-    :goto_0
+    :goto_c
     const/4 v6, 0x2
 
-    if-ge v5, v6, :cond_1
+    if-ge v5, v6, :cond_1f
 
     .line 176
     aget v6, v2, v5
 
     .line 178
-    :try_start_0
+    :try_start_11
     invoke-static {v6}, Landroid/media/RingtoneManager;->getDefaultUri(I)Landroid/net/Uri;
 
     move-result-object v6
@@ -662,27 +662,27 @@
     invoke-static {p0, v6}, Landroid/media/RingtoneManager;->getRingtone(Landroid/content/Context;Landroid/net/Uri;)Landroid/media/Ringtone;
 
     move-result-object v3
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_19
+    .catchall {:try_start_11 .. :try_end_19} :catchall_19
 
-    :catchall_0
-    if-eqz v3, :cond_0
+    :catchall_19
+    if-eqz v3, :cond_1c
 
-    goto :goto_1
+    goto :goto_1f
 
-    :cond_0
+    :cond_1c
     add-int/lit8 v5, v5, 0x1
 
-    goto :goto_0
+    goto :goto_c
 
-    :cond_1
-    :goto_1
-    if-nez v3, :cond_2
+    :cond_1f
+    :goto_1f
+    if-nez v3, :cond_22
 
     return-void
 
     .line 184
-    :cond_2
+    :cond_22
     const-string v2, "audio"
 
     invoke-virtual {p0, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
@@ -704,7 +704,7 @@
     .line 187
     div-int/lit8 v7, v5, 0x3
 
-    if-ge v6, v7, :cond_3
+    if-ge v6, v7, :cond_3f
 
     .line 188
     sput v6, Lcom/byd/lite/charge/ChargeGuard;->savedVol:I
@@ -716,16 +716,16 @@
 
     invoke-virtual {v2, v0, v5, v4}, Landroid/media/AudioManager;->setStreamVolume(III)V
 
-    goto :goto_2
+    goto :goto_42
 
-    :cond_3
+    :cond_3f
     const/4 v2, -0x1
 
     .line 191
     sput v2, Lcom/byd/lite/charge/ChargeGuard;->savedVol:I
 
     .line 193
-    :goto_2
+    :goto_42
     new-instance v2, Landroid/media/AudioAttributes$Builder;
 
     invoke-direct {v2}, Landroid/media/AudioAttributes$Builder;-><init>()V
@@ -778,7 +778,7 @@
 .end method
 
 .method static postNotif(Landroid/content/Context;IJZ)V
-    .locals 11
+    .registers 16
 
     .line 222
     const-string v0, "notification"
@@ -882,17 +882,17 @@
     .line 233
     div-long/2addr p2, v9
 
-    if-eqz p4, :cond_0
+    if-eqz p4, :cond_5e
 
     .line 234
     const-string p4, ""
 
-    goto :goto_0
+    goto :goto_60
 
-    :cond_0
+    :cond_5e
     const-string p4, "\uff08\u8f66\u7aef\u5f53\u524d\u663e\u793a\u672a\u5728\u5145\u7535\uff09"
 
-    :goto_0
+    :goto_60
     new-instance v7, Ljava/lang/StringBuilder;
 
     const-string v9, "\u7535\u91cf "
@@ -1024,7 +1024,7 @@
 .end method
 
 .method static repeatMs(Landroid/content/Context;)J
-    .locals 4
+    .registers 5
 
     .line 105
     invoke-static {p0}, Lcom/byd/lite/charge/ChargeGuard;->p(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -1049,7 +1049,7 @@
 .end method
 
 .method static staleMs(Landroid/content/Context;)J
-    .locals 4
+    .registers 5
 
     .line 101
     invoke-static {p0}, Lcom/byd/lite/charge/ChargeGuard;->p(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -1074,7 +1074,7 @@
 .end method
 
 .method public static statusText(Landroid/content/Context;)Ljava/lang/String;
-    .locals 13
+    .registers 14
 
     .line 259
     invoke-static {p0}, Lcom/byd/lite/charge/ChargeGuard;->p(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -1118,16 +1118,16 @@
 
     move-result v10
 
-    if-eqz v10, :cond_0
+    if-eqz v10, :cond_29
 
     const-string v10, "\u5df2\u542f\u7528"
 
-    goto :goto_0
+    goto :goto_2b
 
-    :cond_0
+    :cond_29
     const-string v10, "\u672a\u542f\u7528"
 
-    :goto_0
+    :goto_2b
     invoke-virtual {v1, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     const-string v10, "\n\u5224\u5b9a\uff1a\u4e00\u6b21\u5145\u7535\u4f1a\u8bdd\u5185\u7535\u91cf "
@@ -1176,26 +1176,26 @@
 
     move-result v10
 
-    if-eqz v10, :cond_2
+    if-eqz v10, :cond_6e
 
     invoke-static {p0}, Lcom/byd/lite/charge/ChargeGuard;->inWindow(Landroid/content/Context;)Z
 
     move-result p0
 
-    if-eqz p0, :cond_1
+    if-eqz p0, :cond_69
 
     const-string p0, "\uff08\u5f53\u524d\u5728\u65f6\u6bb5\u5185\uff09"
 
-    goto :goto_1
+    goto :goto_6b
 
-    :cond_1
+    :cond_69
     const-string p0, "\uff08\u5f53\u524d\u4e0d\u5728\u65f6\u6bb5\u5185\uff0c\u4e0d\u4f1a\u63d0\u9192\uff09"
 
-    :goto_1
+    :goto_6b
     invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 269
-    :cond_2
+    :cond_6e
     invoke-virtual {v1, v12}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     .line 270
@@ -1207,16 +1207,16 @@
 
     move-result p0
 
-    if-nez p0, :cond_3
+    if-nez p0, :cond_7f
 
     const-string p0, "\u8f66\u7aef\u663e\u793a\u672a\u5728\u5145\u7535\u65f6\u4e0d\u63d0\u9192\uff08\u5df2\u5173\u95ed\uff09\n"
 
     invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    :cond_3
+    :cond_7f
     cmp-long p0, v6, v2
 
-    if-lez p0, :cond_7
+    if-lez p0, :cond_db
 
     .line 272
     const-string p0, "\u6700\u8fd1\u6570\u636e\uff1a"
@@ -1254,16 +1254,16 @@
 
     move-result p0
 
-    if-eqz p0, :cond_4
+    if-eqz p0, :cond_ae
 
     const-string p0, "\u5145\u7535\u4e2d"
 
-    goto :goto_2
+    goto :goto_b0
 
-    :cond_4
+    :cond_ae
     const-string p0, "\u672a\u5145\u7535"
 
-    :goto_2
+    :goto_b0
     invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 274
@@ -1273,16 +1273,16 @@
 
     move-result p0
 
-    if-eqz p0, :cond_5
+    if-eqz p0, :cond_be
 
     const-string p0, "\uff08\u5145\u7535\u4f1a\u8bdd\u8ba1\u65f6\u4e2d\uff09"
 
-    goto :goto_3
+    goto :goto_c0
 
-    :cond_5
+    :cond_be
     const-string p0, ""
 
-    :goto_3
+    :goto_c0
     invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 275
@@ -1292,7 +1292,7 @@
 
     move-result p0
 
-    if-lez p0, :cond_6
+    if-lez p0, :cond_d8
 
     .line 276
     const-string v6, "  \u529f\u7387 "
@@ -1306,13 +1306,13 @@
     invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     .line 277
-    :cond_6
+    :cond_d8
     invoke-virtual {v1, v12}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    :cond_7
+    :cond_db
     cmp-long p0, v4, v2
 
-    if-lez p0, :cond_8
+    if-lez p0, :cond_fd
 
     .line 280
     const-string p0, "\u7535\u91cf\u8ba1\u65f6\u8d77\u70b9\uff1a"
@@ -1342,7 +1342,7 @@
     invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 282
-    :cond_8
+    :cond_fd
     const-string p0, "next_at"
 
     invoke-interface {v0, p0, v2, v3}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
@@ -1351,7 +1351,7 @@
 
     cmp-long p0, v4, v2
 
-    if-lez p0, :cond_9
+    if-lez p0, :cond_116
 
     .line 283
     const-string p0, "\u4e0b\u6b21\u540e\u53f0\u68c0\u67e5\uff1a"
@@ -1367,7 +1367,7 @@
     invoke-virtual {v1, v12}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     .line 284
-    :cond_9
+    :cond_116
     const-string p0, "alert_at"
 
     invoke-interface {v0, p0, v2, v3}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
@@ -1376,7 +1376,7 @@
 
     cmp-long p0, v4, v2
 
-    if-lez p0, :cond_a
+    if-lez p0, :cond_12f
 
     .line 285
     const-string p0, "\u4e0a\u6b21\u63d0\u9192\uff1a"
@@ -1392,7 +1392,7 @@
     invoke-virtual {v1, v12}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     .line 286
-    :cond_a
+    :cond_12f
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
@@ -1401,35 +1401,35 @@
 .end method
 
 .method static stopRing(Landroid/content/Context;)V
-    .locals 3
+    .registers 4
 
     .line 204
     sget-object v0, Lcom/byd/lite/charge/ChargeGuard;->ringtone:Landroid/media/Ringtone;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_a
 
     .line 206
-    :try_start_0
+    :try_start_4
     invoke-virtual {v0}, Landroid/media/Ringtone;->stop()V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_7
+    .catchall {:try_start_4 .. :try_end_7} :catchall_7
 
-    :catchall_0
+    :catchall_7
     const/4 v0, 0x0
 
     .line 209
     sput-object v0, Lcom/byd/lite/charge/ChargeGuard;->ringtone:Landroid/media/Ringtone;
 
     .line 211
-    :cond_0
+    :cond_a
     sget v0, Lcom/byd/lite/charge/ChargeGuard;->savedVol:I
 
-    if-ltz v0, :cond_1
+    if-ltz v0, :cond_1f
 
-    if-eqz p0, :cond_1
+    if-eqz p0, :cond_1f
 
     .line 213
-    :try_start_1
+    :try_start_10
     const-string v0, "audio"
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
@@ -1446,11 +1446,11 @@
 
     .line 214
     invoke-virtual {p0, v2, v0, v1}, Landroid/media/AudioManager;->setStreamVolume(III)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_1f
+    .catchall {:try_start_10 .. :try_end_1f} :catchall_1f
 
-    :catchall_1
-    :cond_1
+    :catchall_1f
+    :cond_1f
     const/4 p0, -0x1
 
     .line 218
@@ -1460,7 +1460,7 @@
 .end method
 
 .method public static windowEnabled(Landroid/content/Context;)Z
-    .locals 2
+    .registers 3
 
     .line 51
     invoke-static {p0}, Lcom/byd/lite/charge/ChargeGuard;->p(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -1479,7 +1479,7 @@
 .end method
 
 .method public static windowEnd(Landroid/content/Context;)I
-    .locals 2
+    .registers 3
 
     .line 59
     invoke-static {p0}, Lcom/byd/lite/charge/ChargeGuard;->p(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -1498,7 +1498,7 @@
 .end method
 
 .method public static windowStart(Landroid/content/Context;)I
-    .locals 2
+    .registers 3
 
     .line 55
     invoke-static {p0}, Lcom/byd/lite/charge/ChargeGuard;->p(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -1517,21 +1517,21 @@
 .end method
 
 .method static windowText(Landroid/content/Context;)Ljava/lang/String;
-    .locals 4
+    .registers 5
 
     .line 93
     invoke-static {p0}, Lcom/byd/lite/charge/ChargeGuard;->windowEnabled(Landroid/content/Context;)Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_9
 
     const-string p0, "\u5168\u5929\u5b88\u62a4\uff08\u672a\u9650\u5b9a\u65f6\u95f4\u6bb5\uff09"
 
     return-object p0
 
     .line 94
-    :cond_0
+    :cond_9
     invoke-static {p0}, Lcom/byd/lite/charge/ChargeGuard;->windowStart(Landroid/content/Context;)I
 
     move-result v0
@@ -1541,7 +1541,7 @@
 
     move-result p0
 
-    if-ne v0, p0, :cond_1
+    if-ne v0, p0, :cond_16
 
     .line 96
     const-string p0, "\u5168\u5929\u5b88\u62a4\uff08\u8d77\u6b62\u76f8\u540c\uff09"
@@ -1549,7 +1549,7 @@
     return-object p0
 
     .line 97
-    :cond_1
+    :cond_16
     invoke-static {v0}, Lcom/byd/lite/charge/ChargeGuard;->hhmm(I)Ljava/lang/String;
 
     move-result-object v1
@@ -1558,16 +1558,16 @@
 
     move-result-object v2
 
-    if-le v0, p0, :cond_2
+    if-le v0, p0, :cond_23
 
     const-string p0, "\uff08\u8de8\u5929\uff09"
 
-    goto :goto_0
+    goto :goto_25
 
-    :cond_2
+    :cond_23
     const-string p0, ""
 
-    :goto_0
+    :goto_25
     new-instance v0, Ljava/lang/StringBuilder;
 
     const-string v3, "\u6bcf\u5929 "

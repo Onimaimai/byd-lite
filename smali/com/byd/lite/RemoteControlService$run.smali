@@ -9,7 +9,7 @@
 
 # direct methods
 .method constructor <init>(Ljava/lang/String;)V
-    .locals 1
+    .registers 3
 
     iput-object p1, p0, Lcom/byd/lite/RemoteControlService$run;->$command:Ljava/lang/String;
 
@@ -23,7 +23,7 @@
 
 # virtual methods
 .method public run()V
-    .locals 9
+    .registers 10
 
     :try_start_0
     iget-object v1, p0, Lcom/byd/lite/RemoteControlService$run;->$command:Ljava/lang/String;
@@ -34,15 +34,15 @@
 
     move-result-object v3
 
-    if-nez v3, :cond_0
+    if-nez v3, :cond_ok
 
-    const-string/jumbo v0, "unknown command"
+    const-string v0, "unknown command"
 
     invoke-static {v0}, Lcom/byd/lite/RcLog;->log(Ljava/lang/String;)V
 
-    goto :goto_0
+    goto :goto_end
 
-    :cond_0
+    :cond_ok
     new-instance v0, Lcom/byd/lite/RcContinuation;
 
     invoke-direct {v0}, Lcom/byd/lite/RcContinuation;-><init>()V
@@ -63,15 +63,15 @@
 
     invoke-static {}, Lkotlin/coroutines/intrinsics/IntrinsicsKt;->getCOROUTINE_SUSPENDED()Ljava/lang/Object;
 
-    move-result-object p0
+    move-result-object v9
 
-    if-ne v8, p0, :cond_1
+    if-ne v8, v9, :cond_done
 
     invoke-virtual {v0}, Lcom/byd/lite/RcContinuation;->await()Ljava/lang/Object;
 
     move-result-object v8
 
-    :cond_1
+    :cond_done
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -91,10 +91,11 @@
     move-result-object v0
 
     invoke-static {v0}, Lcom/byd/lite/RcLog;->log(Ljava/lang/String;)V
+
+    :goto_end
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
-    :goto_0
     return-void
 
     :catch_0

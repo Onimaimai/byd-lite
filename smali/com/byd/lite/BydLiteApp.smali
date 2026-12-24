@@ -41,13 +41,13 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 0
+    .registers 0
 
     return-void
 .end method
 
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 10
     invoke-direct {p0}, Landroid/app/Application;-><init>()V
@@ -56,7 +56,7 @@
 .end method
 
 .method public static final synthetic access$getStartedActivities$p(Lcom/byd/lite/BydLiteApp;)I
-    .locals 0
+    .registers 1
 
     .line 10
     iget p0, p0, Lcom/byd/lite/BydLiteApp;->startedActivities:I
@@ -65,7 +65,7 @@
 .end method
 
 .method public static final synthetic access$setStartedActivities$p(Lcom/byd/lite/BydLiteApp;I)V
-    .locals 0
+    .registers 2
 
     .line 10
     iput p1, p0, Lcom/byd/lite/BydLiteApp;->startedActivities:I
@@ -74,7 +74,7 @@
 .end method
 
 .method static final onCreate$lambda$0(Landroid/content/Context;Lcom/byd/lite/data/VehicleState;)Lkotlin/Unit;
-    .locals 2
+    .registers 4
 
     const-string v0, "context"
 
@@ -103,10 +103,12 @@
 
 # virtual methods
 .method public onCreate()V
-    .locals 3
+    .registers 4
 
     .line 15
     invoke-super {p0}, Landroid/app/Application;->onCreate()V
+
+    invoke-static {p0}, Lcom/byd/lite/range/RangeDisplay;->init(Landroid/content/Context;)V
 
     .line 16
     const-string v0, "BYDLite"

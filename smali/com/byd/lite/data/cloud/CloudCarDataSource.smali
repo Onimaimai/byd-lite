@@ -1432,6 +1432,8 @@
 
     check-cast v1, Ljava/lang/String;
 
+    move-object v13, v1
+
     iget-object v1, v0, Lcom/byd/lite/data/cloud/CloudCarDataSource$refresh$1;->L$1:Ljava/lang/Object;
 
     check-cast v1, Lcom/byd/lite/data/cloud/CloudCarDataSource;
@@ -1642,11 +1644,8 @@
 
     iput-object v2, v0, Lcom/byd/lite/data/cloud/CloudCarDataSource$refresh$1;->L$1:Ljava/lang/Object;
 
-    invoke-static {v9}, Lkotlin/coroutines/jvm/internal/SpillingKt;->nullOutSpilledVariable(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v9
-
-    iput-object v9, v0, Lcom/byd/lite/data/cloud/CloudCarDataSource$refresh$1;->L$2:Ljava/lang/Object;
+    # Preserve exact request VIN over coroutine suspension.
+    iput-object v8, v0, Lcom/byd/lite/data/cloud/CloudCarDataSource$refresh$1;->L$2:Ljava/lang/Object;
 
     iput-object v6, v0, Lcom/byd/lite/data/cloud/CloudCarDataSource$refresh$1;->L$3:Ljava/lang/Object;
 
@@ -1664,11 +1663,14 @@
     return-object v1
 
     :cond_8
+    move-object v13, v8
     move-object v1, v2
 
     .line 114
     :goto_4
     check-cast p1, Lorg/json/JSONObject;
+
+    invoke-static {p1, v13}, Lcom/byd/lite/trip/CloudObservation;->record(Lorg/json/JSONObject;Ljava/lang/String;)V
 
     .line 123
     invoke-virtual {p1}, Lorg/json/JSONObject;->toString()Ljava/lang/String;

@@ -43,9 +43,9 @@ public final class AcScheduleStore {
     }
 
     public final AcSchedule load(Context context) {
-        Object objM8649constructorimpl;
+        Object objM8661constructorimpl;
         Intrinsics.checkNotNullParameter(context, "context");
-        SharedPreferences sharedPreferences = context.getApplicationContext().getSharedPreferences(PREF, 0);
+        SharedPreferences sharedPreferences = context.getApplicationContext().getSharedPreferences("byd_lite_ac_schedule", 0);
         String string = sharedPreferences.getString("weekdays", "1,2,3,4,5,6,7");
         Intrinsics.checkNotNull(string);
         List listSplit$default = StringsKt.split$default((CharSequence) string, new String[]{","}, false, 0, 6, (Object) null);
@@ -64,16 +64,16 @@ public final class AcScheduleStore {
             AcScheduleStore acScheduleStore = this;
             String string2 = sharedPreferences.getString("repeat", "DAILY");
             Intrinsics.checkNotNull(string2);
-            objM8649constructorimpl = Result.m8649constructorimpl(AcRepeat.valueOf(string2));
+            objM8661constructorimpl = Result.m8661constructorimpl(AcRepeat.valueOf(string2));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.INSTANCE;
-            objM8649constructorimpl = Result.m8649constructorimpl(ResultKt.createFailure(th));
+            objM8661constructorimpl = Result.m8661constructorimpl(ResultKt.createFailure(th));
         }
         AcRepeat acRepeat = AcRepeat.DAILY;
-        if (Result.m8655isFailureimpl(objM8649constructorimpl)) {
-            objM8649constructorimpl = acRepeat;
+        if (Result.m8667isFailureimpl(objM8661constructorimpl)) {
+            objM8661constructorimpl = acRepeat;
         }
-        AcRepeat acRepeat2 = (AcRepeat) objM8649constructorimpl;
+        AcRepeat acRepeat2 = (AcRepeat) objM8661constructorimpl;
         Set of = set;
         if (of.isEmpty()) {
             of = SetsKt.setOf((Object[]) new Integer[]{1, 2, 3, 4, 5, 6, 7});
@@ -84,7 +84,7 @@ public final class AcScheduleStore {
     public final void save(Context context, AcSchedule s) {
         Intrinsics.checkNotNullParameter(context, "context");
         Intrinsics.checkNotNullParameter(s, "s");
-        context.getApplicationContext().getSharedPreferences(PREF, 0).edit().putBoolean("enabled", s.getEnabled()).putString("repeat", s.getRepeat().name()).putString("weekdays", CollectionsKt.joinToString$default(CollectionsKt.sorted(s.getWeekdays()), ",", null, null, 0, null, null, 62, null)).putInt("hour", s.getHour()).putInt("minute", s.getMinute()).putInt("durationMin", s.getDurationMin()).putInt("tempC", s.getTempC()).putInt("cycleMode", s.getCycleMode()).apply();
+        context.getApplicationContext().getSharedPreferences("byd_lite_ac_schedule", 0).edit().putBoolean("enabled", s.getEnabled()).putString("repeat", s.getRepeat().name()).putString("weekdays", CollectionsKt.joinToString$default(CollectionsKt.sorted(s.getWeekdays()), ",", null, null, 0, null, null, 62, null)).putInt("hour", s.getHour()).putInt("minute", s.getMinute()).putInt("durationMin", s.getDurationMin()).putInt("tempC", s.getTempC()).putInt("cycleMode", s.getCycleMode()).apply();
     }
 
     public final void setCycleMode(Context context, int mode) {

@@ -11,6 +11,7 @@ import androidx.compose.runtime.ComposerKt;
 import androidx.compose.runtime.internal.ComposableLambdaKt;
 import com.byd.lite.data.CarController;
 import com.byd.lite.ui.AppRootKt;
+import com.byd.lite.ui.ac.AcScheduleEngine;
 import com.byd.lite.ui.theme.ThemeKt;
 import kotlin.Metadata;
 import kotlin.Unit;
@@ -32,6 +33,7 @@ public final class MainActivity extends ComponentActivity {
         Context applicationContext = getApplicationContext();
         Intrinsics.checkNotNullExpressionValue(applicationContext, "getApplicationContext(...)");
         carController.ensureInit(applicationContext);
+        AcScheduleEngine.apply(applicationContext);
         Intent intent = getIntent();
         final String stringExtra = intent != null ? intent.getStringExtra("open") : null;
         ComponentActivityKt.setContent$default(mainActivity, null, ComposableLambdaKt.composableLambdaInstance(1538689542, true, new Function2() { // from class: com.byd.lite.MainActivity$$ExternalSyntheticLambda0

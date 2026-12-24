@@ -58,12 +58,12 @@ public abstract class BaseCarTileService extends TileService {
     /* JADX INFO: compiled from: BaseCarTileService.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 560)
     @DebugMetadata(c = "com.byd.lite.qs.BaseCarTileService", f = "BaseCarTileService.kt", i = {0}, l = {75}, m = "toggleAc", n = {DebugKt.DEBUG_PROPERTY_VALUE_ON}, nl = {76}, s = {"Z$0"}, v = 2)
-    static final class C03431 extends ContinuationImpl {
+    static final class C03451 extends ContinuationImpl {
         boolean Z$0;
         int label;
         /* synthetic */ Object result;
 
-        C03431(Continuation<? super C03431> continuation) {
+        C03451(Continuation<? super C03451> continuation) {
             super(continuation);
         }
 
@@ -79,12 +79,12 @@ public abstract class BaseCarTileService extends TileService {
     /* JADX INFO: compiled from: BaseCarTileService.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 560)
     @DebugMetadata(c = "com.byd.lite.qs.BaseCarTileService", f = "BaseCarTileService.kt", i = {0}, l = {70}, m = "toggleLock", n = {"locked"}, nl = {71}, s = {"Z$0"}, v = 2)
-    static final class C03441 extends ContinuationImpl {
+    static final class C03461 extends ContinuationImpl {
         boolean Z$0;
         int label;
         /* synthetic */ Object result;
 
-        C03441(Continuation<? super C03441> continuation) {
+        C03461(Continuation<? super C03461> continuation) {
             super(continuation);
         }
 
@@ -130,28 +130,28 @@ public abstract class BaseCarTileService extends TileService {
             return;
         }
         onOptimisticToggle();
-        BuildersKt__Builders_commonKt.launch$default(this.scope, null, null, new C03421(null), 3, null);
+        BuildersKt__Builders_commonKt.launch$default(this.scope, null, null, new C03441(null), 3, null);
     }
 
     /* JADX INFO: renamed from: com.byd.lite.qs.BaseCarTileService$onClick$1, reason: invalid class name and case insensitive filesystem */
     /* JADX INFO: compiled from: BaseCarTileService.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 1328)
     @DebugMetadata(c = "com.byd.lite.qs.BaseCarTileService$onClick$1", f = "BaseCarTileService.kt", i = {}, l = {MotionEventCompat.AXIS_GENERIC_15}, m = "invokeSuspend", n = {}, nl = {MotionEventCompat.AXIS_GENERIC_16}, s = {}, v = 2)
-    static final class C03421 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    static final class C03441 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
         int label;
 
-        C03421(Continuation<? super C03421> continuation) {
+        C03441(Continuation<? super C03441> continuation) {
             super(2, continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
-            return BaseCarTileService.this.new C03421(continuation);
+            return BaseCarTileService.this.new C03441(continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
-            return ((C03421) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C03441) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -189,36 +189,36 @@ public abstract class BaseCarTileService extends TileService {
 
     /* JADX WARN: Code duplicated, block: B:7:0x0014  */
     protected final Object toggleLock(Continuation<? super Unit> continuation) {
-        C03441 c03441;
-        if (continuation instanceof C03441) {
-            c03441 = (C03441) continuation;
-            if ((c03441.label & Integer.MIN_VALUE) != 0) {
-                c03441.label -= Integer.MIN_VALUE;
+        C03461 c03461;
+        if (continuation instanceof C03461) {
+            c03461 = (C03461) continuation;
+            if ((c03461.label & Integer.MIN_VALUE) != 0) {
+                c03461.label -= Integer.MIN_VALUE;
             } else {
-                c03441 = new C03441(continuation);
+                c03461 = new C03461(continuation);
             }
         } else {
-            c03441 = new C03441(continuation);
+            c03461 = new C03461(continuation);
         }
-        C03441 c03442 = c03441;
-        Object obj = c03442.result;
+        C03461 c03462 = c03461;
+        Object obj = c03462.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i = c03442.label;
+        int i = c03462.label;
         if (i == 0) {
             ResultKt.throwOnFailure(obj);
             boolean locked = CarController.INSTANCE.currentState().getLocked();
             CarController carController = CarController.INSTANCE;
             ControlCommand controlCommand = locked ? ControlCommand.UNLOCK : ControlCommand.LOCK;
-            c03442.Z$0 = locked;
-            c03442.label = 1;
-            if (CarController.send$default(carController, controlCommand, null, c03442, 2, null) == coroutine_suspended) {
+            c03462.Z$0 = locked;
+            c03462.label = 1;
+            if (CarController.send$default(carController, controlCommand, null, c03462, 2, null) == coroutine_suspended) {
                 return coroutine_suspended;
             }
         } else {
             if (i != 1) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
-            boolean z = c03442.Z$0;
+            boolean z = c03462.Z$0;
             ResultKt.throwOnFailure(obj);
         }
         return Unit.INSTANCE;
@@ -226,36 +226,36 @@ public abstract class BaseCarTileService extends TileService {
 
     /* JADX WARN: Code duplicated, block: B:7:0x0014  */
     protected final Object toggleAc(Continuation<? super Unit> continuation) {
-        C03431 c03431;
-        if (continuation instanceof C03431) {
-            c03431 = (C03431) continuation;
-            if ((c03431.label & Integer.MIN_VALUE) != 0) {
-                c03431.label -= Integer.MIN_VALUE;
+        C03451 c03451;
+        if (continuation instanceof C03451) {
+            c03451 = (C03451) continuation;
+            if ((c03451.label & Integer.MIN_VALUE) != 0) {
+                c03451.label -= Integer.MIN_VALUE;
             } else {
-                c03431 = new C03431(continuation);
+                c03451 = new C03451(continuation);
             }
         } else {
-            c03431 = new C03431(continuation);
+            c03451 = new C03451(continuation);
         }
-        C03431 c03432 = c03431;
-        Object obj = c03432.result;
+        C03451 c03452 = c03451;
+        Object obj = c03452.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i = c03432.label;
+        int i = c03452.label;
         if (i == 0) {
             ResultKt.throwOnFailure(obj);
             boolean acOn = CarController.INSTANCE.currentState().getAcOn();
             CarController carController = CarController.INSTANCE;
             ControlCommand controlCommand = acOn ? ControlCommand.AC_OFF : ControlCommand.AC_ON;
-            c03432.Z$0 = acOn;
-            c03432.label = 1;
-            if (CarController.send$default(carController, controlCommand, null, c03432, 2, null) == coroutine_suspended) {
+            c03452.Z$0 = acOn;
+            c03452.label = 1;
+            if (CarController.send$default(carController, controlCommand, null, c03452, 2, null) == coroutine_suspended) {
                 return coroutine_suspended;
             }
         } else {
             if (i != 1) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
-            boolean z = c03432.Z$0;
+            boolean z = c03452.Z$0;
             ResultKt.throwOnFailure(obj);
         }
         return Unit.INSTANCE;

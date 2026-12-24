@@ -187,7 +187,7 @@ public final class FirstLaunchLoginDialogKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(-1950419367, i, -1, "com.byd.lite.ui.FirstLaunchLoginDialog.<anonymous> (FirstLaunchLoginDialog.kt:44)");
             }
-            CardKt.m10353CardEUb7tLY(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), 0.0f, PaddingKt.m1041PaddingValues0680j_4(Dp.m8157constructorimpl(20.0f)), null, ComposableLambdaKt.rememberComposableLambda(2007417288, true, new Function3() { // from class: com.byd.lite.ui.FirstLaunchLoginDialogKt$$ExternalSyntheticLambda0
+            CardKt.m10365CardEUb7tLY(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), 0.0f, PaddingKt.m1041PaddingValues0680j_4(Dp.m8157constructorimpl(20.0f)), null, ComposableLambdaKt.rememberComposableLambda(2007417288, true, new Function3() { // from class: com.byd.lite.ui.FirstLaunchLoginDialogKt$$ExternalSyntheticLambda0
                 @Override // kotlin.jvm.functions.Function3
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
                     return FirstLaunchLoginDialogKt.FirstLaunchLoginDialog$lambda$7$0(mutableState, context, coroutineScope, function0, mutableState2, (ColumnScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -211,8 +211,8 @@ public final class FirstLaunchLoginDialogKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(2007417288, i, -1, "com.byd.lite.ui.FirstLaunchLoginDialog.<anonymous>.<anonymous> (FirstLaunchLoginDialog.kt:45)");
             }
-            TextKt.m10784TextNvy7gAk("登录比亚迪账号", null, MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11019getOnBackground0d7_KjU(), null, TextUnitKt.getSp(18), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 1597446, 0, 262058);
-            TextKt.m10784TextNvy7gAk("只需账号与密码，IMEI / imeiMD5 / 车架号将自动生成或获取", PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, 0.0f, Dp.m8157constructorimpl(6.0f), 0.0f, 0.0f, 13, null), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(12), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24630, 0, 262120);
+            TextKt.m10796TextNvy7gAk("登录比亚迪账号", null, MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11031getOnBackground0d7_KjU(), null, TextUnitKt.getSp(18), null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 1597446, 0, 262058);
+            TextKt.m10796TextNvy7gAk("只需账号与密码，IMEI / imeiMD5 / 车架号将自动生成或获取", PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, 0.0f, Dp.m8157constructorimpl(6.0f), 0.0f, 0.0f, 13, null), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(12), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24630, 0, 262120);
             SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(14.0f)), composer, 6);
             String username = FirstLaunchLoginDialog$lambda$1(mutableState).getUsername();
             Modifier modifierFillMaxWidth$default = SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null);
@@ -228,7 +228,7 @@ public final class FirstLaunchLoginDialogKt {
                 composer.updateRememberedValue(objRememberedValue);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            TextFieldKt.m10777TextFieldPK7Qhw0(username, (Function1<? super String, Unit>) objRememberedValue, modifierFillMaxWidth$default, 0L, (TextFieldColors) null, 0.0f, "账号（手机号）", false, false, false, (TextStyle) null, (KeyboardOptions) null, (KeyboardActions) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, true, 0, 0, (VisualTransformation) null, (Function1<? super TextLayoutResult, Unit>) null, (MutableInteractionSource) null, (Brush) null, composer, 1573296, ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE, 0, 4161464);
+            TextFieldKt.m10789TextFieldPK7Qhw0(username, (Function1<? super String, Unit>) objRememberedValue, modifierFillMaxWidth$default, 0L, (TextFieldColors) null, 0.0f, "账号（手机号）", false, false, false, (TextStyle) null, (KeyboardOptions) null, (KeyboardActions) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, true, 0, 0, (VisualTransformation) null, (Function1<? super TextLayoutResult, Unit>) null, (MutableInteractionSource) null, (Brush) null, composer, 1573296, ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE, 0, 4161464);
             String password = FirstLaunchLoginDialog$lambda$1(mutableState).getPassword();
             PasswordVisualTransformation passwordVisualTransformation = new PasswordVisualTransformation((char) 0, 1, null);
             Modifier modifierM1052paddingqDBjuR0$default = PaddingKt.m1052paddingqDBjuR0$default(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), 0.0f, Dp.m8157constructorimpl(10.0f), 0.0f, 0.0f, 13, null);
@@ -244,7 +244,7 @@ public final class FirstLaunchLoginDialogKt {
                 composer.updateRememberedValue(objRememberedValue2);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            TextFieldKt.m10777TextFieldPK7Qhw0(password, (Function1<? super String, Unit>) objRememberedValue2, modifierM1052paddingqDBjuR0$default, 0L, (TextFieldColors) null, 0.0f, "密码", false, false, false, (TextStyle) null, (KeyboardOptions) null, (KeyboardActions) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, true, 0, 0, (VisualTransformation) passwordVisualTransformation, (Function1<? super TextLayoutResult, Unit>) null, (MutableInteractionSource) null, (Brush) null, composer, 1573296, ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE, 0, 3899320);
+            TextFieldKt.m10789TextFieldPK7Qhw0(password, (Function1<? super String, Unit>) objRememberedValue2, modifierM1052paddingqDBjuR0$default, 0L, (TextFieldColors) null, 0.0f, "密码", false, false, false, (TextStyle) null, (KeyboardOptions) null, (KeyboardActions) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, true, 0, 0, (VisualTransformation) passwordVisualTransformation, (Function1<? super TextLayoutResult, Unit>) null, (MutableInteractionSource) null, (Brush) null, composer, 1573296, ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE, 0, 3899320);
             SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(16.0f)), composer, 6);
             Arrangement.HorizontalOrVertical horizontalOrVerticalM740spacedBy0680j_4 = Arrangement.INSTANCE.m740spacedBy0680j_4(Dp.m8157constructorimpl(10.0f));
             ComposerKt.sourceInformationMarkerStart(composer, 844473419, "CC(Row)N(modifier,horizontalArrangement,verticalAlignment,content)99@5125L58,100@5188L131:Row.kt#2w3rfo");
@@ -291,13 +291,13 @@ public final class FirstLaunchLoginDialogKt {
                 obj = objRememberedValue3;
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            ButtonKt.m10341ButtoneZJyerg((Function0) obj, modifierWeight$default, z, 0.0f, 0.0f, 0.0f, null, null, null, null, ComposableLambdaKt.rememberComposableLambda(1422150582, r2, new Function3() { // from class: com.byd.lite.ui.FirstLaunchLoginDialogKt$$ExternalSyntheticLambda7
+            ButtonKt.m10353ButtoneZJyerg((Function0) obj, modifierWeight$default, z, 0.0f, 0.0f, 0.0f, null, null, null, null, ComposableLambdaKt.rememberComposableLambda(1422150582, r2, new Function3() { // from class: com.byd.lite.ui.FirstLaunchLoginDialogKt$$ExternalSyntheticLambda7
                 @Override // kotlin.jvm.functions.Function3
                 public final Object invoke(Object obj2, Object obj3, Object obj4) {
                     return FirstLaunchLoginDialogKt.FirstLaunchLoginDialog$lambda$7$0$2$1(mutableState2, (RowScope) obj2, (Composer) obj3, ((Integer) obj4).intValue());
                 }
             }, composer, 54), composer, 0, 6, PointerIconCompat.TYPE_TOP_RIGHT_DIAGONAL_DOUBLE_ARROW);
-            ButtonKt.m10342TextButton6BC80vA("稍后", function0, RowScope.weight$default(rowScopeInstance, Modifier.INSTANCE, 1.0f, false, 2, null), !FirstLaunchLoginDialog$lambda$4(mutableState2), 0.0f, 0.0f, 0.0f, null, null, null, null, composer, 6, 0, 2032);
+            ButtonKt.m10354TextButton6BC80vA("稍后", function0, RowScope.weight$default(rowScopeInstance, Modifier.INSTANCE, 1.0f, false, 2, null), !FirstLaunchLoginDialog$lambda$4(mutableState2), 0.0f, 0.0f, 0.0f, null, null, null, null, composer, 6, 0, 2032);
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             composer.endNode();
@@ -349,7 +349,7 @@ public final class FirstLaunchLoginDialogKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(1422150582, i, -1, "com.byd.lite.ui.FirstLaunchLoginDialog.<anonymous>.<anonymous>.<anonymous>.<anonymous> (FirstLaunchLoginDialog.kt:96)");
             }
-            TextKt.m10784TextNvy7gAk(FirstLaunchLoginDialog$lambda$4(mutableState) ? "登录中…" : "登录", null, 0L, null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 0, 0, 262142);
+            TextKt.m10796TextNvy7gAk(FirstLaunchLoginDialog$lambda$4(mutableState) ? "登录中…" : "登录", null, 0L, null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 0, 0, 262142);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }

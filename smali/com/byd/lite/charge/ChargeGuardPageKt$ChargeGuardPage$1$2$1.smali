@@ -29,7 +29,7 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/SourceDebugExtension;
-    value = "SMAP\nChargeGuardPage.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ChargeGuardPage.kt\ncom/byd/lite/charge/ChargeGuardPageKt$ChargeGuardPage$1$2$1\n+ 2 Composer.kt\nandroidx/compose/runtime/ComposerKt\n*L\n1#1,304:1\n1225#2,6:305\n1225#2,6:311\n*S KotlinDebug\n*F\n+ 1 ChargeGuardPage.kt\ncom/byd/lite/charge/ChargeGuardPageKt$ChargeGuardPage$1$2$1\n*L\n111#1:305,6\n124#1:311,6\n*E\n"
+    value = "SMAP\nChargeGuardPage.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ChargeGuardPage.kt\ncom/byd/lite/charge/ChargeGuardPageKt$ChargeGuardPage$1$2$1\n+ 2 Composer.kt\nandroidx/compose/runtime/ComposerKt\n*L\n1#1,322:1\n1225#2,6:323\n1225#2,6:329\n*S KotlinDebug\n*F\n+ 1 ChargeGuardPage.kt\ncom/byd/lite/charge/ChargeGuardPageKt$ChargeGuardPage$1$2$1\n*L\n123#1:323,6\n136#1:329,6\n*E\n"
 .end annotation
 
 .annotation runtime Lkotlin/Metadata;
@@ -71,7 +71,7 @@
 
 # direct methods
 .method constructor <init>(Landroid/content/SharedPreferences;Landroid/content/Context;Landroidx/compose/runtime/MutableState;Landroidx/compose/runtime/MutableState;)V
-    .locals 0
+    .registers 5
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -100,12 +100,13 @@
 .end method
 
 .method static final invoke$lambda$1$lambda$0(Landroid/content/SharedPreferences;Landroid/content/Context;Landroidx/compose/runtime/MutableState;Z)Lkotlin/Unit;
-    .locals 1
+    .registers 5
 
-    .line 112
+    .line 124
+    # invokes: Lcom/byd/lite/charge/ChargeGuardPageKt;->ChargeGuardPage$lambda$3(Landroidx/compose/runtime/MutableState;Z)V
     invoke-static {p2, p3}, Lcom/byd/lite/charge/ChargeGuardPageKt;->access$ChargeGuardPage$lambda$3(Landroidx/compose/runtime/MutableState;Z)V
 
-    .line 113
+    .line 125
     invoke-interface {p0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object p2
@@ -116,43 +117,45 @@
 
     move-result-object p2
 
-    if-eqz p3, :cond_0
+    if-eqz p3, :cond_16
 
-    .line 115
+    .line 127
+    # invokes: Lcom/byd/lite/charge/ChargeGuardPageKt;->ChargeGuardPage$resetSession(Landroid/content/SharedPreferences;)V
     invoke-static {p0}, Lcom/byd/lite/charge/ChargeGuardPageKt;->access$ChargeGuardPage$resetSession(Landroid/content/SharedPreferences;)V
 
-    .line 116
+    .line 128
     invoke-static {p1}, Lcom/byd/lite/charge/ChargeGuardReceiver;->schedule(Landroid/content/Context;)V
 
-    goto :goto_0
+    goto :goto_1f
 
-    .line 118
-    :cond_0
+    .line 130
+    :cond_16
     invoke-static {p1}, Lcom/byd/lite/charge/ChargeGuardReceiver;->cancel(Landroid/content/Context;)V
 
-    .line 119
+    .line 131
     invoke-static {p1}, Lcom/byd/lite/charge/ChargeGuard;->stopRing(Landroid/content/Context;)V
 
-    .line 120
+    .line 132
     invoke-static {p1}, Lcom/byd/lite/charge/ChargeGuard;->cancelNotif(Landroid/content/Context;)V
 
-    .line 122
-    :goto_0
+    .line 134
+    :goto_1f
     invoke-interface {p2}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 123
+    .line 135
     sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
 
     return-object p0
 .end method
 
 .method static final invoke$lambda$3$lambda$2(Landroid/content/SharedPreferences;Landroidx/compose/runtime/MutableState;Z)Lkotlin/Unit;
-    .locals 0
+    .registers 3
 
-    .line 125
+    .line 137
+    # invokes: Lcom/byd/lite/charge/ChargeGuardPageKt;->ChargeGuardPage$lambda$6(Landroidx/compose/runtime/MutableState;Z)V
     invoke-static {p1, p2}, Lcom/byd/lite/charge/ChargeGuardPageKt;->access$ChargeGuardPage$lambda$6(Landroidx/compose/runtime/MutableState;Z)V
 
-    .line 126
+    .line 138
     invoke-interface {p0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object p0
@@ -165,7 +168,7 @@
 
     invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 127
+    .line 139
     sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
 
     return-object p0
@@ -174,9 +177,9 @@
 
 # virtual methods
 .method public bridge synthetic invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 0
+    .registers 4
 
-    .line 110
+    .line 122
     check-cast p1, Landroidx/compose/foundation/layout/ColumnScope;
 
     check-cast p2, Landroidx/compose/runtime/Composer;
@@ -195,7 +198,7 @@
 .end method
 
 .method public final invoke(Landroidx/compose/foundation/layout/ColumnScope;Landroidx/compose/runtime/Composer;I)V
-    .locals 4
+    .registers 8
 
     const-string v0, "$this$SectionCard"
 
@@ -205,48 +208,49 @@
 
     const/16 v0, 0x10
 
-    if-ne p1, v0, :cond_1
+    if-ne p1, v0, :cond_16
 
-    .line 111
+    .line 123
     invoke-interface {p2}, Landroidx/compose/runtime/Composer;->getSkipping()Z
 
     move-result p1
 
-    if-nez p1, :cond_0
+    if-nez p1, :cond_12
 
-    goto :goto_0
+    goto :goto_16
 
-    .line 127
-    :cond_0
+    .line 139
+    :cond_12
     invoke-interface {p2}, Landroidx/compose/runtime/Composer;->skipToGroupEnd()V
 
     return-void
 
-    .line 111
-    :cond_1
-    :goto_0
+    .line 123
+    :cond_16
+    :goto_16
     invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
 
     move-result p1
 
-    if-eqz p1, :cond_2
+    if-eqz p1, :cond_25
 
     const/4 p1, -0x1
 
-    const-string v0, "com.byd.lite.charge.ChargeGuardPage.<anonymous>.<anonymous>.<anonymous> (ChargeGuardPage.kt:110)"
+    const-string v0, "com.byd.lite.charge.ChargeGuardPage.<anonymous>.<anonymous>.<anonymous> (ChargeGuardPage.kt:122)"
 
     const v1, 0x2bf869f5
 
     invoke-static {v1, p3, p1, v0}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
 
-    :cond_2
+    :cond_25
     iget-object p1, p0, Lcom/byd/lite/charge/ChargeGuardPageKt$ChargeGuardPage$1$2$1;->$enabled$delegate:Landroidx/compose/runtime/MutableState;
 
+    # invokes: Lcom/byd/lite/charge/ChargeGuardPageKt;->ChargeGuardPage$lambda$2(Landroidx/compose/runtime/MutableState;)Z
     invoke-static {p1}, Lcom/byd/lite/charge/ChargeGuardPageKt;->access$ChargeGuardPage$lambda$2(Landroidx/compose/runtime/MutableState;)Z
 
     move-result p1
 
-    const p3, 0x7fc43b3e
+    const p3, 0x7fc47efe
 
     invoke-interface {p2, p3}, Landroidx/compose/runtime/Composer;->startReplaceGroup(I)V
 
@@ -270,33 +274,33 @@
 
     iget-object v2, p0, Lcom/byd/lite/charge/ChargeGuardPageKt$ChargeGuardPage$1$2$1;->$enabled$delegate:Landroidx/compose/runtime/MutableState;
 
-    .line 305
+    .line 323
     invoke-interface {p2}, Landroidx/compose/runtime/Composer;->rememberedValue()Ljava/lang/Object;
 
     move-result-object v3
 
-    if-nez p3, :cond_3
+    if-nez p3, :cond_52
 
-    .line 306
+    .line 324
     sget-object p3, Landroidx/compose/runtime/Composer;->Companion:Landroidx/compose/runtime/Composer$Companion;
 
     invoke-virtual {p3}, Landroidx/compose/runtime/Composer$Companion;->getEmpty()Ljava/lang/Object;
 
     move-result-object p3
 
-    if-ne v3, p3, :cond_4
+    if-ne v3, p3, :cond_5a
 
-    .line 111
-    :cond_3
+    .line 123
+    :cond_52
     new-instance v3, Lcom/byd/lite/charge/ChargeGuardPageKt$ChargeGuardPage$1$2$1$0;
 
     invoke-direct {v3, v0, v1, v2}, Lcom/byd/lite/charge/ChargeGuardPageKt$ChargeGuardPage$1$2$1$0;-><init>(Landroid/content/SharedPreferences;Landroid/content/Context;Landroidx/compose/runtime/MutableState;)V
 
-    .line 308
+    .line 326
     invoke-interface {p2, v3}, Landroidx/compose/runtime/Composer;->updateRememberedValue(Ljava/lang/Object;)V
 
-    .line 111
-    :cond_4
+    .line 123
+    :cond_5a
     check-cast v3, Lkotlin/jvm/functions/Function1;
 
     invoke-interface {p2}, Landroidx/compose/runtime/Composer;->endReplaceGroup()V
@@ -305,16 +309,18 @@
 
     const/4 v0, 0x6
 
+    # invokes: Lcom/byd/lite/charge/ChargeGuardPageKt;->ToggleRow(Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V
     invoke-static {p3, p1, v3, p2, v0}, Lcom/byd/lite/charge/ChargeGuardPageKt;->access$ToggleRow(Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V
 
-    .line 124
+    .line 136
     iget-object p1, p0, Lcom/byd/lite/charge/ChargeGuardPageKt$ChargeGuardPage$1$2$1;->$alertNotCharging$delegate:Landroidx/compose/runtime/MutableState;
 
+    # invokes: Lcom/byd/lite/charge/ChargeGuardPageKt;->ChargeGuardPage$lambda$5(Landroidx/compose/runtime/MutableState;)Z
     invoke-static {p1}, Lcom/byd/lite/charge/ChargeGuardPageKt;->access$ChargeGuardPage$lambda$5(Landroidx/compose/runtime/MutableState;)Z
 
     move-result p1
 
-    const p3, 0x7fc47ea3
+    const p3, 0x7fc4c263
 
     invoke-interface {p2, p3}, Landroidx/compose/runtime/Composer;->startReplaceGroup(I)V
 
@@ -328,49 +334,50 @@
 
     iget-object p0, p0, Lcom/byd/lite/charge/ChargeGuardPageKt$ChargeGuardPage$1$2$1;->$alertNotCharging$delegate:Landroidx/compose/runtime/MutableState;
 
-    .line 311
+    .line 329
     invoke-interface {p2}, Landroidx/compose/runtime/Composer;->rememberedValue()Ljava/lang/Object;
 
     move-result-object v2
 
-    if-nez p3, :cond_5
+    if-nez p3, :cond_89
 
-    .line 312
+    .line 330
     sget-object p3, Landroidx/compose/runtime/Composer;->Companion:Landroidx/compose/runtime/Composer$Companion;
 
     invoke-virtual {p3}, Landroidx/compose/runtime/Composer$Companion;->getEmpty()Ljava/lang/Object;
 
     move-result-object p3
 
-    if-ne v2, p3, :cond_6
+    if-ne v2, p3, :cond_91
 
-    .line 124
-    :cond_5
+    .line 136
+    :cond_89
     new-instance v2, Lcom/byd/lite/charge/ChargeGuardPageKt$ChargeGuardPage$1$2$1$1;
 
     invoke-direct {v2, v1, p0}, Lcom/byd/lite/charge/ChargeGuardPageKt$ChargeGuardPage$1$2$1$1;-><init>(Landroid/content/SharedPreferences;Landroidx/compose/runtime/MutableState;)V
 
-    .line 314
+    .line 332
     invoke-interface {p2, v2}, Landroidx/compose/runtime/Composer;->updateRememberedValue(Ljava/lang/Object;)V
 
-    .line 124
-    :cond_6
+    .line 136
+    :cond_91
     check-cast v2, Lkotlin/jvm/functions/Function1;
 
     invoke-interface {p2}, Landroidx/compose/runtime/Composer;->endReplaceGroup()V
 
     const-string p0, "\u8f66\u7aef\u663e\u793a\u672a\u5728\u5145\u7535\u65f6\u4e5f\u63d0\u9192"
 
+    # invokes: Lcom/byd/lite/charge/ChargeGuardPageKt;->ToggleRow(Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V
     invoke-static {p0, p1, v2, p2, v0}, Lcom/byd/lite/charge/ChargeGuardPageKt;->access$ToggleRow(Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V
 
     invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
 
     move-result p0
 
-    if-eqz p0, :cond_7
+    if-eqz p0, :cond_a4
 
     invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
 
-    :cond_7
+    :cond_a4
     return-void
 .end method

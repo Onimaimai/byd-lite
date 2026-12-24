@@ -153,6 +153,8 @@
 
     invoke-direct {v3, p0, v0}, Landroid/widget/RemoteViews;-><init>(Ljava/lang/String;I)V
 
+    invoke-static {p1, v3}, Lcom/byd/lite/widget/WidgetRenderer;->bindOpenApp(Landroid/content/Context;Landroid/widget/RemoteViews;)V
+
     .line 37
     sget p0, Lcom/byd/lite/R$id;->tv_car_name:I
 
@@ -182,27 +184,15 @@
     .line 39
     sget p0, Lcom/byd/lite/R$id;->tv_range:I
 
-    invoke-virtual {p2}, Lcom/byd/lite/data/VehicleState;->getRangeKm()I
+    invoke-virtual/range {p2 .. p2}, Lcom/byd/lite/data/VehicleState;->getRangeKm()I
 
     move-result v0
 
-    new-instance v1, Ljava/lang/StringBuilder;
+    invoke-virtual/range {p2 .. p2}, Lcom/byd/lite/data/VehicleState;->getVin()Ljava/lang/String;
 
-    const-string v2, "  \u00b7  \u7eed\u822a "
+    move-result-object v2
 
-    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v1, "km"
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {v0, v2}, Lcom/byd/lite/range/RangeDisplay;->text(ILjava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -269,7 +259,6 @@
     sget p0, Lcom/byd/lite/R$id;->btn_trunk:I
 
     const-string/jumbo v1, "\u7184\u706b"
-
     check-cast v1, Ljava/lang/CharSequence;
 
     invoke-virtual {v3, p0, v1}, Landroid/widget/RemoteViews;->setTextViewText(ILjava/lang/CharSequence;)V
@@ -284,16 +273,16 @@
 
     move-result p0
 
-    if-eqz p0, :cond_2
+    if-eqz p0, :cond_3
 
     sget-object p0, Lcom/byd/lite/data/ControlCommand;->UNLOCK:Lcom/byd/lite/data/ControlCommand;
 
-    goto :goto_2
+    goto :goto_3
 
-    :cond_2
+    :cond_3
     sget-object p0, Lcom/byd/lite/data/ControlCommand;->LOCK:Lcom/byd/lite/data/ControlCommand;
 
-    :goto_2
+    :goto_3
     move-object v7, p0
 
     const/4 v5, 0x1
@@ -315,16 +304,16 @@
 
     move-result p0
 
-    if-eqz p0, :cond_3
+    if-eqz p0, :cond_4
 
     sget-object p0, Lcom/byd/lite/data/ControlCommand;->AC_OFF:Lcom/byd/lite/data/ControlCommand;
 
-    goto :goto_3
+    goto :goto_4
 
-    :cond_3
+    :cond_4
     sget-object p0, Lcom/byd/lite/data/ControlCommand;->AC_ON:Lcom/byd/lite/data/ControlCommand;
 
-    :goto_3
+    :goto_4
     move-object v7, p0
 
     const/4 v5, 0x2
@@ -338,7 +327,6 @@
     sget v6, Lcom/byd/lite/R$id;->btn_trunk:I
 
     sget-object p0, Lcom/byd/lite/data/ControlCommand;->SHUTDOWN:Lcom/byd/lite/data/ControlCommand;
-
     move-object v7, p0
 
     const/4 v5, 0x3
@@ -374,7 +362,50 @@
     .line 62
     invoke-virtual {v3, p0, p1}, Landroid/widget/RemoteViews;->setOnClickPendingIntent(ILandroid/app/PendingIntent;)V
 
+    .line 66
+    sget v4, Lcom/byd/lite/R$id;->tv_refresh_time:I
+
+    const/4 v5, 0x0
+
+    invoke-static {v1, v5}, Lcom/byd/lite/widget/BgRefresh;->stampText(Landroid/content/Context;Z)Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v3, v4, v6}, Landroid/widget/RemoteViews;->setTextViewText(ILjava/lang/CharSequence;)V
+
     return-object v3
+.end method
+
+.method private static final bindOpenApp(Landroid/content/Context;Landroid/widget/RemoteViews;)V
+    .locals 3
+
+    new-instance v0, Landroid/content/Intent;
+
+    invoke-direct {v0}, Landroid/content/Intent;-><init>()V
+
+    const-string v1, "com.byd.lite"
+
+    const-string v2, "com.byd.lite.MainActivity"
+
+    invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+    const/high16 v1, 0x34000000
+
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    const/4 v1, 0
+
+    const/high16 v2, 0xc000000
+
+    invoke-static {p0, v1, v0, v2}, Landroid/app/PendingIntent;->getActivity(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;
+
+    move-result-object v0
+
+    sget v1, Lcom/byd/lite/R$id;->widget_root:I
+
+    invoke-virtual {p1, v1, v0}, Landroid/widget/RemoteViews;->setOnClickPendingIntent(ILandroid/app/PendingIntent;)V
+
+    return-void
 .end method
 
 .method private final refreshIntent(Landroid/content/Context;Ljava/lang/Class;II)Landroid/app/PendingIntent;
@@ -441,6 +472,8 @@
 
     invoke-direct {v3, p0, v0}, Landroid/widget/RemoteViews;-><init>(Ljava/lang/String;I)V
 
+    invoke-static {p1, v3}, Lcom/byd/lite/widget/WidgetRenderer;->bindOpenApp(Landroid/content/Context;Landroid/widget/RemoteViews;)V
+
     .line 70
     sget p0, Lcom/byd/lite/R$id;->tv_car_name:I
 
@@ -488,23 +521,11 @@
 
     move-result v0
 
-    new-instance v1, Ljava/lang/StringBuilder;
+    invoke-virtual/range {p2 .. p2}, Lcom/byd/lite/data/VehicleState;->getVin()Ljava/lang/String;
 
-    const-string/jumbo v2, "\u7eed\u822a "
+    move-result-object v2
 
-    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v1, "km"
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {v0, v2}, Lcom/byd/lite/range/RangeDisplay;->compactText(ILjava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -625,6 +646,17 @@
     .line 81
     invoke-direct/range {v0 .. v7}, Lcom/byd/lite/widget/WidgetRenderer;->bindControl(Landroid/content/Context;Ljava/lang/Class;Landroid/widget/RemoteViews;IIILcom/byd/lite/data/ControlCommand;)V
 
+    .line 84
+    sget v4, Lcom/byd/lite/R$id;->tv_refresh_time:I
+
+    const/4 v5, 0x1
+
+    invoke-static {v1, v5}, Lcom/byd/lite/widget/BgRefresh;->stampText(Landroid/content/Context;Z)Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v3, v4, v6}, Landroid/widget/RemoteViews;->setTextViewText(ILjava/lang/CharSequence;)V
+
     return-object v3
 .end method
 
@@ -654,7 +686,7 @@
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 89
-    const-string/jumbo v0, "\u00b7"
+    const-string v0, "\u00b7"
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -682,7 +714,7 @@
 
     if-eqz v0, :cond_2
 
-    const-string/jumbo p1, "\u00b7\u5145\u7535"
+    const-string p1, "\u00b7\u5145\u7535"
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -700,7 +732,7 @@
 
     if-eqz v0, :cond_3
 
-    const-string/jumbo p1, "\u00b7\u8f66\u95e8"
+    const-string p1, "\u00b7\u8f66\u95e8"
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -714,7 +746,7 @@
 
     if-eqz p1, :cond_4
 
-    const-string/jumbo p1, "\u00b7\u8f66\u7a97"
+    const-string p1, "\u00b7\u8f66\u7a97"
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

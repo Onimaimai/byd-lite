@@ -59,6 +59,7 @@ import com.byd.lite.data.CarController;
 import com.byd.lite.data.cloud.CloudConfig;
 import com.byd.lite.data.cloud.CloudConfigStore;
 import com.byd.lite.data.cloud.SourceMode;
+import com.byd.lite.range.RangeSettingsKt;
 import com.byd.lite.ui.components.ComponentsKt;
 import java.io.OutputStream;
 import java.text.SimpleDateFormat;
@@ -215,13 +216,15 @@ public final class SettingsScreenKt {
     /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SettingsScreen$lambda$13$0(final State state, final Context context, final MutableState mutableState, final MutableState mutableState2, final CoroutineScope coroutineScope, final MutableState mutableState3, final MutableState mutableState4, LazyListScope LazyColumn) {
         Intrinsics.checkNotNullParameter(LazyColumn, "$this$LazyColumn");
-        LazyListScope.item$default(LazyColumn, null, null, ComposableSingletons$SettingsScreenKt.INSTANCE.m8615getLambda$1414314632$app(), 3, null);
+        LazyListScope.item$default(LazyColumn, null, null, ComposableSingletons$SettingsScreenKt.INSTANCE.m8627getLambda$1414314632$app(), 3, null);
         LazyListScope.item$default(LazyColumn, null, null, ComposableLambdaKt.composableLambdaInstance(-1998102943, true, new Function3() { // from class: com.byd.lite.ui.settings.SettingsScreenKt$$ExternalSyntheticLambda24
             @Override // kotlin.jvm.functions.Function3
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return SettingsScreenKt.SettingsScreen$lambda$13$0$0(state, (LazyItemScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
             }
         }), 3, null);
+        RangeSettingsKt.registerRangeSettings(LazyColumn);
+        ChargeGuardEntryKt.registerChargeGuardItem(LazyColumn);
         LazyListScope.item$default(LazyColumn, null, null, ComposableSingletons$SettingsScreenKt.INSTANCE.getLambda$358325056$app(), 3, null);
         LazyListScope.item$default(LazyColumn, null, null, ComposableLambdaKt.composableLambdaInstance(-1580214241, true, new Function3() { // from class: com.byd.lite.ui.settings.SettingsScreenKt$$ExternalSyntheticLambda25
             @Override // kotlin.jvm.functions.Function3
@@ -244,14 +247,12 @@ public final class SettingsScreenKt {
             }
         }), 3, null);
         LazyListScope.item$default(LazyColumn, null, null, ComposableSingletons$SettingsScreenKt.INSTANCE.getLambda$1611991162$app(), 3, null);
-        LazyListScope.item$default(LazyColumn, null, null, ComposableSingletons$SettingsScreenKt.INSTANCE.m8619getLambda$326548135$app(), 3, null);
-        LazyListScope.item$default(LazyColumn, null, null, ComposableSingletons$SettingsScreenKt.INSTANCE.m8617getLambda$2031994145$app(), 3, null);
+        LazyListScope.item$default(LazyColumn, null, null, ComposableSingletons$SettingsScreenKt.INSTANCE.m8631getLambda$326548135$app(), 3, null);
+        LazyListScope.item$default(LazyColumn, null, null, ComposableSingletons$SettingsScreenKt.INSTANCE.m8629getLambda$2031994145$app(), 3, null);
         LazyListScope.item$default(LazyColumn, null, null, ComposableSingletons$SettingsScreenKt.INSTANCE.getLambda$324433854$app(), 3, null);
-        LazyListScope.item$default(LazyColumn, null, null, ComposableSingletons$SettingsScreenKt.INSTANCE.m8616getLambda$1614105443$app(), 3, null);
+        LazyListScope.item$default(LazyColumn, null, null, ComposableSingletons$SettingsScreenKt.INSTANCE.m8628getLambda$1614105443$app(), 3, null);
         LazyListScope.item$default(LazyColumn, null, null, ComposableSingletons$SettingsScreenKt.INSTANCE.getLambda$742322556$app(), 3, null);
-        Unit unit = Unit.INSTANCE;
-        ChargeGuardEntryKt.registerChargeGuardItem(LazyColumn);
-        return unit;
+        return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -345,7 +346,7 @@ public final class SettingsScreenKt {
             ComposerKt.sourceInformationMarkerStart(composer, 1106462796, "C69@2922L19,73@3168L11,70@2966L329:SettingsScreen.kt#rx38rv");
             ComponentsKt.CardTitle("使用云端通道", null, composer, 6, 2);
             String str = SettingsScreen$lambda$0(state) == SourceMode.Cloud ? "当前：官方云端（账号登录）" : "当前：本地 Mock 模拟";
-            TextKt.m10784TextNvy7gAk(str, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, 0.0f, Dp.m8157constructorimpl(4.0f), 0.0f, 0.0f, 13, null), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(12), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24624, 0, 262120);
+            TextKt.m10796TextNvy7gAk(str, PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, 0.0f, Dp.m8157constructorimpl(4.0f), 0.0f, 0.0f, 13, null), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(12), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24624, 0, 262120);
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             composer.endNode();
@@ -473,7 +474,7 @@ public final class SettingsScreenKt {
             ColumnScopeInstance columnScopeInstance = ColumnScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composer, -681408359, "C96@4047L19,100@4250L11,97@4091L286:SettingsScreen.kt#rx38rv");
             ComponentsKt.CardTitle("自动轮询车况", null, composer, 6, 2);
-            TextKt.m10784TextNvy7gAk("应用在前台时按间隔自动拉取（支持下拉刷新）", PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, 0.0f, Dp.m8157constructorimpl(4.0f), 0.0f, 0.0f, 13, null), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(12), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24630, 0, 262120);
+            TextKt.m10796TextNvy7gAk("应用在前台时按间隔自动拉取（支持下拉刷新）", PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, 0.0f, Dp.m8157constructorimpl(4.0f), 0.0f, 0.0f, 13, null), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(12), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24630, 0, 262120);
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             composer.endNode();
@@ -531,7 +532,7 @@ public final class SettingsScreenKt {
             ComposerKt.sourceInformationMarkerStart(composer, 1456264949, "C101@5233L9:Row.kt#2w3rfo");
             RowScopeInstance rowScopeInstance2 = RowScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composer, 376307927, "C119@5147L11,119@5097L82,120@5200L1124:SettingsScreen.kt#rx38rv");
-            TextKt.m10784TextNvy7gAk("轮询间隔", null, MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24582, 0, 262122);
+            TextKt.m10796TextNvy7gAk("轮询间隔", null, MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24582, 0, 262122);
             Alignment.Vertical centerVertically3 = Alignment.INSTANCE.getCenterVertically();
             ComposerKt.sourceInformationMarkerStart(composer, 844473419, "CC(Row)N(modifier,horizontalArrangement,verticalAlignment,content)99@5125L58,100@5188L131:Row.kt#2w3rfo");
             Modifier.Companion companion = Modifier.INSTANCE;
@@ -573,8 +574,8 @@ public final class SettingsScreenKt {
                 composer.updateRememberedValue(objRememberedValue2);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            ButtonKt.m10342TextButton6BC80vA("−1s", (Function0) objRememberedValue2, null, false, 0.0f, 0.0f, 0.0f, null, null, null, null, composer, 6, 0, 2044);
-            TextKt.m10784TextNvy7gAk(SettingsScreen$lambda$2(mutableState).getPollIntervalSec() + " 秒", PaddingKt.m1050paddingVpY3zN4$default(Modifier.INSTANCE, Dp.m8157constructorimpl(8.0f), 0.0f, 2, null), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11019getOnBackground0d7_KjU(), null, TextUnitKt.getSp(15), null, FontWeight.INSTANCE.getSemiBold(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 1597488, 0, 262056);
+            ButtonKt.m10354TextButton6BC80vA("−1s", (Function0) objRememberedValue2, null, false, 0.0f, 0.0f, 0.0f, null, null, null, null, composer, 6, 0, 2044);
+            TextKt.m10796TextNvy7gAk(SettingsScreen$lambda$2(mutableState).getPollIntervalSec() + " 秒", PaddingKt.m1050paddingVpY3zN4$default(Modifier.INSTANCE, Dp.m8157constructorimpl(8.0f), 0.0f, 2, null), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11031getOnBackground0d7_KjU(), null, TextUnitKt.getSp(15), null, FontWeight.INSTANCE.getSemiBold(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 1597488, 0, 262056);
             ComposerKt.sourceInformationMarkerStart(composer, -1844504426, "CC(remember):SettingsScreen.kt#9igjgp");
             boolean zChangedInstance3 = composer.changedInstance(context);
             Object objRememberedValue3 = composer.rememberedValue();
@@ -588,7 +589,7 @@ public final class SettingsScreenKt {
                 composer.updateRememberedValue(objRememberedValue3);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            ButtonKt.m10342TextButton6BC80vA("+1s", (Function0) objRememberedValue3, null, false, 0.0f, 0.0f, 0.0f, null, null, null, null, composer, 6, 0, 2044);
+            ButtonKt.m10354TextButton6BC80vA("+1s", (Function0) objRememberedValue3, null, false, 0.0f, 0.0f, 0.0f, null, null, null, null, composer, 6, 0, 2044);
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             composer.endNode();
@@ -667,7 +668,7 @@ public final class SettingsScreenKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(-224304764, i, -1, "com.byd.lite.ui.settings.SettingsScreen.<anonymous>.<anonymous>.<anonymous>.<anonymous> (SettingsScreen.kt:146)");
             }
-            TextKt.m10784TextNvy7gAk("使用比亚迪账号 + 密码登录（同官方 App）。每次登录会自动随机更换 IMEI 与 imeiMD5，车架号自动从账号获取。", null, MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(12), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24582, 0, 262122);
+            TextKt.m10796TextNvy7gAk("使用比亚迪账号 + 密码登录（同官方 App）。每次登录会自动随机更换 IMEI 与 imeiMD5，车架号自动从账号获取。", null, MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(12), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24582, 0, 262122);
             SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(10.0f)), composer, 6);
             String username = SettingsScreen$lambda$2(mutableState).getUsername();
             ComposerKt.sourceInformationMarkerStart(composer, -808502261, "CC(remember):SettingsScreen.kt#9igjgp");
@@ -817,7 +818,7 @@ public final class SettingsScreenKt {
                 composer.updateRememberedValue(objRememberedValue8);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            ButtonKt.m10341ButtoneZJyerg((Function0) objRememberedValue8, RowScope.weight$default(rowScopeInstance, Modifier.INSTANCE, 1.0f, false, 2, null), false, 0.0f, 0.0f, 0.0f, null, null, null, null, ComposableSingletons$SettingsScreenKt.INSTANCE.getLambda$1328042454$app(), composer, 0, 6, PointerIconCompat.TYPE_GRAB);
+            ButtonKt.m10353ButtoneZJyerg((Function0) objRememberedValue8, RowScope.weight$default(rowScopeInstance, Modifier.INSTANCE, 1.0f, false, 2, null), false, 0.0f, 0.0f, 0.0f, null, null, null, null, ComposableSingletons$SettingsScreenKt.INSTANCE.getLambda$1328042454$app(), composer, 0, 6, PointerIconCompat.TYPE_GRAB);
             String str = SettingsScreen$lambda$5(mutableState2) ? "隐藏高级" : "高级设置";
             ComposerKt.sourceInformationMarkerStart(composer, -1201698968, "CC(remember):SettingsScreen.kt#9igjgp");
             Object objRememberedValue9 = composer.rememberedValue();
@@ -831,7 +832,7 @@ public final class SettingsScreenKt {
                 composer.updateRememberedValue(objRememberedValue9);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            ButtonKt.m10342TextButton6BC80vA(str, (Function0) objRememberedValue9, RowScope.weight$default(rowScopeInstance, Modifier.INSTANCE, 1.0f, false, 2, null), false, 0.0f, 0.0f, 0.0f, null, null, null, null, composer, 48, 0, 2040);
+            ButtonKt.m10354TextButton6BC80vA(str, (Function0) objRememberedValue9, RowScope.weight$default(rowScopeInstance, Modifier.INSTANCE, 1.0f, false, 2, null), false, 0.0f, 0.0f, 0.0f, null, null, null, null, composer, 48, 0, 2040);
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             composer.endNode();
@@ -841,7 +842,7 @@ public final class SettingsScreenKt {
             if (!StringsKt.isBlank(SettingsScreen$lambda$8(mutableState3))) {
                 composer.startReplaceGroup(708262668);
                 ComposerKt.sourceInformation(composer, "191@8963L11,188@8829L242");
-                TextKt.m10784TextNvy7gAk(SettingsScreen$lambda$8(mutableState3), PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, 0.0f, Dp.m8157constructorimpl(10.0f), 0.0f, 0.0f, 13, null), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11040getPrimary0d7_KjU(), null, TextUnitKt.getSp(12), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24624, 0, 262120);
+                TextKt.m10796TextNvy7gAk(SettingsScreen$lambda$8(mutableState3), PaddingKt.m1052paddingqDBjuR0$default(Modifier.INSTANCE, 0.0f, Dp.m8157constructorimpl(10.0f), 0.0f, 0.0f, 13, null), MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11052getPrimary0d7_KjU(), null, TextUnitKt.getSp(12), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24624, 0, 262120);
                 composer.endReplaceGroup();
             } else {
                 composer.startReplaceGroup(708513086);
@@ -960,7 +961,7 @@ public final class SettingsScreenKt {
             }
             ComponentsKt.CardTitle("原始数据", null, composer, 6, 2);
             int i3 = i2;
-            TextKt.m10784TextNvy7gAk("登录后若数据不符，可在此查看服务端返回的原始 JSON。", null, MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11020getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(12), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24582, 0, 262122);
+            TextKt.m10796TextNvy7gAk("登录后若数据不符，可在此查看服务端返回的原始 JSON。", null, MiuixTheme.INSTANCE.getColorScheme(composer, 6).m11032getOnBackgroundVariant0d7_KjU(), null, TextUnitKt.getSp(12), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 24582, 0, 262122);
             SpacerKt.Spacer(SizeKt.m1101height3ABfNKs(Modifier.INSTANCE, Dp.m8157constructorimpl(8.0f)), composer, 6);
             ComposerKt.sourceInformationMarkerStart(composer, 1350581825, "CC(remember):SettingsScreen.kt#9igjgp");
             Object objRememberedValue = composer.rememberedValue();
@@ -1026,7 +1027,7 @@ public final class SettingsScreenKt {
                 composer.updateRememberedValue(objRememberedValue3);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            ButtonKt.m10342TextButton6BC80vA("刷新并查看", (Function0) objRememberedValue3, RowScope.weight$default(rowScopeInstance, Modifier.INSTANCE, 1.0f, false, 2, null), false, 0.0f, 0.0f, 0.0f, null, null, null, null, composer, 6, 0, 2040);
+            ButtonKt.m10354TextButton6BC80vA("刷新并查看", (Function0) objRememberedValue3, RowScope.weight$default(rowScopeInstance, Modifier.INSTANCE, 1.0f, false, 2, null), false, 0.0f, 0.0f, 0.0f, null, null, null, null, composer, 6, 0, 2040);
             ComposerKt.sourceInformationMarkerStart(composer, 957374854, "CC(remember):SettingsScreen.kt#9igjgp");
             boolean zChangedInstance3 = composer.changedInstance(managedActivityResultLauncherRememberLauncherForActivityResult);
             Object objRememberedValue4 = composer.rememberedValue();
@@ -1040,7 +1041,7 @@ public final class SettingsScreenKt {
                 composer.updateRememberedValue(objRememberedValue4);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            ButtonKt.m10342TextButton6BC80vA("导出 JSON", (Function0) objRememberedValue4, RowScope.weight$default(rowScopeInstance, Modifier.INSTANCE, 1.0f, false, 2, null), false, 0.0f, 0.0f, 0.0f, null, null, null, null, composer, 6, 0, 2040);
+            ButtonKt.m10354TextButton6BC80vA("导出 JSON", (Function0) objRememberedValue4, RowScope.weight$default(rowScopeInstance, Modifier.INSTANCE, 1.0f, false, 2, null), false, 0.0f, 0.0f, 0.0f, null, null, null, null, composer, 6, 0, 2040);
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             composer.endNode();
@@ -1064,7 +1065,7 @@ public final class SettingsScreenKt {
                     composer.updateRememberedValue(objRememberedValue5);
                 }
                 ComposerKt.sourceInformationMarkerEnd(composer);
-                TextFieldKt.m10777TextFieldPK7Qhw0(strSettingsScreen$lambda$11, (Function1<? super String, Unit>) objRememberedValue5, modifierM1052paddingqDBjuR0$default, 0L, (TextFieldColors) null, 0.0f, "原始 JSON", false, false, true, (TextStyle) null, (KeyboardOptions) null, (KeyboardActions) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, false, 14, 6, (VisualTransformation) null, (Function1<? super TextLayoutResult, Unit>) null, (MutableInteractionSource) null, (Brush) null, composer, 806879664, 14155776, 0, 3997112);
+                TextFieldKt.m10789TextFieldPK7Qhw0(strSettingsScreen$lambda$11, (Function1<? super String, Unit>) objRememberedValue5, modifierM1052paddingqDBjuR0$default, 0L, (TextFieldColors) null, 0.0f, "原始 JSON", false, false, true, (TextStyle) null, (KeyboardOptions) null, (KeyboardActions) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, false, 14, 6, (VisualTransformation) null, (Function1<? super TextLayoutResult, Unit>) null, (MutableInteractionSource) null, (Brush) null, composer, 806879664, 14155776, 0, 3997112);
                 composer.endReplaceGroup();
             } else {
                 composer.startReplaceGroup(-1079198016);
@@ -1083,7 +1084,7 @@ public final class SettingsScreenKt {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SettingsScreen$lambda$13$0$3$0$3$0(ColumnScope columnScope, Context context, MutableState mutableState, Uri uri) {
-        Object objM8649constructorimpl;
+        Object objM8661constructorimpl;
         String str;
         if (uri == null) {
             return Unit.INSTANCE;
@@ -1099,7 +1100,7 @@ public final class SettingsScreenKt {
                     outputStream.write(bytes);
                     Unit unit = Unit.INSTANCE;
                     CloseableKt.closeFinally(outputStream, null);
-                    objM8649constructorimpl = Result.m8649constructorimpl(Unit.INSTANCE);
+                    objM8661constructorimpl = Result.m8661constructorimpl(Unit.INSTANCE);
                 } catch (Throwable th) {
                     try {
                         throw th;
@@ -1113,13 +1114,13 @@ public final class SettingsScreenKt {
             }
         } catch (Throwable th3) {
             Result.Companion companion2 = Result.INSTANCE;
-            objM8649constructorimpl = Result.m8649constructorimpl(ResultKt.createFailure(th3));
+            objM8661constructorimpl = Result.m8661constructorimpl(ResultKt.createFailure(th3));
         }
-        if (Result.m8656isSuccessimpl(objM8649constructorimpl)) {
+        if (Result.m8668isSuccessimpl(objM8661constructorimpl)) {
             str = "已导出 JSON 文件";
         } else {
-            Throwable thM8652exceptionOrNullimpl = Result.m8652exceptionOrNullimpl(objM8649constructorimpl);
-            str = "导出失败：" + (thM8652exceptionOrNullimpl != null ? thM8652exceptionOrNullimpl.getMessage() : null);
+            Throwable thM8664exceptionOrNullimpl = Result.m8664exceptionOrNullimpl(objM8661constructorimpl);
+            str = "导出失败：" + (thM8664exceptionOrNullimpl != null ? thM8664exceptionOrNullimpl.getMessage() : null);
         }
         Toast.makeText(context, str, 0).show();
         return Unit.INSTANCE;
@@ -1219,7 +1220,7 @@ public final class SettingsScreenKt {
                     none = VisualTransformation.INSTANCE.getNone();
                 }
                 composer2 = composerStartRestartGroup;
-                TextFieldKt.m10777TextFieldPK7Qhw0(str2, function2, modifierM1052paddingqDBjuR0$default, 0L, (TextFieldColors) null, 0.0f, str, false, false, false, (TextStyle) null, (KeyboardOptions) null, (KeyboardActions) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, true, 0, 0, none, (Function1<? super TextLayoutResult, Unit>) null, (MutableInteractionSource) null, (Brush) null, composer2, ((i3 >> 3) & 14) | 384 | ((i3 >> 6) & 112) | ((i3 << 18) & 3670016), ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE, 0, 3899320);
+                TextFieldKt.m10789TextFieldPK7Qhw0(str2, function2, modifierM1052paddingqDBjuR0$default, 0L, (TextFieldColors) null, 0.0f, str, false, false, false, (TextStyle) null, (KeyboardOptions) null, (KeyboardActions) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, true, 0, 0, none, (Function1<? super TextLayoutResult, Unit>) null, (MutableInteractionSource) null, (Brush) null, composer2, ((i3 >> 3) & 14) | 384 | ((i3 >> 6) & 112) | ((i3 << 18) & 3670016), ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE, 0, 3899320);
                 if (ComposerKt.isTraceInProgress()) {
                     ComposerKt.traceEventEnd();
                 }
@@ -1270,7 +1271,7 @@ public final class SettingsScreenKt {
                 none = VisualTransformation.INSTANCE.getNone();
             }
             composer2 = composerStartRestartGroup;
-            TextFieldKt.m10777TextFieldPK7Qhw0(str2, function2, modifierM1052paddingqDBjuR0$default2, 0L, (TextFieldColors) null, 0.0f, str, false, false, false, (TextStyle) null, (KeyboardOptions) null, (KeyboardActions) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, true, 0, 0, none, (Function1<? super TextLayoutResult, Unit>) null, (MutableInteractionSource) null, (Brush) null, composer2, ((i3 >> 3) & 14) | 384 | ((i3 >> 6) & 112) | ((i3 << 18) & 3670016), ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE, 0, 3899320);
+            TextFieldKt.m10789TextFieldPK7Qhw0(str2, function2, modifierM1052paddingqDBjuR0$default2, 0L, (TextFieldColors) null, 0.0f, str, false, false, false, (TextStyle) null, (KeyboardOptions) null, (KeyboardActions) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, true, 0, 0, none, (Function1<? super TextLayoutResult, Unit>) null, (MutableInteractionSource) null, (Brush) null, composer2, ((i3 >> 3) & 14) | 384 | ((i3 >> 6) & 112) | ((i3 << 18) & 3670016), ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE, 0, 3899320);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }

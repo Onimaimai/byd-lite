@@ -1260,13 +1260,13 @@
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_restart
 
     const/4 v2, 0x1
 
     invoke-static {v0, v1, v2, v1}, Lkotlinx/coroutines/Job$DefaultImpls;->cancel$default(Lkotlinx/coroutines/Job;Ljava/util/concurrent/CancellationException;ILjava/lang/Object;)V
 
-    :cond_0
+    :cond_restart
     sput-object v1, Lcom/byd/lite/data/CarController;->pollJob:Lkotlinx/coroutines/Job;
 
     invoke-direct {p0}, Lcom/byd/lite/data/CarController;->updatePolling()V

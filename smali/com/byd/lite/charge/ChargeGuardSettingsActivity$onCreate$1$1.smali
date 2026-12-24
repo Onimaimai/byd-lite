@@ -48,7 +48,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/byd/lite/charge/ChargeGuardSettingsActivity;)V
-    .locals 0
+    .registers 2
 
     iput-object p1, p0, Lcom/byd/lite/charge/ChargeGuardSettingsActivity$onCreate$1$1;->this$0:Lcom/byd/lite/charge/ChargeGuardSettingsActivity;
 
@@ -58,7 +58,7 @@
 .end method
 
 .method static final invoke$lambda$1$lambda$0(Lcom/byd/lite/charge/ChargeGuardSettingsActivity;)Lkotlin/Unit;
-    .locals 0
+    .registers 1
 
     .line 15
     invoke-virtual {p0}, Lcom/byd/lite/charge/ChargeGuardSettingsActivity;->finish()V
@@ -71,7 +71,7 @@
 
 # virtual methods
 .method public bridge synthetic invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 0
+    .registers 3
 
     .line 14
     check-cast p1, Landroidx/compose/runtime/Composer;
@@ -90,35 +90,35 @@
 .end method
 
 .method public final invoke(Landroidx/compose/runtime/Composer;I)V
-    .locals 3
+    .registers 6
 
     and-int/lit8 v0, p2, 0x3
 
     const/4 v1, 0x2
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_10
 
     .line 15
     invoke-interface {p1}, Landroidx/compose/runtime/Composer;->getSkipping()Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_c
 
-    goto :goto_0
+    goto :goto_10
 
-    :cond_0
+    :cond_c
     invoke-interface {p1}, Landroidx/compose/runtime/Composer;->skipToGroupEnd()V
 
     return-void
 
-    :cond_1
-    :goto_0
+    :cond_10
+    :goto_10
     invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_1f
 
     const/4 v0, -0x1
 
@@ -128,7 +128,7 @@
 
     invoke-static {v2, p2, v0, v1}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
 
-    :cond_2
+    :cond_1f
     const p2, 0x7e36cb78
 
     invoke-interface {p1, p2}, Landroidx/compose/runtime/Composer;->startReplaceGroup(I)V
@@ -146,7 +146,7 @@
 
     move-result-object v0
 
-    if-nez p2, :cond_3
+    if-nez p2, :cond_3b
 
     .line 22
     sget-object p2, Landroidx/compose/runtime/Composer;->Companion:Landroidx/compose/runtime/Composer$Companion;
@@ -155,10 +155,10 @@
 
     move-result-object p2
 
-    if-ne v0, p2, :cond_4
+    if-ne v0, p2, :cond_43
 
     .line 15
-    :cond_3
+    :cond_3b
     new-instance v0, Lcom/byd/lite/charge/ChargeGuardSettingsActivity$onCreate$1$1$0;
 
     invoke-direct {v0, p0}, Lcom/byd/lite/charge/ChargeGuardSettingsActivity$onCreate$1$1$0;-><init>(Lcom/byd/lite/charge/ChargeGuardSettingsActivity;)V
@@ -167,7 +167,7 @@
     invoke-interface {p1, v0}, Landroidx/compose/runtime/Composer;->updateRememberedValue(Ljava/lang/Object;)V
 
     .line 15
-    :cond_4
+    :cond_43
     check-cast v0, Lkotlin/jvm/functions/Function0;
 
     invoke-interface {p1}, Landroidx/compose/runtime/Composer;->endReplaceGroup()V
@@ -180,10 +180,10 @@
 
     move-result p0
 
-    if-eqz p0, :cond_5
+    if-eqz p0, :cond_55
 
     invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
 
-    :cond_5
+    :cond_55
     return-void
 .end method

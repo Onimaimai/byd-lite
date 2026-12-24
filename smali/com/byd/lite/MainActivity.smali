@@ -37,7 +37,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$BeesaZlLVQklT8nNkcBwNdceIBc(Ljava/lang/String;Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
-    .locals 0
+    .registers 3
 
     invoke-static {p0, p1, p2}, Lcom/byd/lite/MainActivity;->onCreate$lambda$0$0(Ljava/lang/String;Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
 
@@ -47,13 +47,13 @@
 .end method
 
 .method static constructor <clinit>()V
-    .locals 0
+    .registers 0
 
     return-void
 .end method
 
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 11
     invoke-direct {p0}, Landroidx/activity/ComponentActivity;-><init>()V
@@ -62,7 +62,7 @@
 .end method
 
 .method static final onCreate$lambda$0(Ljava/lang/String;Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
-    .locals 5
+    .registers 8
 
     const-string v0, "C17@608L45,17@595L58:MainActivity.kt#puqgbo"
 
@@ -76,29 +76,29 @@
 
     const/4 v3, 0x1
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_e
 
     move v0, v3
 
-    goto :goto_0
+    goto :goto_f
 
-    :cond_0
+    :cond_e
     move v0, v2
 
-    :goto_0
+    :goto_f
     and-int/lit8 v1, p2, 0x1
 
     invoke-interface {p1, v0, v1}, Landroidx/compose/runtime/Composer;->shouldExecute(ZI)Z
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_45
 
     invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_26
 
     const/4 v0, -0x1
 
@@ -109,7 +109,7 @@
     invoke-static {v4, p2, v0, v1}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
 
     .line 18
-    :cond_1
+    :cond_26
     new-instance p2, Lcom/byd/lite/MainActivity$$ExternalSyntheticLambda1;
 
     invoke-direct {p2, p0}, Lcom/byd/lite/MainActivity$$ExternalSyntheticLambda1;-><init>(Ljava/lang/String;)V
@@ -132,26 +132,26 @@
 
     move-result p0
 
-    if-eqz p0, :cond_3
+    if-eqz p0, :cond_48
 
     invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
 
-    goto :goto_1
+    goto :goto_48
 
     .line 17
-    :cond_2
+    :cond_45
     invoke-interface {p1}, Landroidx/compose/runtime/Composer;->skipToGroupEnd()V
 
     .line 21
-    :cond_3
-    :goto_1
+    :cond_48
+    :goto_48
     sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
 
     return-object p0
 .end method
 
 .method private static final onCreate$lambda$0$0(Ljava/lang/String;Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
-    .locals 4
+    .registers 7
 
     const-string v0, "C18@626L13:MainActivity.kt#puqgbo"
 
@@ -163,29 +163,29 @@
 
     const/4 v2, 0x0
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_d
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_e
 
-    :cond_0
+    :cond_d
     move v0, v2
 
-    :goto_0
+    :goto_e
     and-int/lit8 v1, p2, 0x1
 
     invoke-interface {p1, v0, v1}, Landroidx/compose/runtime/Composer;->shouldExecute(ZI)Z
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_32
 
     invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_25
 
     const/4 v0, -0x1
 
@@ -196,26 +196,26 @@
     invoke-static {v3, p2, v0, v1}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
 
     .line 19
-    :cond_1
+    :cond_25
     invoke-static {p0, p1, v2, v2}, Lcom/byd/lite/ui/AppRootKt;->AppRoot(Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
 
     invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
 
     move-result p0
 
-    if-eqz p0, :cond_3
+    if-eqz p0, :cond_35
 
     invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
 
-    goto :goto_1
+    goto :goto_35
 
     .line 18
-    :cond_2
+    :cond_32
     invoke-interface {p1}, Landroidx/compose/runtime/Composer;->skipToGroupEnd()V
 
     .line 20
-    :cond_3
-    :goto_1
+    :cond_35
+    :goto_35
     sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
 
     return-object p0
@@ -224,7 +224,7 @@
 
 # virtual methods
 .method protected onCreate(Landroid/os/Bundle;)V
-    .locals 4
+    .registers 6
 
     .line 13
     invoke-super {p0, p1}, Landroidx/activity/ComponentActivity;->onCreate(Landroid/os/Bundle;)V
@@ -253,12 +253,14 @@
 
     invoke-virtual {v0, v2}, Lcom/byd/lite/data/CarController;->ensureInit(Landroid/content/Context;)V
 
+    invoke-static {v2}, Lcom/byd/lite/ui/ac/AcScheduleEngine;->apply(Landroid/content/Context;)V
+
     .line 16
     invoke-virtual {p0}, Lcom/byd/lite/MainActivity;->getIntent()Landroid/content/Intent;
 
     move-result-object p0
 
-    if-eqz p0, :cond_0
+    if-eqz p0, :cond_26
 
     const-string v0, "open"
 
@@ -266,13 +268,13 @@
 
     move-result-object p0
 
-    goto :goto_0
+    goto :goto_27
 
-    :cond_0
+    :cond_26
     move-object p0, v1
 
     .line 17
-    :goto_0
+    :goto_27
     new-instance v0, Lcom/byd/lite/MainActivity$$ExternalSyntheticLambda0;
 
     invoke-direct {v0, p0}, Lcom/byd/lite/MainActivity$$ExternalSyntheticLambda0;-><init>(Ljava/lang/String;)V

@@ -45,7 +45,7 @@
 
 # direct methods
 .method constructor <init>(Landroid/content/SharedPreferences;)V
-    .locals 0
+    .registers 2
 
     iput-object p1, p0, Lcom/byd/lite/charge/ChargeGuardPageKt$ChargeGuardPage$1$2$5;->$sp:Landroid/content/SharedPreferences;
 
@@ -57,9 +57,9 @@
 
 # virtual methods
 .method public bridge synthetic invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 0
+    .registers 4
 
-    .line 247
+    .line 265
     check-cast p1, Landroidx/compose/foundation/layout/ColumnScope;
 
     check-cast p2, Landroidx/compose/runtime/Composer;
@@ -78,7 +78,7 @@
 .end method
 
 .method public final invoke(Landroidx/compose/foundation/layout/ColumnScope;Landroidx/compose/runtime/Composer;I)V
-    .locals 14
+    .registers 18
 
     move/from16 v0, p3
 
@@ -90,41 +90,41 @@
 
     const/16 v2, 0x10
 
-    if-ne v1, v2, :cond_1
+    if-ne v1, v2, :cond_18
 
-    .line 248
+    .line 266
     invoke-interface/range {p2 .. p2}, Landroidx/compose/runtime/Composer;->getSkipping()Z
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_14
 
-    goto :goto_0
+    goto :goto_18
 
-    .line 264
-    :cond_0
+    .line 282
+    :cond_14
     invoke-interface/range {p2 .. p2}, Landroidx/compose/runtime/Composer;->skipToGroupEnd()V
 
     return-void
 
-    .line 248
-    :cond_1
-    :goto_0
+    .line 266
+    :cond_18
+    :goto_18
     invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
 
     move-result v1
 
     const/4 v10, -0x1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_27
 
     const v1, -0x47dbe785
 
-    const-string v2, "com.byd.lite.charge.ChargeGuardPage.<anonymous>.<anonymous>.<anonymous> (ChargeGuardPage.kt:247)"
+    const-string v2, "com.byd.lite.charge.ChargeGuardPage.<anonymous>.<anonymous>.<anonymous> (ChargeGuardPage.kt:265)"
 
     invoke-static {v1, v0, v10, v2}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
 
-    :cond_2
+    :cond_27
     iget-object v0, p0, Lcom/byd/lite/charge/ChargeGuardPageKt$ChargeGuardPage$1$2$5;->$sp:Landroid/content/SharedPreferences;
 
     const-string v1, "enabled"
@@ -135,16 +135,16 @@
 
     move-result v0
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_35
 
     const-string v0, "\u5df2\u542f\u7528"
 
-    goto :goto_1
+    goto :goto_37
 
-    :cond_3
+    :cond_35
     const-string v0, "\u672a\u542f\u7528"
 
-    :goto_1
+    :goto_37
     move-object v1, v0
 
     const/4 v8, 0x6
@@ -165,7 +165,7 @@
 
     invoke-static/range {v0 .. v9}, Lcom/byd/lite/ui/components/ComponentsKt;->InfoRow-fWhpE4E(Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/ui/text/font/FontWeight;ZLandroidx/compose/runtime/Composer;II)V
 
-    .line 249
+    .line 267
     iget-object v0, p0, Lcom/byd/lite/charge/ChargeGuardPageKt$ChargeGuardPage$1$2$5;->$sp:Landroid/content/SharedPreferences;
 
     const-string v1, "seen_at"
@@ -176,15 +176,15 @@
 
     move-result-wide v0
 
-    const v2, 0x7fc71afc
+    const v2, 0x7fc7cb7c
 
     invoke-interface {v7, v2}, Landroidx/compose/runtime/Composer;->startReplaceGroup(I)V
 
     cmp-long v2, v0, v12
 
-    if-lez v2, :cond_5
+    if-lez v2, :cond_9f
 
-    .line 251
+    .line 269
     iget-object v2, p0, Lcom/byd/lite/charge/ChargeGuardPageKt$ChargeGuardPage$1$2$5;->$sp:Landroid/content/SharedPreferences;
 
     const-string v3, "charging"
@@ -193,7 +193,8 @@
 
     move-result v2
 
-    .line 254
+    .line 272
+    # invokes: Lcom/byd/lite/charge/ChargeGuardPageKt;->fmt(J)Ljava/lang/String;
     invoke-static {v0, v1}, Lcom/byd/lite/charge/ChargeGuardPageKt;->access$fmt(J)Ljava/lang/String;
 
     move-result-object v0
@@ -206,16 +207,16 @@
 
     move-result v1
 
-    if-eqz v2, :cond_4
+    if-eqz v2, :cond_74
 
     const-string v2, "\u5145\u7535\u4e2d"
 
-    goto :goto_2
+    goto :goto_76
 
-    :cond_4
+    :cond_74
     const-string v2, "\u672a\u5145\u7535"
 
-    :goto_2
+    :goto_76
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -242,7 +243,7 @@
 
     const/16 v9, 0x3c
 
-    .line 252
+    .line 270
     const-string v0, "\u6700\u8fd1\u6570\u636e"
 
     const/4 v2, 0x0
@@ -255,10 +256,10 @@
 
     invoke-static/range {v0 .. v9}, Lcom/byd/lite/ui/components/ComponentsKt;->InfoRow-fWhpE4E(Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/ui/text/font/FontWeight;ZLandroidx/compose/runtime/Composer;II)V
 
-    :cond_5
+    :cond_9f
     invoke-interface {v7}, Landroidx/compose/runtime/Composer;->endReplaceGroup()V
 
-    .line 257
+    .line 275
     iget-object v0, p0, Lcom/byd/lite/charge/ChargeGuardPageKt$ChargeGuardPage$1$2$5;->$sp:Landroid/content/SharedPreferences;
 
     const-string v1, "change_at"
@@ -267,15 +268,16 @@
 
     move-result-wide v0
 
-    const v2, 0x7fc748d3
+    const v2, 0x7fc7f953
 
     invoke-interface {v7, v2}, Landroidx/compose/runtime/Composer;->startReplaceGroup(I)V
 
     cmp-long v2, v0, v12
 
-    if-lez v2, :cond_6
+    if-lez v2, :cond_e7
 
-    .line 259
+    .line 277
+    # invokes: Lcom/byd/lite/charge/ChargeGuardPageKt;->fmt(J)Ljava/lang/String;
     invoke-static {v0, v1}, Lcom/byd/lite/charge/ChargeGuardPageKt;->access$fmt(J)Ljava/lang/String;
 
     move-result-object v2
@@ -326,10 +328,10 @@
 
     invoke-static/range {v0 .. v9}, Lcom/byd/lite/ui/components/ComponentsKt;->InfoRow-fWhpE4E(Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/ui/text/font/FontWeight;ZLandroidx/compose/runtime/Composer;II)V
 
-    :cond_6
+    :cond_e7
     invoke-interface {v7}, Landroidx/compose/runtime/Composer;->endReplaceGroup()V
 
-    .line 261
+    .line 279
     iget-object v0, p0, Lcom/byd/lite/charge/ChargeGuardPageKt$ChargeGuardPage$1$2$5;->$sp:Landroid/content/SharedPreferences;
 
     const-string v1, "next_at"
@@ -338,15 +340,16 @@
 
     move-result-wide v0
 
-    const v2, 0x7fc76523
+    const v2, 0x7fc815a3
 
     invoke-interface {v7, v2}, Landroidx/compose/runtime/Composer;->startReplaceGroup(I)V
 
     cmp-long v2, v0, v12
 
-    if-lez v2, :cond_7
+    if-lez v2, :cond_10d
 
-    .line 262
+    .line 280
+    # invokes: Lcom/byd/lite/charge/ChargeGuardPageKt;->fmt(J)Ljava/lang/String;
     invoke-static {v0, v1}, Lcom/byd/lite/charge/ChargeGuardPageKt;->access$fmt(J)Ljava/lang/String;
 
     move-result-object v1
@@ -367,10 +370,10 @@
 
     invoke-static/range {v0 .. v9}, Lcom/byd/lite/ui/components/ComponentsKt;->InfoRow-fWhpE4E(Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/ui/text/font/FontWeight;ZLandroidx/compose/runtime/Composer;II)V
 
-    :cond_7
+    :cond_10d
     invoke-interface/range {p2 .. p2}, Landroidx/compose/runtime/Composer;->endReplaceGroup()V
 
-    .line 263
+    .line 281
     iget-object p0, p0, Lcom/byd/lite/charge/ChargeGuardPageKt$ChargeGuardPage$1$2$5;->$sp:Landroid/content/SharedPreferences;
 
     const-string v0, "alert_at"
@@ -381,9 +384,10 @@
 
     cmp-long p0, v0, v12
 
-    if-lez p0, :cond_8
+    if-lez p0, :cond_12f
 
-    .line 264
+    .line 282
+    # invokes: Lcom/byd/lite/charge/ChargeGuardPageKt;->fmt(J)Ljava/lang/String;
     invoke-static {v0, v1}, Lcom/byd/lite/charge/ChargeGuardPageKt;->access$fmt(J)Ljava/lang/String;
 
     move-result-object v1
@@ -406,15 +410,15 @@
 
     invoke-static/range {v0 .. v9}, Lcom/byd/lite/ui/components/ComponentsKt;->InfoRow-fWhpE4E(Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/ui/text/font/FontWeight;ZLandroidx/compose/runtime/Composer;II)V
 
-    :cond_8
+    :cond_12f
     invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
 
     move-result p0
 
-    if-eqz p0, :cond_9
+    if-eqz p0, :cond_138
 
     invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
 
-    :cond_9
+    :cond_138
     return-void
 .end method

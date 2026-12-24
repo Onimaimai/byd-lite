@@ -157,7 +157,7 @@ public final class RemoteImageKt {
                     } else {
                         composerStartRestartGroup.startReplaceGroup(-1638658045);
                         ComposerKt.sourceInformation(composerStartRestartGroup, "55@2094L11,55@2059L94");
-                        BoxKt.Box(BackgroundKt.m285backgroundbw27NRU(modifier2, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11044getSecondaryContainer0d7_KjU(), RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(16.0f))), composerStartRestartGroup, 0);
+                        BoxKt.Box(BackgroundKt.m285backgroundbw27NRU(modifier2, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11056getSecondaryContainer0d7_KjU(), RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(16.0f))), composerStartRestartGroup, 0);
                         composerStartRestartGroup.endReplaceGroup();
                     }
                     if (ComposerKt.isTraceInProgress()) {
@@ -243,7 +243,7 @@ public final class RemoteImageKt {
                 } else {
                     composerStartRestartGroup.startReplaceGroup(-1638658045);
                     ComposerKt.sourceInformation(composerStartRestartGroup, "55@2094L11,55@2059L94");
-                    BoxKt.Box(BackgroundKt.m285backgroundbw27NRU(modifier2, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11044getSecondaryContainer0d7_KjU(), RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(16.0f))), composerStartRestartGroup, 0);
+                    BoxKt.Box(BackgroundKt.m285backgroundbw27NRU(modifier2, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11056getSecondaryContainer0d7_KjU(), RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(16.0f))), composerStartRestartGroup, 0);
                     composerStartRestartGroup.endReplaceGroup();
                 }
                 if (ComposerKt.isTraceInProgress()) {
@@ -340,7 +340,7 @@ public final class RemoteImageKt {
                 } else {
                     composerStartRestartGroup.startReplaceGroup(-1638658045);
                     ComposerKt.sourceInformation(composerStartRestartGroup, "55@2094L11,55@2059L94");
-                    BoxKt.Box(BackgroundKt.m285backgroundbw27NRU(modifier2, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11044getSecondaryContainer0d7_KjU(), RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(16.0f))), composerStartRestartGroup, 0);
+                    BoxKt.Box(BackgroundKt.m285backgroundbw27NRU(modifier2, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11056getSecondaryContainer0d7_KjU(), RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(16.0f))), composerStartRestartGroup, 0);
                     composerStartRestartGroup.endReplaceGroup();
                 }
                 if (ComposerKt.isTraceInProgress()) {
@@ -426,7 +426,7 @@ public final class RemoteImageKt {
             } else {
                 composerStartRestartGroup.startReplaceGroup(-1638658045);
                 ComposerKt.sourceInformation(composerStartRestartGroup, "55@2094L11,55@2059L94");
-                BoxKt.Box(BackgroundKt.m285backgroundbw27NRU(modifier2, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11044getSecondaryContainer0d7_KjU(), RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(16.0f))), composerStartRestartGroup, 0);
+                BoxKt.Box(BackgroundKt.m285backgroundbw27NRU(modifier2, MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 6).m11056getSecondaryContainer0d7_KjU(), RoundedCornerShapeKt.m1378RoundedCornerShape0680j_4(Dp.m8157constructorimpl(16.0f))), composerStartRestartGroup, 0);
                 composerStartRestartGroup.endReplaceGroup();
             }
             if (ComposerKt.isTraceInProgress()) {

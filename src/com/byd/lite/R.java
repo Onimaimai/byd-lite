@@ -349,7 +349,9 @@ public final class R {
         public static int tv_battery = 0x7f050079;
         public static int tv_car_name = 0x7f05007a;
         public static int tv_range = 0x7f05007b;
+        public static int tv_refresh_time = 0x7f050084;
         public static int tv_status = 0x7f05007c;
+        public static int widget_root = 0x7f050085;
 
         /* JADX INFO: Added by JADX */
         public static final int accessibility_action_clickable_span = 0x7f050000;

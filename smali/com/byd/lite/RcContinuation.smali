@@ -14,7 +14,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 2
+    .registers 3
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -32,7 +32,7 @@
 
 # virtual methods
 .method public await()Ljava/lang/Object;
-    .locals 1
+    .registers 2
 
     iget-object v0, p0, Lcom/byd/lite/RcContinuation;->latch:Ljava/util/concurrent/CountDownLatch;
 
@@ -44,7 +44,7 @@
 .end method
 
 .method public getContext()Lkotlin/coroutines/CoroutineContext;
-    .locals 1
+    .registers 2
 
     sget-object v0, Lkotlin/coroutines/EmptyCoroutineContext;->INSTANCE:Lkotlin/coroutines/EmptyCoroutineContext;
 
@@ -54,7 +54,7 @@
 .end method
 
 .method public resumeWith(Ljava/lang/Object;)V
-    .locals 1
+    .registers 3
 
     iput-object p1, p0, Lcom/byd/lite/RcContinuation;->result:Ljava/lang/Object;
 

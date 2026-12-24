@@ -149,13 +149,13 @@ public final class MockCarDataSource extends BaseCarDataSource {
     /* JADX INFO: compiled from: MockCarDataSource.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 560)
     @DebugMetadata(c = "com.byd.lite.data.MockCarDataSource", f = "MockCarDataSource.kt", i = {0, 0}, l = {27}, m = "send", n = {"command", "params"}, nl = {MotionEventCompat.AXIS_RELATIVE_Y}, s = {"L$0", "L$1"}, v = 2)
-    static final class C03331 extends ContinuationImpl {
+    static final class C03351 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         int label;
         /* synthetic */ Object result;
 
-        C03331(Continuation<? super C03331> continuation) {
+        C03351(Continuation<? super C03351> continuation) {
             super(continuation);
         }
 
@@ -219,39 +219,39 @@ public final class MockCarDataSource extends BaseCarDataSource {
     /* JADX WARN: Code duplicated, block: B:7:0x0018  */
     @Override // com.byd.lite.data.CarDataSource
     public Object send(ControlCommand controlCommand, JSONObject jSONObject, Continuation<? super ControlResult> continuation) {
-        C03331 c03331;
+        C03351 c03351;
         MockCarDataSource mockCarDataSource;
         ControlCommand controlCommand2;
-        if (continuation instanceof C03331) {
-            c03331 = (C03331) continuation;
-            if ((c03331.label & Integer.MIN_VALUE) != 0) {
-                c03331.label -= Integer.MIN_VALUE;
+        if (continuation instanceof C03351) {
+            c03351 = (C03351) continuation;
+            if ((c03351.label & Integer.MIN_VALUE) != 0) {
+                c03351.label -= Integer.MIN_VALUE;
                 mockCarDataSource = this;
             } else {
                 mockCarDataSource = this;
-                c03331 = mockCarDataSource.new C03331(continuation);
+                c03351 = mockCarDataSource.new C03351(continuation);
             }
         } else {
             mockCarDataSource = this;
-            c03331 = mockCarDataSource.new C03331(continuation);
+            c03351 = mockCarDataSource.new C03351(continuation);
         }
-        Object obj = c03331.result;
+        Object obj = c03351.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i = c03331.label;
+        int i = c03351.label;
         if (i == 0) {
             ResultKt.throwOnFailure(obj);
             controlCommand2 = controlCommand;
-            c03331.L$0 = controlCommand2;
-            c03331.L$1 = SpillingKt.nullOutSpilledVariable(jSONObject);
-            c03331.label = 1;
-            if (DelayKt.delay(700L, c03331) == coroutine_suspended) {
+            c03351.L$0 = controlCommand2;
+            c03351.L$1 = SpillingKt.nullOutSpilledVariable(jSONObject);
+            c03351.label = 1;
+            if (DelayKt.delay(700L, c03351) == coroutine_suspended) {
                 return coroutine_suspended;
             }
         } else {
             if (i != 1) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
-            ControlCommand controlCommand3 = (ControlCommand) c03331.L$0;
+            ControlCommand controlCommand3 = (ControlCommand) c03351.L$0;
             ResultKt.throwOnFailure(obj);
             controlCommand2 = controlCommand3;
         }

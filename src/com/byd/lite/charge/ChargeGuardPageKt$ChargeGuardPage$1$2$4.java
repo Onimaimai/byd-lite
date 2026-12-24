@@ -60,7 +60,7 @@ final class ChargeGuardPageKt$ChargeGuardPage$1$2$4 implements Function3<ColumnS
             return;
         }
         if (ComposerKt.isTraceInProgress()) {
-            ComposerKt.traceEventStart(-168477412, i, -1, "com.byd.lite.charge.ChargeGuardPage.<anonymous>.<anonymous>.<anonymous> (ChargeGuardPage.kt:212)");
+            ComposerKt.traceEventStart(-168477412, i, -1, "com.byd.lite.charge.ChargeGuardPage.<anonymous>.<anonymous>.<anonymous> (ChargeGuardPage.kt:224)");
         }
         Modifier modifierM1052paddingqDBjuR0$default = PaddingKt.m1052paddingqDBjuR0$default(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), 0.0f, 0.0f, 0.0f, Dp.m8157constructorimpl(8.0f), 7, null);
         Arrangement.HorizontalOrVertical horizontalOrVerticalM740spacedBy0680j_4 = Arrangement.INSTANCE.m740spacedBy0680j_4(Dp.m8157constructorimpl(8.0f));
@@ -123,7 +123,7 @@ final class ChargeGuardPageKt$ChargeGuardPage$1$2$4 implements Function3<ColumnS
         Updater.m4473setimpl(composerM4465constructorimpl2, modifierMaterializeModifier2, ComposeUiNode.INSTANCE.getSetModifier());
         ComposerKt.sourceInformationMarkerStart(composer, -2146769399, "C73@3429L9:Box.kt#2w3rfo");
         BoxScopeInstance boxScopeInstance = BoxScopeInstance.INSTANCE;
-        composer.startReplaceGroup(830509090);
+        composer.startReplaceGroup(830537858);
         boolean zChangedInstance = composer.changedInstance(context);
         Object objRememberedValue = composer.rememberedValue();
         if (zChangedInstance || objRememberedValue == Composer.INSTANCE.getEmpty()) {
@@ -136,7 +136,7 @@ final class ChargeGuardPageKt$ChargeGuardPage$1$2$4 implements Function3<ColumnS
             composer.updateRememberedValue(objRememberedValue);
         }
         composer.endReplaceGroup();
-        ButtonKt.m10341ButtoneZJyerg((Function0) objRememberedValue, SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), false, 0.0f, 0.0f, 0.0f, null, null, null, null, ComposableSingletons$ChargeGuardPageKt.INSTANCE.m8589getLambda3$main(), composer, 48, 6, PointerIconCompat.TYPE_GRAB);
+        ButtonKt.m10353ButtoneZJyerg((Function0) objRememberedValue, SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), false, 0.0f, 0.0f, 0.0f, null, PaddingKt.m1042PaddingValuesYgX7TsA(Dp.m8157constructorimpl(6.0f), Dp.m8157constructorimpl(12.0f)), null, null, ComposableSingletons$ChargeGuardPageKt.INSTANCE.m8589getLambda3$main(), composer, 12582960, 6, 892);
         ComposerKt.sourceInformationMarkerEnd(composer);
         composer.endNode();
         ComposerKt.sourceInformationMarkerEnd(composer);
@@ -171,7 +171,7 @@ final class ChargeGuardPageKt$ChargeGuardPage$1$2$4 implements Function3<ColumnS
         Updater.m4473setimpl(composerM4465constructorimpl3, modifierMaterializeModifier3, ComposeUiNode.INSTANCE.getSetModifier());
         ComposerKt.sourceInformationMarkerStart(composer, -2146769399, "C73@3429L9:Box.kt#2w3rfo");
         BoxScopeInstance boxScopeInstance2 = BoxScopeInstance.INSTANCE;
-        composer.startReplaceGroup(830521956);
+        composer.startReplaceGroup(830556196);
         boolean zChangedInstance2 = composer.changedInstance(context) | composer.changedInstance(sharedPreferences);
         Object objRememberedValue2 = composer.rememberedValue();
         if (zChangedInstance2 || objRememberedValue2 == Composer.INSTANCE.getEmpty()) {
@@ -184,7 +184,7 @@ final class ChargeGuardPageKt$ChargeGuardPage$1$2$4 implements Function3<ColumnS
             composer.updateRememberedValue(objRememberedValue2);
         }
         composer.endReplaceGroup();
-        ButtonKt.m10341ButtoneZJyerg((Function0) objRememberedValue2, SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), false, 0.0f, 0.0f, 0.0f, null, null, null, null, ComposableSingletons$ChargeGuardPageKt.INSTANCE.m8590getLambda4$main(), composer, 48, 6, PointerIconCompat.TYPE_GRAB);
+        ButtonKt.m10353ButtoneZJyerg((Function0) objRememberedValue2, SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), false, 0.0f, 0.0f, 0.0f, null, PaddingKt.m1042PaddingValuesYgX7TsA(Dp.m8157constructorimpl(6.0f), Dp.m8157constructorimpl(12.0f)), null, null, ComposableSingletons$ChargeGuardPageKt.INSTANCE.m8590getLambda4$main(), composer, 12582960, 6, 892);
         ComposerKt.sourceInformationMarkerEnd(composer);
         composer.endNode();
         ComposerKt.sourceInformationMarkerEnd(composer);
@@ -219,7 +219,7 @@ final class ChargeGuardPageKt$ChargeGuardPage$1$2$4 implements Function3<ColumnS
         Updater.m4473setimpl(composerM4465constructorimpl4, modifierMaterializeModifier4, ComposeUiNode.INSTANCE.getSetModifier());
         ComposerKt.sourceInformationMarkerStart(composer, -2146769399, "C73@3429L9:Box.kt#2w3rfo");
         BoxScopeInstance boxScopeInstance3 = BoxScopeInstance.INSTANCE;
-        composer.startReplaceGroup(830532861);
+        composer.startReplaceGroup(830572573);
         boolean zChangedInstance3 = composer.changedInstance(context);
         Object objRememberedValue3 = composer.rememberedValue();
         if (zChangedInstance3 || objRememberedValue3 == Composer.INSTANCE.getEmpty()) {
@@ -232,7 +232,7 @@ final class ChargeGuardPageKt$ChargeGuardPage$1$2$4 implements Function3<ColumnS
             composer.updateRememberedValue(objRememberedValue3);
         }
         composer.endReplaceGroup();
-        ButtonKt.m10341ButtoneZJyerg((Function0) objRememberedValue3, SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), false, 0.0f, 0.0f, 0.0f, null, null, null, null, ComposableSingletons$ChargeGuardPageKt.INSTANCE.m8591getLambda5$main(), composer, 48, 6, PointerIconCompat.TYPE_GRAB);
+        ButtonKt.m10353ButtoneZJyerg((Function0) objRememberedValue3, SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), false, 0.0f, 0.0f, 0.0f, null, PaddingKt.m1042PaddingValuesYgX7TsA(Dp.m8157constructorimpl(6.0f), Dp.m8157constructorimpl(12.0f)), null, null, ComposableSingletons$ChargeGuardPageKt.INSTANCE.m8591getLambda5$main(), composer, 12582960, 6, 892);
         ComposerKt.sourceInformationMarkerEnd(composer);
         composer.endNode();
         ComposerKt.sourceInformationMarkerEnd(composer);
@@ -243,7 +243,7 @@ final class ChargeGuardPageKt$ChargeGuardPage$1$2$4 implements Function3<ColumnS
         ComposerKt.sourceInformationMarkerEnd(composer);
         ComposerKt.sourceInformationMarkerEnd(composer);
         ComposerKt.sourceInformationMarkerEnd(composer);
-        composer.startReplaceGroup(2143739820);
+        composer.startReplaceGroup(2143785004);
         boolean zChangedInstance4 = composer.changedInstance(this.$ctx);
         final Context context2 = this.$ctx;
         Object objRememberedValue4 = composer.rememberedValue();
@@ -257,7 +257,7 @@ final class ChargeGuardPageKt$ChargeGuardPage$1$2$4 implements Function3<ColumnS
             composer.updateRememberedValue(objRememberedValue4);
         }
         composer.endReplaceGroup();
-        ButtonKt.m10341ButtoneZJyerg((Function0) objRememberedValue4, SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), false, 0.0f, 0.0f, 0.0f, null, null, null, null, ComposableSingletons$ChargeGuardPageKt.INSTANCE.m8592getLambda6$main(), composer, 48, 6, PointerIconCompat.TYPE_GRAB);
+        ButtonKt.m10353ButtoneZJyerg((Function0) objRememberedValue4, SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), false, 0.0f, 0.0f, 0.0f, null, null, null, null, ComposableSingletons$ChargeGuardPageKt.INSTANCE.m8592getLambda6$main(), composer, 48, 6, PointerIconCompat.TYPE_GRAB);
         if (ComposerKt.isTraceInProgress()) {
             ComposerKt.traceEventEnd();
         }

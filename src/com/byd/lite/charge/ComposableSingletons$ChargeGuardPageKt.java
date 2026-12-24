@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.RowScope;
 import androidx.compose.runtime.Composer;
 import androidx.compose.runtime.ComposerKt;
 import androidx.compose.runtime.internal.ComposableLambdaKt;
+import androidx.compose.ui.unit.TextUnitKt;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function3;
@@ -31,9 +32,9 @@ public final class ComposableSingletons$ChargeGuardPageKt {
                 return;
             }
             if (ComposerKt.isTraceInProgress()) {
-                ComposerKt.traceEventStart(1812095084, i, -1, "com.byd.lite.charge.ComposableSingletons$ChargeGuardPageKt.lambda-1.<anonymous> (ChargeGuardPage.kt:96)");
+                ComposerKt.traceEventStart(1812095084, i, -1, "com.byd.lite.charge.ComposableSingletons$ChargeGuardPageKt.lambda-1.<anonymous> (ChargeGuardPage.kt:108)");
             }
-            TextKt.m10784TextNvy7gAk("返回", null, 0L, null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 6, 0, 262142);
+            TextKt.m10796TextNvy7gAk("返回", null, 0L, null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 6, 0, 262142);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -55,9 +56,9 @@ public final class ComposableSingletons$ChargeGuardPageKt {
                 return;
             }
             if (ComposerKt.isTraceInProgress()) {
-                ComposerKt.traceEventStart(1871813166, i, -1, "com.byd.lite.charge.ComposableSingletons$ChargeGuardPageKt.lambda-2.<anonymous> (ChargeGuardPage.kt:172)");
+                ComposerKt.traceEventStart(1871813166, i, -1, "com.byd.lite.charge.ComposableSingletons$ChargeGuardPageKt.lambda-2.<anonymous> (ChargeGuardPage.kt:184)");
             }
-            TextKt.m10784TextNvy7gAk("全天", null, 0L, null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 6, 0, 262142);
+            TextKt.m10796TextNvy7gAk("全天", null, 0L, null, TextUnitKt.getSp(13), null, null, null, 0L, null, null, 0L, 1, false, 0, 0, null, null, composer, 24582, 3456, 249838);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -79,9 +80,9 @@ public final class ComposableSingletons$ChargeGuardPageKt {
                 return;
             }
             if (ComposerKt.isTraceInProgress()) {
-                ComposerKt.traceEventStart(-562570636, i, -1, "com.byd.lite.charge.ComposableSingletons$ChargeGuardPageKt.lambda-3.<anonymous> (ChargeGuardPage.kt:222)");
+                ComposerKt.traceEventStart(-562570636, i, -1, "com.byd.lite.charge.ComposableSingletons$ChargeGuardPageKt.lambda-3.<anonymous> (ChargeGuardPage.kt:235)");
             }
-            TextKt.m10784TextNvy7gAk("立即检查", null, 0L, null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 6, 0, 262142);
+            TextKt.m10796TextNvy7gAk("立即检查", null, 0L, null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 1, false, 0, 0, null, null, composer, 24582, 3456, 249838);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -103,9 +104,9 @@ public final class ComposableSingletons$ChargeGuardPageKt {
                 return;
             }
             if (ComposerKt.isTraceInProgress()) {
-                ComposerKt.traceEventStart(-650535573, i, -1, "com.byd.lite.charge.ComposableSingletons$ChargeGuardPageKt.lambda-4.<anonymous> (ChargeGuardPage.kt:228)");
+                ComposerKt.traceEventStart(-650535573, i, -1, "com.byd.lite.charge.ComposableSingletons$ChargeGuardPageKt.lambda-4.<anonymous> (ChargeGuardPage.kt:243)");
             }
-            TextKt.m10784TextNvy7gAk("试听铃声", null, 0L, null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 6, 0, 262142);
+            TextKt.m10796TextNvy7gAk("试听铃声", null, 0L, null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 1, false, 0, 0, null, null, composer, 24582, 3456, 249838);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -127,9 +128,9 @@ public final class ComposableSingletons$ChargeGuardPageKt {
                 return;
             }
             if (ComposerKt.isTraceInProgress()) {
-                ComposerKt.traceEventStart(-202419988, i, -1, "com.byd.lite.charge.ComposableSingletons$ChargeGuardPageKt.lambda-5.<anonymous> (ChargeGuardPage.kt:234)");
+                ComposerKt.traceEventStart(-202419988, i, -1, "com.byd.lite.charge.ComposableSingletons$ChargeGuardPageKt.lambda-5.<anonymous> (ChargeGuardPage.kt:251)");
             }
-            TextKt.m10784TextNvy7gAk("停止铃声", null, 0L, null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 6, 0, 262142);
+            TextKt.m10796TextNvy7gAk("停止铃声", null, 0L, null, TextUnitKt.getSp(14), null, null, null, 0L, null, null, 0L, 1, false, 0, 0, null, null, composer, 24582, 3456, 249838);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -151,9 +152,9 @@ public final class ComposableSingletons$ChargeGuardPageKt {
                 return;
             }
             if (ComposerKt.isTraceInProgress()) {
-                ComposerKt.traceEventStart(919942026, i, -1, "com.byd.lite.charge.ComposableSingletons$ChargeGuardPageKt.lambda-6.<anonymous> (ChargeGuardPage.kt:240)");
+                ComposerKt.traceEventStart(919942026, i, -1, "com.byd.lite.charge.ComposableSingletons$ChargeGuardPageKt.lambda-6.<anonymous> (ChargeGuardPage.kt:258)");
             }
-            TextKt.m10784TextNvy7gAk("电池优化设置", null, 0L, null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 6, 0, 262142);
+            TextKt.m10796TextNvy7gAk("电池优化设置", null, 0L, null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 6, 0, 262142);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }

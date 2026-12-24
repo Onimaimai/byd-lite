@@ -108,73 +108,10 @@ public final class BydGeekApi {
     /* JADX INFO: compiled from: BydGeekApi.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 560)
     @DebugMetadata(c = "com.byd.lite.data.cloud.BydGeekApi", f = "BydGeekApi.kt", i = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, l = {311}, m = "getStatus", n = {"session", "vin", "encKey", "signKey", "ts", "inner", "encryData", "s", "sign", "body", "idType"}, nl = {312}, s = {"L$0", "L$1", "L$2", "L$3", "L$4", "L$5", "L$6", "L$7", "L$8", "L$9", "I$0"}, v = 2)
-    static final class C03341 extends ContinuationImpl {
-        int I$0;
-        Object L$0;
-        Object L$1;
-        Object L$2;
-        Object L$3;
-        Object L$4;
-        Object L$5;
-        Object L$6;
-        Object L$7;
-        Object L$8;
-        Object L$9;
-        int label;
-        /* synthetic */ Object result;
-
-        C03341(Continuation<? super C03341> continuation) {
-            super(continuation);
-        }
-
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
-        public final Object invokeSuspend(Object obj) {
-            this.result = obj;
-            this.label |= Integer.MIN_VALUE;
-            return BydGeekApi.this.getStatus(null, null, 0, this);
-        }
-    }
-
-    /* JADX INFO: renamed from: com.byd.lite.data.cloud.BydGeekApi$login$1, reason: invalid class name and case insensitive filesystem */
-    /* JADX INFO: compiled from: BydGeekApi.kt */
-    @Metadata(k = 3, mv = {2, 4, 0}, xi = 560)
-    @DebugMetadata(c = "com.byd.lite.data.cloud.BydGeekApi", f = "BydGeekApi.kt", i = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, l = {ComposerKt.providerKey}, m = "login", n = {HintConstants.AUTOFILL_HINT_USERNAME, HintConstants.AUTOFILL_HINT_PASSWORD, "ts", "pwdMd5", "innerKey", "inner", "encryData", "signMap", "sign", "body"}, nl = {ComposerKt.compositionLocalMapKey}, s = {"L$0", "L$1", "L$2", "L$3", "L$4", "L$5", "L$6", "L$7", "L$8", "L$9"}, v = 2)
-    static final class C03351 extends ContinuationImpl {
-        Object L$0;
-        Object L$1;
-        Object L$2;
-        Object L$3;
-        Object L$4;
-        Object L$5;
-        Object L$6;
-        Object L$7;
-        Object L$8;
-        Object L$9;
-        int label;
-        /* synthetic */ Object result;
-
-        C03351(Continuation<? super C03351> continuation) {
-            super(continuation);
-        }
-
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
-        public final Object invokeSuspend(Object obj) {
-            this.result = obj;
-            this.label |= Integer.MIN_VALUE;
-            return BydGeekApi.this.login(null, null, this);
-        }
-    }
-
-    /* JADX INFO: renamed from: com.byd.lite.data.cloud.BydGeekApi$postInner$1, reason: invalid class name and case insensitive filesystem */
-    /* JADX INFO: compiled from: BydGeekApi.kt */
-    @Metadata(k = 3, mv = {2, 4, 0}, xi = 560)
-    @DebugMetadata(c = "com.byd.lite.data.cloud.BydGeekApi", f = "BydGeekApi.kt", i = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, l = {371}, m = "postInner", n = {"path", "session", "vin", "extra", "encKey", "signKey", "ts", "inner", "encryData", "s", "sign", "body", "idType"}, nl = {372}, s = {"L$0", "L$1", "L$2", "L$3", "L$4", "L$5", "L$6", "L$7", "L$8", "L$9", "L$10", "L$11", "I$0"}, v = 2)
     static final class C03361 extends ContinuationImpl {
         int I$0;
         Object L$0;
         Object L$1;
-        Object L$10;
-        Object L$11;
         Object L$2;
         Object L$3;
         Object L$4;
@@ -194,6 +131,69 @@ public final class BydGeekApi {
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
             this.label |= Integer.MIN_VALUE;
+            return BydGeekApi.this.getStatus(null, null, 0, this);
+        }
+    }
+
+    /* JADX INFO: renamed from: com.byd.lite.data.cloud.BydGeekApi$login$1, reason: invalid class name and case insensitive filesystem */
+    /* JADX INFO: compiled from: BydGeekApi.kt */
+    @Metadata(k = 3, mv = {2, 4, 0}, xi = 560)
+    @DebugMetadata(c = "com.byd.lite.data.cloud.BydGeekApi", f = "BydGeekApi.kt", i = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, l = {ComposerKt.providerKey}, m = "login", n = {HintConstants.AUTOFILL_HINT_USERNAME, HintConstants.AUTOFILL_HINT_PASSWORD, "ts", "pwdMd5", "innerKey", "inner", "encryData", "signMap", "sign", "body"}, nl = {ComposerKt.compositionLocalMapKey}, s = {"L$0", "L$1", "L$2", "L$3", "L$4", "L$5", "L$6", "L$7", "L$8", "L$9"}, v = 2)
+    static final class C03371 extends ContinuationImpl {
+        Object L$0;
+        Object L$1;
+        Object L$2;
+        Object L$3;
+        Object L$4;
+        Object L$5;
+        Object L$6;
+        Object L$7;
+        Object L$8;
+        Object L$9;
+        int label;
+        /* synthetic */ Object result;
+
+        C03371(Continuation<? super C03371> continuation) {
+            super(continuation);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Object invokeSuspend(Object obj) {
+            this.result = obj;
+            this.label |= Integer.MIN_VALUE;
+            return BydGeekApi.this.login(null, null, this);
+        }
+    }
+
+    /* JADX INFO: renamed from: com.byd.lite.data.cloud.BydGeekApi$postInner$1, reason: invalid class name and case insensitive filesystem */
+    /* JADX INFO: compiled from: BydGeekApi.kt */
+    @Metadata(k = 3, mv = {2, 4, 0}, xi = 560)
+    @DebugMetadata(c = "com.byd.lite.data.cloud.BydGeekApi", f = "BydGeekApi.kt", i = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, l = {371}, m = "postInner", n = {"path", "session", "vin", "extra", "encKey", "signKey", "ts", "inner", "encryData", "s", "sign", "body", "idType"}, nl = {372}, s = {"L$0", "L$1", "L$2", "L$3", "L$4", "L$5", "L$6", "L$7", "L$8", "L$9", "L$10", "L$11", "I$0"}, v = 2)
+    static final class C03381 extends ContinuationImpl {
+        int I$0;
+        Object L$0;
+        Object L$1;
+        Object L$10;
+        Object L$11;
+        Object L$2;
+        Object L$3;
+        Object L$4;
+        Object L$5;
+        Object L$6;
+        Object L$7;
+        Object L$8;
+        Object L$9;
+        int label;
+        /* synthetic */ Object result;
+
+        C03381(Continuation<? super C03381> continuation) {
+            super(continuation);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Object invokeSuspend(Object obj) {
+            this.result = obj;
+            this.label |= Integer.MIN_VALUE;
             return BydGeekApi.this.postInner(null, null, null, 0, null, this);
         }
     }
@@ -202,7 +202,7 @@ public final class BydGeekApi {
     /* JADX INFO: compiled from: BydGeekApi.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 560)
     @DebugMetadata(c = "com.byd.lite.data.cloud.BydGeekApi", f = "BydGeekApi.kt", i = {0, 0, 0, 0, 0, 0, 0, 0, 0}, l = {263}, m = "vehicleList", n = {"session", "encKey", "signKey", "ts", "inner", "encryData", "s", "sign", "body"}, nl = {264}, s = {"L$0", "L$1", "L$2", "L$3", "L$4", "L$5", "L$6", "L$7", "L$8"}, v = 2)
-    static final class C03381 extends ContinuationImpl {
+    static final class C03401 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         Object L$2;
@@ -215,7 +215,7 @@ public final class BydGeekApi {
         int label;
         /* synthetic */ Object result;
 
-        C03381(Continuation<? super C03381> continuation) {
+        C03401(Continuation<? super C03401> continuation) {
             super(continuation);
         }
 
@@ -353,14 +353,14 @@ public final class BydGeekApi {
     /* JADX INFO: compiled from: BydGeekApi.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "Lorg/json/JSONObject;", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 1328)
     @DebugMetadata(c = "com.byd.lite.data.cloud.BydGeekApi$postSecure$2", f = "BydGeekApi.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, nl = {}, s = {}, v = 2)
-    static final class C03372 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super JSONObject>, Object> {
+    static final class C03392 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super JSONObject>, Object> {
         final /* synthetic */ JSONObject $body;
         final /* synthetic */ String $path;
         int label;
         final /* synthetic */ BydGeekApi this$0;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C03372(JSONObject jSONObject, BydGeekApi bydGeekApi, String str, Continuation<? super C03372> continuation) {
+        C03392(JSONObject jSONObject, BydGeekApi bydGeekApi, String str, Continuation<? super C03392> continuation) {
             super(2, continuation);
             this.$body = jSONObject;
             this.this$0 = bydGeekApi;
@@ -369,12 +369,12 @@ public final class BydGeekApi {
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
-            return new C03372(this.$body, this.this$0, this.$path, continuation);
+            return new C03392(this.$body, this.this$0, this.$path, continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super JSONObject> continuation) {
-            return ((C03372) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C03392) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -422,7 +422,7 @@ public final class BydGeekApi {
                 httpURLConnection.setRequestProperty("cookie", CollectionsKt.joinToString$default(setEntrySet, "; ", null, null, 0, null, new Function1() { // from class: com.byd.lite.data.cloud.BydGeekApi$postSecure$2$$ExternalSyntheticLambda0
                     @Override // kotlin.jvm.functions.Function1
                     public final Object invoke(Object obj2) {
-                        return BydGeekApi.C03372.invokeSuspend$lambda$0$0((Map.Entry) obj2);
+                        return BydGeekApi.C03392.invokeSuspend$lambda$0$0((Map.Entry) obj2);
                     }
                 }, 30, null));
             }
@@ -517,7 +517,7 @@ public final class BydGeekApi {
 
     /* JADX INFO: Access modifiers changed from: private */
     public final Object postSecure(String str, JSONObject jSONObject, Continuation<? super JSONObject> continuation) {
-        return BuildersKt.withContext(Dispatchers.getIO(), new C03372(jSONObject, this, str, null), continuation);
+        return BuildersKt.withContext(Dispatchers.getIO(), new C03392(jSONObject, this, str, null), continuation);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -542,21 +542,21 @@ public final class BydGeekApi {
 
     /* JADX WARN: Code duplicated, block: B:7:0x001a  */
     public final Object login(String str, String str2, Continuation<? super BydSession> continuation) throws JSONException, ApiException {
-        C03351 c03351;
+        C03371 c03371;
         String str3;
-        if (continuation instanceof C03351) {
-            c03351 = (C03351) continuation;
-            if ((c03351.label & Integer.MIN_VALUE) != 0) {
-                c03351.label -= Integer.MIN_VALUE;
+        if (continuation instanceof C03371) {
+            c03371 = (C03371) continuation;
+            if ((c03371.label & Integer.MIN_VALUE) != 0) {
+                c03371.label -= Integer.MIN_VALUE;
             } else {
-                c03351 = new C03351(continuation);
+                c03371 = new C03371(continuation);
             }
         } else {
-            c03351 = new C03351(continuation);
+            c03371 = new C03371(continuation);
         }
-        Object objPostSecure = c03351.result;
+        Object objPostSecure = c03371.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i = c03351.label;
+        int i = c03371.label;
         if (i == 0) {
             ResultKt.throwOnFailure(objPostSecure);
             Object objValueOf = String.valueOf(System.currentTimeMillis());
@@ -613,19 +613,19 @@ public final class BydGeekApi {
             jSONObject2.put("reqTimestamp", objValueOf);
             jSONObject2.put("sign", strSignString);
             jSONObject2.put("targetBrand", this.targetBrand);
-            c03351.L$0 = SpillingKt.nullOutSpilledVariable(str);
-            c03351.L$1 = SpillingKt.nullOutSpilledVariable(str2);
-            c03351.L$2 = SpillingKt.nullOutSpilledVariable(objValueOf);
-            c03351.L$3 = SpillingKt.nullOutSpilledVariable(strMd5);
+            c03371.L$0 = SpillingKt.nullOutSpilledVariable(str);
+            c03371.L$1 = SpillingKt.nullOutSpilledVariable(str2);
+            c03371.L$2 = SpillingKt.nullOutSpilledVariable(objValueOf);
+            c03371.L$3 = SpillingKt.nullOutSpilledVariable(strMd5);
             str3 = strMd6;
-            c03351.L$4 = str3;
-            c03351.L$5 = SpillingKt.nullOutSpilledVariable(jSONObject);
-            c03351.L$6 = SpillingKt.nullOutSpilledVariable(strAesEncrypt);
-            c03351.L$7 = SpillingKt.nullOutSpilledVariable(map);
-            c03351.L$8 = SpillingKt.nullOutSpilledVariable(strSignString);
-            c03351.L$9 = SpillingKt.nullOutSpilledVariable(jSONObject2);
-            c03351.label = 1;
-            objPostSecure = postSecure("/app/auth/login", jSONObject2, c03351);
+            c03371.L$4 = str3;
+            c03371.L$5 = SpillingKt.nullOutSpilledVariable(jSONObject);
+            c03371.L$6 = SpillingKt.nullOutSpilledVariable(strAesEncrypt);
+            c03371.L$7 = SpillingKt.nullOutSpilledVariable(map);
+            c03371.L$8 = SpillingKt.nullOutSpilledVariable(strSignString);
+            c03371.L$9 = SpillingKt.nullOutSpilledVariable(jSONObject2);
+            c03371.label = 1;
+            objPostSecure = postSecure("/app/auth/login", jSONObject2, c03371);
             if (objPostSecure == coroutine_suspended) {
                 return coroutine_suspended;
             }
@@ -633,7 +633,7 @@ public final class BydGeekApi {
             if (i != 1) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
-            str3 = (String) c03351.L$4;
+            str3 = (String) c03371.L$4;
             ResultKt.throwOnFailure(objPostSecure);
         }
         JSONObject jSONObject3 = (JSONObject) objPostSecure;
@@ -662,22 +662,22 @@ public final class BydGeekApi {
 
     /* JADX WARN: Code duplicated, block: B:7:0x0018  */
     public final Object vehicleList(BydSession bydSession, Continuation<? super JSONArray> continuation) throws JSONException {
-        C03381 c03381;
+        C03401 c03401;
         String str;
         JSONArray jSONArrayOptJSONArray;
-        if (continuation instanceof C03381) {
-            c03381 = (C03381) continuation;
-            if ((c03381.label & Integer.MIN_VALUE) != 0) {
-                c03381.label -= Integer.MIN_VALUE;
+        if (continuation instanceof C03401) {
+            c03401 = (C03401) continuation;
+            if ((c03401.label & Integer.MIN_VALUE) != 0) {
+                c03401.label -= Integer.MIN_VALUE;
             } else {
-                c03381 = new C03381(continuation);
+                c03401 = new C03401(continuation);
             }
         } else {
-            c03381 = new C03381(continuation);
+            c03401 = new C03401(continuation);
         }
-        Object obj = c03381.result;
+        Object obj = c03401.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i = c03381.label;
+        int i = c03401.label;
         if (i == 0) {
             ResultKt.throwOnFailure(obj);
             String strMd5 = md5(bydSession.getEncryToken());
@@ -733,17 +733,17 @@ public final class BydGeekApi {
             jSONObject2.put("targetBrand", this.targetBrand);
             jSONObject2.put("vehicleBrand", this.vehicleBrand);
             jSONObject2.put("version", JSONObject.NULL);
-            c03381.L$0 = SpillingKt.nullOutSpilledVariable(bydSession);
-            c03381.L$1 = strMd5;
-            c03381.L$2 = SpillingKt.nullOutSpilledVariable(strMd6);
-            c03381.L$3 = SpillingKt.nullOutSpilledVariable(objValueOf);
-            c03381.L$4 = SpillingKt.nullOutSpilledVariable(jSONObject);
-            c03381.L$5 = SpillingKt.nullOutSpilledVariable(strAesEncrypt);
-            c03381.L$6 = SpillingKt.nullOutSpilledVariable(map);
-            c03381.L$7 = SpillingKt.nullOutSpilledVariable(strSignString);
-            c03381.L$8 = SpillingKt.nullOutSpilledVariable(jSONObject2);
-            c03381.label = 1;
-            Object objPostSecure = postSecure("/app/auth/getAllListByUserId", jSONObject2, c03381);
+            c03401.L$0 = SpillingKt.nullOutSpilledVariable(bydSession);
+            c03401.L$1 = strMd5;
+            c03401.L$2 = SpillingKt.nullOutSpilledVariable(strMd6);
+            c03401.L$3 = SpillingKt.nullOutSpilledVariable(objValueOf);
+            c03401.L$4 = SpillingKt.nullOutSpilledVariable(jSONObject);
+            c03401.L$5 = SpillingKt.nullOutSpilledVariable(strAesEncrypt);
+            c03401.L$6 = SpillingKt.nullOutSpilledVariable(map);
+            c03401.L$7 = SpillingKt.nullOutSpilledVariable(strSignString);
+            c03401.L$8 = SpillingKt.nullOutSpilledVariable(jSONObject2);
+            c03401.label = 1;
+            Object objPostSecure = postSecure("/app/auth/getAllListByUserId", jSONObject2, c03401);
             if (objPostSecure == coroutine_suspended) {
                 return coroutine_suspended;
             }
@@ -753,7 +753,7 @@ public final class BydGeekApi {
             if (i != 1) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
-            str = (String) c03381.L$1;
+            str = (String) c03401.L$1;
             ResultKt.throwOnFailure(obj);
         }
         String strOptString = ((JSONObject) obj).optString("respondData", "");
@@ -770,21 +770,21 @@ public final class BydGeekApi {
 
     /* JADX WARN: Code duplicated, block: B:7:0x001c  */
     public final Object getStatus(BydSession bydSession, String str, int i, Continuation<? super JSONObject> continuation) throws JSONException {
-        C03341 c03341;
+        C03361 c03361;
         String str2;
-        if (continuation instanceof C03341) {
-            c03341 = (C03341) continuation;
-            if ((c03341.label & Integer.MIN_VALUE) != 0) {
-                c03341.label -= Integer.MIN_VALUE;
+        if (continuation instanceof C03361) {
+            c03361 = (C03361) continuation;
+            if ((c03361.label & Integer.MIN_VALUE) != 0) {
+                c03361.label -= Integer.MIN_VALUE;
             } else {
-                c03341 = new C03341(continuation);
+                c03361 = new C03361(continuation);
             }
         } else {
-            c03341 = new C03341(continuation);
+            c03361 = new C03361(continuation);
         }
-        Object objPostSecure = c03341.result;
+        Object objPostSecure = c03361.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c03341.label;
+        int i2 = c03361.label;
         if (i2 == 0) {
             ResultKt.throwOnFailure(objPostSecure);
             String strMd5 = md5(bydSession.getEncryToken());
@@ -817,7 +817,7 @@ public final class BydGeekApi {
             map2.put("imeiMD5", this.imeiMd5);
             map2.put("reqTimestamp", objValueOf);
             map2.put("targetBrand", this.targetBrand);
-            C03341 c03342 = c03341;
+            C03361 c03362 = c03361;
             map2.put("vehicleBrand", this.vehicleBrand);
             map2.put("objective", str);
             String strSignString = signString(map2, strMd6);
@@ -835,20 +835,20 @@ public final class BydGeekApi {
             jSONObject2.put("targetBrand", this.targetBrand);
             jSONObject2.put("vehicleBrand", this.vehicleBrand);
             jSONObject2.put("version", JSONObject.NULL);
-            c03342.L$0 = SpillingKt.nullOutSpilledVariable(bydSession);
-            c03342.L$1 = SpillingKt.nullOutSpilledVariable(str);
+            c03362.L$0 = SpillingKt.nullOutSpilledVariable(bydSession);
+            c03362.L$1 = SpillingKt.nullOutSpilledVariable(str);
             str2 = strMd5;
-            c03342.L$2 = str2;
-            c03342.L$3 = SpillingKt.nullOutSpilledVariable(strMd6);
-            c03342.L$4 = SpillingKt.nullOutSpilledVariable(objValueOf);
-            c03342.L$5 = SpillingKt.nullOutSpilledVariable(jSONObject);
-            c03342.L$6 = SpillingKt.nullOutSpilledVariable(strAesEncrypt);
-            c03342.L$7 = SpillingKt.nullOutSpilledVariable(map);
-            c03342.L$8 = SpillingKt.nullOutSpilledVariable(strSignString);
-            c03342.L$9 = SpillingKt.nullOutSpilledVariable(jSONObject2);
-            c03342.I$0 = i;
-            c03342.label = 1;
-            objPostSecure = postSecure("/control/rc/getStatusNow", jSONObject2, c03342);
+            c03362.L$2 = str2;
+            c03362.L$3 = SpillingKt.nullOutSpilledVariable(strMd6);
+            c03362.L$4 = SpillingKt.nullOutSpilledVariable(objValueOf);
+            c03362.L$5 = SpillingKt.nullOutSpilledVariable(jSONObject);
+            c03362.L$6 = SpillingKt.nullOutSpilledVariable(strAesEncrypt);
+            c03362.L$7 = SpillingKt.nullOutSpilledVariable(map);
+            c03362.L$8 = SpillingKt.nullOutSpilledVariable(strSignString);
+            c03362.L$9 = SpillingKt.nullOutSpilledVariable(jSONObject2);
+            c03362.I$0 = i;
+            c03362.label = 1;
+            objPostSecure = postSecure("/control/rc/getStatusNow", jSONObject2, c03362);
             if (objPostSecure == coroutine_suspended) {
                 return coroutine_suspended;
             }
@@ -856,8 +856,8 @@ public final class BydGeekApi {
             if (i2 != 1) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
-            int i3 = c03341.I$0;
-            str2 = (String) c03341.L$2;
+            int i3 = c03361.I$0;
+            str2 = (String) c03361.L$2;
             ResultKt.throwOnFailure(objPostSecure);
         }
         String strOptString = ((JSONObject) objPostSecure).optString("respondData", "");
@@ -868,21 +868,21 @@ public final class BydGeekApi {
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Code duplicated, block: B:7:0x001c  */
     public final Object postInner(String str, BydSession bydSession, String str2, int i, Function1<? super JSONObject, Unit> function1, Continuation<? super JSONObject> continuation) throws JSONException {
-        C03361 c03361;
+        C03381 c03381;
         String str3;
-        if (continuation instanceof C03361) {
-            c03361 = (C03361) continuation;
-            if ((c03361.label & Integer.MIN_VALUE) != 0) {
-                c03361.label -= Integer.MIN_VALUE;
+        if (continuation instanceof C03381) {
+            c03381 = (C03381) continuation;
+            if ((c03381.label & Integer.MIN_VALUE) != 0) {
+                c03381.label -= Integer.MIN_VALUE;
             } else {
-                c03361 = new C03361(continuation);
+                c03381 = new C03381(continuation);
             }
         } else {
-            c03361 = new C03361(continuation);
+            c03381 = new C03381(continuation);
         }
-        Object obj = c03361.result;
+        Object obj = c03381.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c03361.label;
+        int i2 = c03381.label;
         if (i2 == 0) {
             ResultKt.throwOnFailure(obj);
             String strMd5 = md5(bydSession.getEncryToken());
@@ -922,7 +922,7 @@ public final class BydGeekApi {
             map2.put("identifierType", Boxing.boxInt(i));
             map2.put("imeiMD5", this.imeiMd5);
             map2.put("reqTimestamp", objValueOf);
-            C03361 c03362 = c03361;
+            C03381 c03382 = c03381;
             map2.put("targetBrand", this.targetBrand);
             map2.put("vehicleBrand", this.vehicleBrand);
             String str4 = str2;
@@ -944,21 +944,21 @@ public final class BydGeekApi {
             jSONObject2.put("targetBrand", this.targetBrand);
             jSONObject2.put("vehicleBrand", this.vehicleBrand);
             jSONObject2.put("version", JSONObject.NULL);
-            c03362.L$0 = SpillingKt.nullOutSpilledVariable(str);
-            c03362.L$1 = SpillingKt.nullOutSpilledVariable(bydSession);
-            c03362.L$2 = SpillingKt.nullOutSpilledVariable(str2);
-            c03362.L$3 = SpillingKt.nullOutSpilledVariable(function1);
-            c03362.L$4 = strMd5;
-            c03362.L$5 = SpillingKt.nullOutSpilledVariable(strMd6);
-            c03362.L$6 = SpillingKt.nullOutSpilledVariable(objValueOf);
-            c03362.L$7 = SpillingKt.nullOutSpilledVariable(jSONObject);
-            c03362.L$8 = SpillingKt.nullOutSpilledVariable(strAesEncrypt);
-            c03362.L$9 = SpillingKt.nullOutSpilledVariable(map);
-            c03362.L$10 = SpillingKt.nullOutSpilledVariable(strSignString);
-            c03362.L$11 = SpillingKt.nullOutSpilledVariable(jSONObject2);
-            c03362.I$0 = i;
-            c03362.label = 1;
-            Object objPostSecure = postSecure(str, jSONObject2, c03362);
+            c03382.L$0 = SpillingKt.nullOutSpilledVariable(str);
+            c03382.L$1 = SpillingKt.nullOutSpilledVariable(bydSession);
+            c03382.L$2 = SpillingKt.nullOutSpilledVariable(str2);
+            c03382.L$3 = SpillingKt.nullOutSpilledVariable(function1);
+            c03382.L$4 = strMd5;
+            c03382.L$5 = SpillingKt.nullOutSpilledVariable(strMd6);
+            c03382.L$6 = SpillingKt.nullOutSpilledVariable(objValueOf);
+            c03382.L$7 = SpillingKt.nullOutSpilledVariable(jSONObject);
+            c03382.L$8 = SpillingKt.nullOutSpilledVariable(strAesEncrypt);
+            c03382.L$9 = SpillingKt.nullOutSpilledVariable(map);
+            c03382.L$10 = SpillingKt.nullOutSpilledVariable(strSignString);
+            c03382.L$11 = SpillingKt.nullOutSpilledVariable(jSONObject2);
+            c03382.I$0 = i;
+            c03382.label = 1;
+            Object objPostSecure = postSecure(str, jSONObject2, c03382);
             if (objPostSecure == coroutine_suspended) {
                 return coroutine_suspended;
             }
@@ -968,8 +968,8 @@ public final class BydGeekApi {
             if (i2 != 1) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
-            int i3 = c03361.I$0;
-            str3 = (String) c03361.L$4;
+            int i3 = c03381.I$0;
+            str3 = (String) c03381.L$4;
             ResultKt.throwOnFailure(obj);
         }
         String strOptString = ((JSONObject) obj).optString("respondData", "");

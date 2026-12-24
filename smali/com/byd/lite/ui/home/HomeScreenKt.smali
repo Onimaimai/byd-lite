@@ -2910,6 +2910,8 @@
 
     invoke-static/range {v2 .. v7}, Landroidx/compose/foundation/lazy/LazyListScope;->item$default(Landroidx/compose/foundation/lazy/LazyListScope;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function3;ILjava/lang/Object;)V
 
+    invoke-static {p4}, Lcom/byd/lite/trip/RecentTripKt;->registerRecentTripItem(Landroidx/compose/foundation/lazy/LazyListScope;)V
+
     .line 84
     sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
 
@@ -3246,7 +3248,7 @@
     return-object p0
 .end method
 
-.method private static final MiniMetric(ILjava/lang/String;ZLjava/lang/Integer;Landroidx/compose/runtime/Composer;II)V
+.method public static final MiniMetric(ILjava/lang/String;ZLjava/lang/Integer;Landroidx/compose/runtime/Composer;II)V
     .locals 36
 
     move/from16 v1, p0
@@ -9668,10 +9670,6 @@
 
     move-result-object v2
 
-    invoke-static {v2, v13}, Landroidx/compose/foundation/layout/SizeKt;->height-3ABfNKs(Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;
-
-    move-result-object v2
-
     .line 137
     sget-object v5, Landroidx/compose/foundation/layout/Arrangement;->INSTANCE:Landroidx/compose/foundation/layout/Arrangement;
 
@@ -9844,21 +9842,11 @@
 
     move-result v1
 
-    new-instance v2, Ljava/lang/StringBuilder;
+    invoke-virtual/range {p2 .. p2}, Lcom/byd/lite/data/VehicleState;->getVin()Ljava/lang/String;
 
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+    move-result-object v2
 
-    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    const-string v2, " km"
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {v1, v2}, Lcom/byd/lite/range/RangeDisplay;->homeText(ILjava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -9874,7 +9862,7 @@
 
     move/from16 v7, v32
 
-    invoke-static/range {v0 .. v6}, Lcom/byd/lite/ui/home/HomeScreenKt;->MiniMetric(ILjava/lang/String;ZLjava/lang/Integer;Landroidx/compose/runtime/Composer;II)V
+    invoke-static/range {v0 .. v5}, Lcom/byd/lite/ui/home/HeaderRangeLockKt;->HeaderRangeMetric(ILjava/lang/String;ZLjava/lang/Integer;Landroidx/compose/runtime/Composer;I)V
 
     .line 142
     invoke-virtual/range {p2 .. p2}, Lcom/byd/lite/data/VehicleState;->getLocked()Z
@@ -9883,12 +9871,12 @@
 
     if-eqz v0, :cond_13
 
-    const-string/jumbo v0, "\u5df2\u4e0a\u9501"
+    const-string/jumbo v0, "\u5df2\u9501"
 
     goto :goto_9
 
     :cond_13
-    const-string/jumbo v0, "\u672a\u4e0a\u9501"
+    const-string/jumbo v0, "\u672a\u9501"
 
     .line 143
     :goto_9

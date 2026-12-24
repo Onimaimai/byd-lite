@@ -22,7 +22,7 @@
 
 # direct methods
 .method public synthetic constructor <init>(ZLandroid/content/SharedPreferences;Landroid/content/Context;Landroidx/compose/runtime/MutableIntState;Landroidx/compose/runtime/MutableIntState;Landroidx/compose/runtime/MutableState;)V
-    .locals 0
+    .registers 7
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -45,7 +45,7 @@
 
 # virtual methods
 .method public final onTimeSet(Landroid/widget/TimePicker;II)V
-    .locals 9
+    .registers 13
 
     .line 0
     iget-boolean v0, p0, Lcom/byd/lite/charge/ChargeGuardPageKt$2;->f$0:Z

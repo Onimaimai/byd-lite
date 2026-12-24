@@ -45,7 +45,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     new-instance v0, Lcom/byd/lite/charge/ComposableSingletons$ChargeGuardPageKt$lambda-6$1;
 
@@ -57,7 +57,7 @@
 .end method
 
 .method constructor <init>()V
-    .locals 0
+    .registers 1
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -67,9 +67,9 @@
 
 # virtual methods
 .method public bridge synthetic invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 0
+    .registers 4
 
-    .line 240
+    .line 258
     check-cast p1, Landroidx/compose/foundation/layout/RowScope;
 
     check-cast p2, Landroidx/compose/runtime/Composer;
@@ -88,7 +88,7 @@
 .end method
 
 .method public final invoke(Landroidx/compose/foundation/layout/RowScope;Landroidx/compose/runtime/Composer;I)V
-    .locals 30
+    .registers 34
 
     move/from16 v0, p3
 
@@ -102,39 +102,39 @@
 
     const/16 v2, 0x10
 
-    if-ne v1, v2, :cond_1
+    if-ne v1, v2, :cond_1a
 
-    .line 241
+    .line 259
     invoke-interface/range {p2 .. p2}, Landroidx/compose/runtime/Composer;->getSkipping()Z
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_16
 
-    goto :goto_0
+    goto :goto_1a
 
-    :cond_0
+    :cond_16
     invoke-interface/range {p2 .. p2}, Landroidx/compose/runtime/Composer;->skipToGroupEnd()V
 
     return-void
 
-    :cond_1
-    :goto_0
+    :cond_1a
+    :goto_1a
     invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_29
 
     const/4 v1, -0x1
 
-    const-string v2, "com.byd.lite.charge.ComposableSingletons$ChargeGuardPageKt.lambda-6.<anonymous> (ChargeGuardPage.kt:240)"
+    const-string v2, "com.byd.lite.charge.ComposableSingletons$ChargeGuardPageKt.lambda-6.<anonymous> (ChargeGuardPage.kt:258)"
 
     const v3, 0x36d5338a
 
     invoke-static {v3, v0, v1, v2}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
 
-    :cond_2
+    :cond_29
     const/16 v28, 0x0
 
     const v29, 0x3fffe
@@ -185,10 +185,10 @@
 
     move-result v0
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_5d
 
     invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
 
-    :cond_3
+    :cond_5d
     return-void
 .end method

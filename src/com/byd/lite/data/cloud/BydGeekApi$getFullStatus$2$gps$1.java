@@ -49,7 +49,7 @@ final class BydGeekApi$getFullStatus$2$gps$1 extends SuspendLambda implements Fu
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
-        Object objM8649constructorimpl;
+        Object objM8661constructorimpl;
         CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -74,11 +74,11 @@ final class BydGeekApi$getFullStatus$2$gps$1 extends SuspendLambda implements Fu
                 }
                 ResultKt.throwOnFailure(obj);
             }
-            objM8649constructorimpl = Result.m8649constructorimpl((JSONObject) obj);
+            objM8661constructorimpl = Result.m8661constructorimpl((JSONObject) obj);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.INSTANCE;
-            objM8649constructorimpl = Result.m8649constructorimpl(ResultKt.createFailure(th));
+            objM8661constructorimpl = Result.m8661constructorimpl(ResultKt.createFailure(th));
         }
-        return Result.m8655isFailureimpl(objM8649constructorimpl) ? new JSONObject() : objM8649constructorimpl;
+        return Result.m8667isFailureimpl(objM8661constructorimpl) ? new JSONObject() : objM8661constructorimpl;
     }
 }

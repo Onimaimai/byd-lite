@@ -168,15 +168,15 @@
     .line 32
     iget v1, p0, Lcom/byd/lite/widget/BaseVehicleWidgetProvider$onReceive$1;->label:I
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_first
 
     const/4 v2, 0x1
 
-    if-ne v1, v2, :cond_0
+    if-ne v1, v2, :cond_after_send
 
     const/4 v2, 0x2
 
-    if-ne v1, v2, :cond_1
+    if-ne v1, v2, :cond_after_refresh
 
     new-instance p1, Ljava/lang/IllegalStateException;
 
@@ -186,7 +186,7 @@
 
     throw p1
 
-    :cond_0
+    :cond_after_send
     invoke-static {p1}, Lkotlin/ResultKt;->throwOnFailure(Ljava/lang/Object;)V
 
     sget-object v1, Lcom/byd/lite/data/CarController;->INSTANCE:Lcom/byd/lite/data/CarController;
@@ -203,18 +203,18 @@
 
     move-result-object p1
 
-    if-ne p1, v0, :cond_1
+    if-ne p1, v0, :cond_after_refresh
 
     return-object v0
 
-    :cond_1
+    :cond_after_refresh
     invoke-static {p1}, Lkotlin/ResultKt;->throwOnFailure(Ljava/lang/Object;)V
 
     sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
 
     return-object p0
 
-    :cond_2
+    :cond_first
     invoke-static {p1}, Lkotlin/ResultKt;->throwOnFailure(Ljava/lang/Object;)V
 
     sget-object v1, Lcom/byd/lite/data/CarController;->INSTANCE:Lcom/byd/lite/data/CarController;
@@ -239,7 +239,7 @@
 
     move-result-object p1
 
-    if-ne p1, v0, :cond_0
+    if-ne p1, v0, :cond_after_send
 
     return-object v0
 .end method

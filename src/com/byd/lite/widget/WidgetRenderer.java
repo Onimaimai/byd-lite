@@ -6,10 +6,12 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.widget.RemoteViews;
+import com.byd.lite.BuildConfig;
 import com.byd.lite.R;
 import com.byd.lite.data.CarController;
 import com.byd.lite.data.ControlCommand;
 import com.byd.lite.data.VehicleState;
+import com.byd.lite.range.RangeDisplay;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 
@@ -19,6 +21,13 @@ import kotlin.jvm.internal.Intrinsics;
 public final class WidgetRenderer {
     public static final int $stable = 0;
     public static final WidgetRenderer INSTANCE = new WidgetRenderer();
+
+    private static final void bindOpenApp(Context context, RemoteViews remoteViews) {
+        Intent intent = new Intent();
+        intent.setClassName(BuildConfig.APPLICATION_ID, "com.byd.lite.MainActivity");
+        intent.addFlags(872415232);
+        remoteViews.setOnClickPendingIntent(R.id.widget_root, PendingIntent.getActivity(context, 0, intent, 201326592));
+    }
 
     private final int requestCode(int widgetId, int slot) {
         return (widgetId * 16) + slot;
@@ -67,9 +76,10 @@ public final class WidgetRenderer {
 
     private final RemoteViews largeViews(Context context, VehicleState state, int widgetId) {
         RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.widget_vehicle_large);
+        bindOpenApp(context, remoteViews);
         remoteViews.setTextViewText(R.id.tv_car_name, state.getModelName());
         remoteViews.setTextViewText(R.id.tv_battery, String.valueOf(state.getBatteryPercent()));
-        remoteViews.setTextViewText(R.id.tv_range, "  ·  续航 " + state.getRangeKm() + "km");
+        remoteViews.setTextViewText(R.id.tv_range, RangeDisplay.text(state.getRangeKm(), state.getVin()));
         int i = R.id.tv_status;
         WidgetRenderer widgetRenderer = INSTANCE;
         remoteViews.setTextViewText(i, widgetRenderer.statusText(state));
@@ -81,14 +91,16 @@ public final class WidgetRenderer {
         widgetRenderer.bindControl(context, VehicleWidgetProvider.class, remoteViews, widgetId, 3, R.id.btn_trunk, ControlCommand.SHUTDOWN);
         widgetRenderer.bindControl(context, VehicleWidgetProvider.class, remoteViews, widgetId, 4, R.id.btn_find, ControlCommand.FIND_CAR);
         remoteViews.setOnClickPendingIntent(R.id.btn_refresh, widgetRenderer.refreshIntent(context, VehicleWidgetProvider.class, widgetId, 0));
+        remoteViews.setTextViewText(R.id.tv_refresh_time, BgRefresh.stampText(context, false));
         return remoteViews;
     }
 
     private final RemoteViews smallViews(Context context, VehicleState state, int widgetId) {
         RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.widget_vehicle_small);
+        bindOpenApp(context, remoteViews);
         remoteViews.setTextViewText(R.id.tv_car_name, state.getModelName());
         remoteViews.setTextViewText(R.id.tv_battery, state.getBatteryPercent() + "%");
-        remoteViews.setTextViewText(R.id.tv_range, "续航 " + state.getRangeKm() + "km");
+        remoteViews.setTextViewText(R.id.tv_range, RangeDisplay.compactText(state.getRangeKm(), state.getVin()));
         int i = R.id.tv_status;
         WidgetRenderer widgetRenderer = INSTANCE;
         remoteViews.setTextViewText(i, widgetRenderer.statusText(state));
@@ -96,6 +108,7 @@ public final class WidgetRenderer {
         remoteViews.setTextViewText(R.id.btn_ac, state.getAcOn() ? "关空调" : "开空调");
         widgetRenderer.bindControl(context, VehicleWidgetSmallProvider.class, remoteViews, widgetId, 1, R.id.btn_lock, state.getLocked() ? ControlCommand.UNLOCK : ControlCommand.LOCK);
         widgetRenderer.bindControl(context, VehicleWidgetSmallProvider.class, remoteViews, widgetId, 2, R.id.btn_ac, state.getAcOn() ? ControlCommand.AC_OFF : ControlCommand.AC_ON);
+        remoteViews.setTextViewText(R.id.tv_refresh_time, BgRefresh.stampText(context, true));
         return remoteViews;
     }
 

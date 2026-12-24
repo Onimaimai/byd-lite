@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.RowKt;
 import androidx.compose.foundation.layout.RowScope;
 import androidx.compose.foundation.layout.RowScopeInstance;
 import androidx.compose.foundation.layout.SizeKt;
+import androidx.compose.foundation.layout.WindowInsetsPadding_androidKt;
+import androidx.compose.foundation.text.BasicTextKt;
 import androidx.compose.runtime.Applier;
 import androidx.compose.runtime.ComposablesKt;
 import androidx.compose.runtime.Composer;
@@ -36,11 +38,27 @@ import androidx.compose.runtime.internal.ComposableLambdaKt;
 import androidx.compose.ui.Alignment;
 import androidx.compose.ui.ComposedModifierKt;
 import androidx.compose.ui.Modifier;
+import androidx.compose.ui.graphics.ColorProducer;
+import androidx.compose.ui.graphics.Shadow;
+import androidx.compose.ui.graphics.drawscope.DrawStyle;
 import androidx.compose.ui.layout.MeasurePolicy;
 import androidx.compose.ui.node.ComposeUiNode;
 import androidx.compose.ui.platform.AndroidCompositionLocals_androidKt;
+import androidx.compose.ui.text.PlatformTextStyle;
+import androidx.compose.ui.text.TextStyle;
+import androidx.compose.ui.text.font.FontFamily;
+import androidx.compose.ui.text.font.FontStyle;
+import androidx.compose.ui.text.font.FontSynthesis;
 import androidx.compose.ui.text.font.FontWeight;
+import androidx.compose.ui.text.intl.LocaleList;
+import androidx.compose.ui.text.style.BaselineShift;
+import androidx.compose.ui.text.style.LineHeightStyle;
+import androidx.compose.ui.text.style.TextDecoration;
+import androidx.compose.ui.text.style.TextGeometricTransform;
+import androidx.compose.ui.text.style.TextIndent;
+import androidx.compose.ui.text.style.TextMotion;
 import androidx.compose.ui.unit.Dp;
+import androidx.compose.ui.unit.TextUnitKt;
 import com.byd.lite.ui.components.ComponentsKt;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
@@ -53,6 +71,7 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
+import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.StringCompanionObject;
 import kotlin.time.DurationKt;
@@ -78,8 +97,9 @@ public final class ChargeGuardPageKt {
         return Unit.INSTANCE;
     }
 
-    public static final void ChargeGuardPage(final Function0<Unit> onBack, Composer composer, final int i) {
+    public static final void ChargeGuardPage(Function0<Unit> function0, Composer composer, final int i) {
         int i2;
+        final Function0<Unit> onBack = function0;
         Intrinsics.checkNotNullParameter(onBack, "onBack");
         Composer composerStartRestartGroup = composer.startRestartGroup(-864112902);
         if ((i & 6) == 0) {
@@ -89,14 +109,14 @@ public final class ChargeGuardPageKt {
         }
         if ((i2 & 3) != 2 || !composerStartRestartGroup.getSkipping()) {
             if (ComposerKt.isTraceInProgress()) {
-                ComposerKt.traceEventStart(-864112902, i2, -1, "com.byd.lite.charge.ChargeGuardPage (ChargeGuardPage.kt:49)");
+                ComposerKt.traceEventStart(-864112902, i2, -1, "com.byd.lite.charge.ChargeGuardPage (ChargeGuardPage.kt:55)");
             }
             ProvidableCompositionLocal<Context> localContext = AndroidCompositionLocals_androidKt.getLocalContext();
             ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 2023513938, "CC:CompositionLocal.kt#9igjgp");
             Object objConsume = composerStartRestartGroup.consume(localContext);
             ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
             Context context = (Context) objConsume;
-            composerStartRestartGroup.startReplaceGroup(334460281);
+            composerStartRestartGroup.startReplaceGroup(334470105);
             Object objRememberedValue = composerStartRestartGroup.rememberedValue();
             if (objRememberedValue == Composer.INSTANCE.getEmpty()) {
                 objRememberedValue = context.getSharedPreferences(PREF, 0);
@@ -104,7 +124,7 @@ public final class ChargeGuardPageKt {
             }
             final SharedPreferences sharedPreferences = (SharedPreferences) objRememberedValue;
             composerStartRestartGroup.endReplaceGroup();
-            composerStartRestartGroup.startReplaceGroup(334463028);
+            composerStartRestartGroup.startReplaceGroup(334472852);
             Object objRememberedValue2 = composerStartRestartGroup.rememberedValue();
             if (objRememberedValue2 == Composer.INSTANCE.getEmpty()) {
                 objRememberedValue2 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(Boolean.valueOf(sharedPreferences.getBoolean("enabled", false)), null, 2, null);
@@ -112,7 +132,7 @@ public final class ChargeGuardPageKt {
             }
             MutableState mutableState = (MutableState) objRememberedValue2;
             composerStartRestartGroup.endReplaceGroup();
-            composerStartRestartGroup.startReplaceGroup(334465886);
+            composerStartRestartGroup.startReplaceGroup(334475710);
             Object objRememberedValue3 = composerStartRestartGroup.rememberedValue();
             if (objRememberedValue3 == Composer.INSTANCE.getEmpty()) {
                 objRememberedValue3 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(Boolean.valueOf(sharedPreferences.getBoolean("alert_not_charging", true)), null, 2, null);
@@ -120,7 +140,7 @@ public final class ChargeGuardPageKt {
             }
             MutableState mutableState2 = (MutableState) objRememberedValue3;
             composerStartRestartGroup.endReplaceGroup();
-            composerStartRestartGroup.startReplaceGroup(334468795);
+            composerStartRestartGroup.startReplaceGroup(334478619);
             Object objRememberedValue4 = composerStartRestartGroup.rememberedValue();
             if (objRememberedValue4 == Composer.INSTANCE.getEmpty()) {
                 objRememberedValue4 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(Boolean.valueOf(sharedPreferences.getBoolean("window_enabled", false)), null, 2, null);
@@ -128,7 +148,7 @@ public final class ChargeGuardPageKt {
             }
             MutableState mutableState3 = (MutableState) objRememberedValue4;
             composerStartRestartGroup.endReplaceGroup();
-            composerStartRestartGroup.startReplaceGroup(334471610);
+            composerStartRestartGroup.startReplaceGroup(334481434);
             Object objRememberedValue5 = composerStartRestartGroup.rememberedValue();
             if (objRememberedValue5 == Composer.INSTANCE.getEmpty()) {
                 objRememberedValue5 = SnapshotIntStateKt.mutableIntStateOf(sharedPreferences.getInt("window_start", 1320));
@@ -136,7 +156,7 @@ public final class ChargeGuardPageKt {
             }
             MutableIntState mutableIntState = (MutableIntState) objRememberedValue5;
             composerStartRestartGroup.endReplaceGroup();
-            composerStartRestartGroup.startReplaceGroup(334474327);
+            composerStartRestartGroup.startReplaceGroup(334484151);
             Object objRememberedValue6 = composerStartRestartGroup.rememberedValue();
             if (objRememberedValue6 == Composer.INSTANCE.getEmpty()) {
                 objRememberedValue6 = SnapshotIntStateKt.mutableIntStateOf(sharedPreferences.getInt("window_end", 420));
@@ -144,7 +164,7 @@ public final class ChargeGuardPageKt {
             }
             MutableIntState mutableIntState2 = (MutableIntState) objRememberedValue6;
             composerStartRestartGroup.endReplaceGroup();
-            composerStartRestartGroup.startReplaceGroup(334477010);
+            composerStartRestartGroup.startReplaceGroup(334486834);
             Object objRememberedValue7 = composerStartRestartGroup.rememberedValue();
             if (objRememberedValue7 == Composer.INSTANCE.getEmpty()) {
                 objRememberedValue7 = SnapshotIntStateKt.mutableIntStateOf(sharedPreferences.getInt("stale_min", 60));
@@ -152,7 +172,7 @@ public final class ChargeGuardPageKt {
             }
             MutableIntState mutableIntState3 = (MutableIntState) objRememberedValue7;
             composerStartRestartGroup.endReplaceGroup();
-            composerStartRestartGroup.startReplaceGroup(334479571);
+            composerStartRestartGroup.startReplaceGroup(334489395);
             Object objRememberedValue8 = composerStartRestartGroup.rememberedValue();
             if (objRememberedValue8 == Composer.INSTANCE.getEmpty()) {
                 objRememberedValue8 = SnapshotIntStateKt.mutableIntStateOf(sharedPreferences.getInt("repeat_min", 10));
@@ -160,14 +180,13 @@ public final class ChargeGuardPageKt {
             }
             MutableIntState mutableIntState4 = (MutableIntState) objRememberedValue8;
             composerStartRestartGroup.endReplaceGroup();
-            Modifier modifierM286backgroundbw27NRU$default = BackgroundKt.m286backgroundbw27NRU$default(SizeKt.fillMaxSize$default(Modifier.INSTANCE, 0.0f, 1, null), MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11005getBackground0d7_KjU(), null, 2, null);
-            int i3 = i2;
+            Modifier modifierNavigationBarsPadding = WindowInsetsPadding_androidKt.navigationBarsPadding(WindowInsetsPadding_androidKt.statusBarsPadding(BackgroundKt.m286backgroundbw27NRU$default(SizeKt.fillMaxSize$default(Modifier.INSTANCE, 0.0f, 1, null), MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11017getBackground0d7_KjU(), null, 2, null)));
             ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -483455358, "CC(Column)P(2,3,1)86@4330L61,87@4396L133:Column.kt#2w3rfo");
             MeasurePolicy measurePolicyColumnMeasurePolicy = ColumnKt.columnMeasurePolicy(Arrangement.INSTANCE.getTop(), Alignment.INSTANCE.getStart(), composerStartRestartGroup, 0);
             ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -1323940314, "CC(Layout)P(!1,2)79@3208L23,82@3359L411:Layout.kt#80mrfh");
             int currentCompositeKeyHash = ComposablesKt.getCurrentCompositeKeyHash(composerStartRestartGroup, 0);
             CompositionLocalMap currentCompositionLocalMap = composerStartRestartGroup.getCurrentCompositionLocalMap();
-            Modifier modifierMaterializeModifier = ComposedModifierKt.materializeModifier(composerStartRestartGroup, modifierM286backgroundbw27NRU$default);
+            Modifier modifierMaterializeModifier = ComposedModifierKt.materializeModifier(composerStartRestartGroup, modifierNavigationBarsPadding);
             Function0<ComposeUiNode> constructor = ComposeUiNode.INSTANCE.getConstructor();
             ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -692256719, "CC(ReusableComposeNode)P(1,2)376@14062L9:Composables.kt#9igjgp");
             if (!(composerStartRestartGroup.getApplier() instanceof Applier)) {
@@ -219,7 +238,8 @@ public final class ChargeGuardPageKt {
             Updater.m4473setimpl(composerM4465constructorimpl2, modifierMaterializeModifier2, ComposeUiNode.INSTANCE.getSetModifier());
             ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -2146769399, "C73@3429L9:Box.kt#2w3rfo");
             BoxScopeInstance boxScopeInstance = BoxScopeInstance.INSTANCE;
-            TextKt.m10784TextNvy7gAk("充电守护", boxScopeInstance.align(Modifier.INSTANCE, Alignment.INSTANCE.getCenter()), 0L, null, 0L, null, FontWeight.INSTANCE.getBold(), null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composerStartRestartGroup, 1572870, 0, 262076);
+            int i3 = i2;
+            BasicTextKt.m1500BasicTextVhcvRP8("充电守护", boxScopeInstance.align(Modifier.INSTANCE, Alignment.INSTANCE.getCenter()), new TextStyle(MiuixTheme.INSTANCE.getColorScheme(composerStartRestartGroup, 0).m11031getOnBackground0d7_KjU(), TextUnitKt.getSp(16), FontWeight.INSTANCE.getBold(), (FontStyle) null, (FontSynthesis) null, (FontFamily) null, (String) null, 0L, (BaselineShift) null, (TextGeometricTransform) null, (LocaleList) null, 0L, (TextDecoration) null, (Shadow) null, (DrawStyle) null, 0, 0, 0L, (TextIndent) null, (PlatformTextStyle) null, (LineHeightStyle) null, 0, 0, (TextMotion) null, 16777208, (DefaultConstructorMarker) null), (Function1) null, 0, false, 0, 0, (ColorProducer) null, composerStartRestartGroup, 6, 504);
             Modifier modifierAlign = boxScopeInstance.align(Modifier.INSTANCE, Alignment.INSTANCE.getCenterStart());
             ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 693286680, "CC(Row)P(2,1,3)99@5018L58,100@5081L130:Row.kt#2w3rfo");
             MeasurePolicy measurePolicyRowMeasurePolicy = RowKt.rowMeasurePolicy(Arrangement.INSTANCE.getStart(), Alignment.INSTANCE.getTop(), composerStartRestartGroup, 0);
@@ -249,7 +269,8 @@ public final class ChargeGuardPageKt {
             Updater.m4473setimpl(composerM4465constructorimpl3, modifierMaterializeModifier3, ComposeUiNode.INSTANCE.getSetModifier());
             ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -407840262, "C101@5126L9:Row.kt#2w3rfo");
             RowScopeInstance rowScopeInstance = RowScopeInstance.INSTANCE;
-            ButtonKt.m10341ButtoneZJyerg(onBack, null, false, 0.0f, 0.0f, 0.0f, null, null, null, null, ComposableSingletons$ChargeGuardPageKt.INSTANCE.m8587getLambda1$main(), composerStartRestartGroup, i3 & 14, 6, 1022);
+            onBack = function0;
+            ButtonKt.m10353ButtoneZJyerg(onBack, null, false, 0.0f, 0.0f, 0.0f, null, null, null, null, ComposableSingletons$ChargeGuardPageKt.INSTANCE.m8587getLambda1$main(), composerStartRestartGroup, i3 & 14, 6, 1022);
             ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
             composerStartRestartGroup.endNode();
             ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
@@ -310,31 +331,31 @@ public final class ChargeGuardPageKt {
                     Intrinsics.checkNotNullParameter(SectionCard, "$this$SectionCard");
                     if ((i4 & 17) != 16 || !composer2.getSkipping()) {
                         if (ComposerKt.isTraceInProgress()) {
-                            ComposerKt.traceEventStart(-1205593989, i4, -1, "com.byd.lite.charge.ChargeGuardPage.<anonymous>.<anonymous>.<anonymous> (ChargeGuardPage.kt:247)");
+                            ComposerKt.traceEventStart(-1205593989, i4, -1, "com.byd.lite.charge.ChargeGuardPage.<anonymous>.<anonymous>.<anonymous> (ChargeGuardPage.kt:265)");
                         }
-                        ComponentsKt.m8612InfoRowfWhpE4E("功能", sharedPreferences.getBoolean("enabled", false) ? "已启用" : "未启用", null, 0L, null, false, composer2, 6, 60);
+                        ComponentsKt.m8624InfoRowfWhpE4E("功能", sharedPreferences.getBoolean("enabled", false) ? "已启用" : "未启用", null, 0L, null, false, composer2, 6, 60);
                         long j = sharedPreferences.getLong("seen_at", 0L);
-                        composer2.startReplaceGroup(2143755004);
+                        composer2.startReplaceGroup(2143800188);
                         if (j > 0) {
                             boolean z = sharedPreferences.getBoolean("charging", false);
-                            ComponentsKt.m8612InfoRowfWhpE4E("最近数据", ChargeGuardPageKt.fmt(j) + "  " + sharedPreferences.getInt("soc", -1) + "%  " + (z ? "充电中" : "未充电"), null, 0L, null, false, composer2, 6, 60);
+                            ComponentsKt.m8624InfoRowfWhpE4E("最近数据", ChargeGuardPageKt.fmt(j) + "  " + sharedPreferences.getInt("soc", -1) + "%  " + (z ? "充电中" : "未充电"), null, 0L, null, false, composer2, 6, 60);
                         }
                         composer2.endReplaceGroup();
                         long j2 = sharedPreferences.getLong("change_at", 0L);
-                        composer2.startReplaceGroup(2143766739);
+                        composer2.startReplaceGroup(2143811923);
                         if (j2 > 0) {
-                            ComponentsKt.m8612InfoRowfWhpE4E("计时起点", ChargeGuardPageKt.fmt(j2) + " · " + ((System.currentTimeMillis() - j2) / DurationKt.MILLIS_IN_MINUTE) + " 分钟未变化", null, 0L, null, false, composer2, 6, 60);
+                            ComponentsKt.m8624InfoRowfWhpE4E("计时起点", ChargeGuardPageKt.fmt(j2) + " · " + ((System.currentTimeMillis() - j2) / DurationKt.MILLIS_IN_MINUTE) + " 分钟未变化", null, 0L, null, false, composer2, 6, 60);
                         }
                         composer2.endReplaceGroup();
                         long j3 = sharedPreferences.getLong("next_at", 0L);
-                        composer2.startReplaceGroup(2143773987);
+                        composer2.startReplaceGroup(2143819171);
                         if (j3 > 0) {
-                            ComponentsKt.m8612InfoRowfWhpE4E("下次后台检查", ChargeGuardPageKt.fmt(j3), null, 0L, null, false, composer2, 6, 60);
+                            ComponentsKt.m8624InfoRowfWhpE4E("下次后台检查", ChargeGuardPageKt.fmt(j3), null, 0L, null, false, composer2, 6, 60);
                         }
                         composer2.endReplaceGroup();
                         long j4 = sharedPreferences.getLong("alert_at", 0L);
                         if (j4 > 0) {
-                            ComponentsKt.m8612InfoRowfWhpE4E("上次提醒", ChargeGuardPageKt.fmt(j4), null, 0L, null, false, composer2, 6, 60);
+                            ComponentsKt.m8624InfoRowfWhpE4E("上次提醒", ChargeGuardPageKt.fmt(j4), null, 0L, null, false, composer2, 6, 60);
                         }
                         if (ComposerKt.isTraceInProgress()) {
                             ComposerKt.traceEventEnd();
@@ -477,7 +498,7 @@ public final class ChargeGuardPageKt {
         }
         if ((i2 & 147) != 146 || !composerStartRestartGroup.getSkipping()) {
             if (ComposerKt.isTraceInProgress()) {
-                ComposerKt.traceEventStart(139526546, i2, -1, "com.byd.lite.charge.ToggleRow (ChargeGuardPage.kt:270)");
+                ComposerKt.traceEventStart(139526546, i2, -1, "com.byd.lite.charge.ToggleRow (ChargeGuardPage.kt:288)");
             }
             Modifier modifierM1050paddingVpY3zN4$default = PaddingKt.m1050paddingVpY3zN4$default(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), 0.0f, Dp.m8157constructorimpl(10.0f), 1, null);
             Arrangement.HorizontalOrVertical spaceBetween = Arrangement.INSTANCE.getSpaceBetween();
@@ -510,7 +531,7 @@ public final class ChargeGuardPageKt {
             Updater.m4473setimpl(composerM4465constructorimpl, modifierMaterializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
             ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -407840262, "C101@5126L9:Row.kt#2w3rfo");
             composer2 = composerStartRestartGroup;
-            TextKt.m10784TextNvy7gAk(str, PaddingKt.m1052paddingqDBjuR0$default(RowScope.weight$default(RowScopeInstance.INSTANCE, Modifier.INSTANCE, 1.0f, false, 2, null), 0.0f, 0.0f, Dp.m8157constructorimpl(12.0f), 0.0f, 11, null), 0L, null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, i2 & 14, 0, 262140);
+            TextKt.m10796TextNvy7gAk(str, PaddingKt.m1052paddingqDBjuR0$default(RowScope.weight$default(RowScopeInstance.INSTANCE, Modifier.INSTANCE, 1.0f, false, 2, null), 0.0f, 0.0f, Dp.m8157constructorimpl(12.0f), 0.0f, 11, null), 0L, null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer2, i2 & 14, 0, 262140);
             str2 = str;
             z2 = z;
             function2 = function1;

@@ -124,6 +124,7 @@
     <id name="tv_battery" />
     <id name="tv_car_name" />
     <id name="tv_range" />
+    <id name="tv_refresh_time" />
     <id name="tv_status" />
     <id name="view_tree_disjoint_parent" />
     <id name="view_tree_lifecycle_owner" />
@@ -131,5 +132,6 @@
     <id name="view_tree_on_back_pressed_dispatcher_owner" />
     <id name="view_tree_saved_state_registry_owner" />
     <id name="view_tree_view_model_store_owner" />
+    <id name="widget_root" />
     <id name="wrapped_composition_tag" />
 </resources>

@@ -12,7 +12,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/byd/lite/RemoteControlService;)V
-    .locals 0
+    .registers 2
 
     iput-object p1, p0, Lcom/byd/lite/RemoteControlService$1;->this$0:Lcom/byd/lite/RemoteControlService;
 
@@ -24,7 +24,7 @@
 
 # virtual methods
 .method public run()V
-    .locals 1
+    .registers 2
 
     iget-object v0, p0, Lcom/byd/lite/RemoteControlService$1;->this$0:Lcom/byd/lite/RemoteControlService;
 

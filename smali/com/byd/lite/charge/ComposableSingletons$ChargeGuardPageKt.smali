@@ -99,7 +99,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 3
+    .registers 3
 
     new-instance v0, Lcom/byd/lite/charge/ComposableSingletons$ChargeGuardPageKt;
 
@@ -107,7 +107,7 @@
 
     sput-object v0, Lcom/byd/lite/charge/ComposableSingletons$ChargeGuardPageKt;->INSTANCE:Lcom/byd/lite/charge/ComposableSingletons$ChargeGuardPageKt;
 
-    .line 97
+    .line 109
     sget-object v0, Lcom/byd/lite/charge/ComposableSingletons$ChargeGuardPageKt$lambda-1$1;->INSTANCE:Lcom/byd/lite/charge/ComposableSingletons$ChargeGuardPageKt$lambda-1$1;
 
     const v1, 0x6c02606c
@@ -124,7 +124,7 @@
 
     const v0, 0x6f919a2e
 
-    .line 172
+    .line 184
     sget-object v1, Lcom/byd/lite/charge/ComposableSingletons$ChargeGuardPageKt$lambda-2$1;->INSTANCE:Lcom/byd/lite/charge/ComposableSingletons$ChargeGuardPageKt$lambda-2$1;
 
     invoke-static {v0, v2, v1}, Landroidx/compose/runtime/internal/ComposableLambdaKt;->composableLambdaInstance(IZLjava/lang/Object;)Landroidx/compose/runtime/internal/ComposableLambda;
@@ -137,7 +137,7 @@
 
     const v0, -0x2188258c
 
-    .line 223
+    .line 235
     sget-object v1, Lcom/byd/lite/charge/ComposableSingletons$ChargeGuardPageKt$lambda-3$1;->INSTANCE:Lcom/byd/lite/charge/ComposableSingletons$ChargeGuardPageKt$lambda-3$1;
 
     invoke-static {v0, v2, v1}, Landroidx/compose/runtime/internal/ComposableLambdaKt;->composableLambdaInstance(IZLjava/lang/Object;)Landroidx/compose/runtime/internal/ComposableLambda;
@@ -150,7 +150,7 @@
 
     const v0, -0x26c66295
 
-    .line 229
+    .line 243
     sget-object v1, Lcom/byd/lite/charge/ComposableSingletons$ChargeGuardPageKt$lambda-4$1;->INSTANCE:Lcom/byd/lite/charge/ComposableSingletons$ChargeGuardPageKt$lambda-4$1;
 
     invoke-static {v0, v2, v1}, Landroidx/compose/runtime/internal/ComposableLambdaKt;->composableLambdaInstance(IZLjava/lang/Object;)Landroidx/compose/runtime/internal/ComposableLambda;
@@ -163,7 +163,7 @@
 
     const v0, -0xc10af14
 
-    .line 235
+    .line 251
     sget-object v1, Lcom/byd/lite/charge/ComposableSingletons$ChargeGuardPageKt$lambda-5$1;->INSTANCE:Lcom/byd/lite/charge/ComposableSingletons$ChargeGuardPageKt$lambda-5$1;
 
     invoke-static {v0, v2, v1}, Landroidx/compose/runtime/internal/ComposableLambdaKt;->composableLambdaInstance(IZLjava/lang/Object;)Landroidx/compose/runtime/internal/ComposableLambda;
@@ -176,7 +176,7 @@
 
     const v0, 0x36d5338a
 
-    .line 240
+    .line 258
     sget-object v1, Lcom/byd/lite/charge/ComposableSingletons$ChargeGuardPageKt$lambda-6$1;->INSTANCE:Lcom/byd/lite/charge/ComposableSingletons$ChargeGuardPageKt$lambda-6$1;
 
     invoke-static {v0, v2, v1}, Landroidx/compose/runtime/internal/ComposableLambdaKt;->composableLambdaInstance(IZLjava/lang/Object;)Landroidx/compose/runtime/internal/ComposableLambda;
@@ -191,7 +191,7 @@
 .end method
 
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -201,7 +201,7 @@
 
 # virtual methods
 .method public final getLambda-1$main()Lkotlin/jvm/functions/Function3;
-    .locals 0
+    .registers 1
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()",
@@ -220,7 +220,7 @@
 .end method
 
 .method public final getLambda-2$main()Lkotlin/jvm/functions/Function3;
-    .locals 0
+    .registers 1
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()",
@@ -239,7 +239,7 @@
 .end method
 
 .method public final getLambda-3$main()Lkotlin/jvm/functions/Function3;
-    .locals 0
+    .registers 1
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()",
@@ -258,7 +258,7 @@
 .end method
 
 .method public final getLambda-4$main()Lkotlin/jvm/functions/Function3;
-    .locals 0
+    .registers 1
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()",
@@ -277,7 +277,7 @@
 .end method
 
 .method public final getLambda-5$main()Lkotlin/jvm/functions/Function3;
-    .locals 0
+    .registers 1
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()",
@@ -296,7 +296,7 @@
 .end method
 
 .method public final getLambda-6$main()Lkotlin/jvm/functions/Function3;
-    .locals 0
+    .registers 1
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()",

@@ -45,7 +45,7 @@
 
 # direct methods
 .method constructor <init>(Landroidx/compose/runtime/MutableIntState;)V
-    .locals 0
+    .registers 2
 
     iput-object p1, p0, Lcom/byd/lite/charge/ChargeGuardPageKt$ChargeGuardPage$1$2$2$2$2$2;->$endMin$delegate:Landroidx/compose/runtime/MutableIntState;
 
@@ -57,9 +57,9 @@
 
 # virtual methods
 .method public bridge synthetic invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 0
+    .registers 4
 
-    .line 162
+    .line 174
     check-cast p1, Landroidx/compose/foundation/layout/RowScope;
 
     check-cast p2, Landroidx/compose/runtime/Composer;
@@ -78,7 +78,7 @@
 .end method
 
 .method public final invoke(Landroidx/compose/foundation/layout/RowScope;Landroidx/compose/runtime/Composer;I)V
-    .locals 29
+    .registers 33
 
     move/from16 v0, p3
 
@@ -92,47 +92,49 @@
 
     const/16 v2, 0x10
 
-    if-ne v1, v2, :cond_1
+    if-ne v1, v2, :cond_1a
 
-    .line 163
+    .line 175
     invoke-interface/range {p2 .. p2}, Landroidx/compose/runtime/Composer;->getSkipping()Z
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_16
 
-    goto :goto_0
+    goto :goto_1a
 
-    :cond_0
+    :cond_16
     invoke-interface/range {p2 .. p2}, Landroidx/compose/runtime/Composer;->skipToGroupEnd()V
 
     return-void
 
-    :cond_1
-    :goto_0
+    :cond_1a
+    :goto_1a
     invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_29
 
     const/4 v1, -0x1
 
-    const-string v2, "com.byd.lite.charge.ChargeGuardPage.<anonymous>.<anonymous>.<anonymous>.<anonymous>.<anonymous>.<anonymous> (ChargeGuardPage.kt:162)"
+    const-string v2, "com.byd.lite.charge.ChargeGuardPage.<anonymous>.<anonymous>.<anonymous>.<anonymous>.<anonymous>.<anonymous> (ChargeGuardPage.kt:174)"
 
     const v3, 0x54dbe6ad
 
     invoke-static {v3, v0, v1, v2}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
 
-    :cond_2
+    :cond_29
     move-object/from16 v0, p0
 
     iget-object v0, v0, Lcom/byd/lite/charge/ChargeGuardPageKt$ChargeGuardPage$1$2$2$2$2$2;->$endMin$delegate:Landroidx/compose/runtime/MutableIntState;
 
+    # invokes: Lcom/byd/lite/charge/ChargeGuardPageKt;->ChargeGuardPage$lambda$14(Landroidx/compose/runtime/MutableIntState;)I
     invoke-static {v0}, Lcom/byd/lite/charge/ChargeGuardPageKt;->access$ChargeGuardPage$lambda$14(Landroidx/compose/runtime/MutableIntState;)I
 
     move-result v0
 
+    # invokes: Lcom/byd/lite/charge/ChargeGuardPageKt;->hhmm(I)Ljava/lang/String;
     invoke-static {v0}, Lcom/byd/lite/charge/ChargeGuardPageKt;->access$hhmm(I)Ljava/lang/String;
 
     move-result-object v0
@@ -149,17 +151,21 @@
 
     move-result-object v3
 
-    const/16 v27, 0x0
+    const/16 v0, 0xd
 
-    const v28, 0x3fffe
+    invoke-static {v0}, Landroidx/compose/ui/unit/TextUnitKt;->getSp(I)J
+
+    move-result-wide v8
+
+    const/16 v27, 0xd80
+
+    const v28, 0x3cfee
 
     const/4 v4, 0x0
 
     const-wide/16 v5, 0x0
 
     const/4 v7, 0x0
-
-    const-wide/16 v8, 0x0
 
     const/4 v10, 0x0
 
@@ -175,7 +181,7 @@
 
     const-wide/16 v17, 0x0
 
-    const/16 v19, 0x0
+    const/16 v19, 0x1
 
     const/16 v20, 0x0
 
@@ -187,7 +193,7 @@
 
     const/16 v24, 0x0
 
-    const/16 v26, 0x0
+    const/16 v26, 0x6000
 
     move-object/from16 v25, p2
 
@@ -197,10 +203,10 @@
 
     move-result v0
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_78
 
     invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
 
-    :cond_3
+    :cond_78
     return-void
 .end method

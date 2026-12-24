@@ -1267,6 +1267,11 @@
 
     invoke-static/range {v1 .. v6}, Landroidx/compose/foundation/lazy/LazyListScope;->item$default(Landroidx/compose/foundation/lazy/LazyListScope;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function3;ILjava/lang/Object;)V
 
+    invoke-static {p7}, Lcom/byd/lite/range/RangeSettingsKt;->registerRangeSettings(Landroidx/compose/foundation/lazy/LazyListScope;)V
+
+    invoke-static {p7}, Lcom/byd/lite/charge/ChargeGuardEntryKt;->registerChargeGuardItem(Landroidx/compose/foundation/lazy/LazyListScope;)V
+
+
     .line 88
     sget-object p0, Lcom/byd/lite/ui/settings/ComposableSingletons$SettingsScreenKt;->INSTANCE:Lcom/byd/lite/ui/settings/ComposableSingletons$SettingsScreenKt;
 
@@ -1467,8 +1472,6 @@
 
     .line 306
     sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
-
-    invoke-static {p7}, Lcom/byd/lite/charge/ChargeGuardEntryKt;->registerChargeGuardItem(Landroidx/compose/foundation/lazy/LazyListScope;)V
 
     return-object p0
 .end method

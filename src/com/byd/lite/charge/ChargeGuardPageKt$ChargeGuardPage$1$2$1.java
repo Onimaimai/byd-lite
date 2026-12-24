@@ -41,10 +41,10 @@ final class ChargeGuardPageKt$ChargeGuardPage$1$2$1 implements Function3<ColumnS
             return;
         }
         if (ComposerKt.isTraceInProgress()) {
-            ComposerKt.traceEventStart(737700341, i, -1, "com.byd.lite.charge.ChargeGuardPage.<anonymous>.<anonymous>.<anonymous> (ChargeGuardPage.kt:110)");
+            ComposerKt.traceEventStart(737700341, i, -1, "com.byd.lite.charge.ChargeGuardPage.<anonymous>.<anonymous>.<anonymous> (ChargeGuardPage.kt:122)");
         }
         boolean zChargeGuardPage$lambda$2 = ChargeGuardPageKt.ChargeGuardPage$lambda$2(this.$enabled$delegate);
-        composer.startReplaceGroup(2143566654);
+        composer.startReplaceGroup(2143583998);
         boolean zChangedInstance = composer.changedInstance(this.$sp) | composer.changedInstance(this.$ctx);
         final SharedPreferences sharedPreferences = this.$sp;
         final Context context = this.$ctx;
@@ -62,7 +62,7 @@ final class ChargeGuardPageKt$ChargeGuardPage$1$2$1 implements Function3<ColumnS
         composer.endReplaceGroup();
         ChargeGuardPageKt.ToggleRow("电量长时间不涨时响铃提醒", zChargeGuardPage$lambda$2, (Function1) objRememberedValue, composer, 6);
         boolean zChargeGuardPage$lambda$5 = ChargeGuardPageKt.ChargeGuardPage$lambda$5(this.$alertNotCharging$delegate);
-        composer.startReplaceGroup(2143583907);
+        composer.startReplaceGroup(2143601251);
         boolean zChangedInstance2 = composer.changedInstance(this.$sp);
         final SharedPreferences sharedPreferences2 = this.$sp;
         final MutableState<Boolean> mutableState2 = this.$alertNotCharging$delegate;

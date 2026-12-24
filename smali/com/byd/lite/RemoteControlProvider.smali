@@ -5,7 +5,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     invoke-direct {p0}, Landroid/content/ContentProvider;-><init>()V
 
@@ -15,20 +15,20 @@
 
 # virtual methods
 .method public call(Ljava/lang/String;Ljava/lang/String;Landroid/os/Bundle;)Landroid/os/Bundle;
-    .locals 10
+    .registers 14
 
     :try_start_0
     invoke-virtual {p0}, Lcom/byd/lite/RemoteControlProvider;->getContext()Landroid/content/Context;
 
     move-result-object v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_ctx
 
     const/4 v1, 0x0
 
     return-object v1
 
-    :cond_0
+    :cond_ctx
     sget-object v2, Lcom/byd/lite/data/CarController;->INSTANCE:Lcom/byd/lite/data/CarController;
 
     invoke-virtual {v2, v0}, Lcom/byd/lite/data/CarController;->ensureInit(Landroid/content/Context;)V
@@ -39,13 +39,13 @@
 
     move-result-object v4
 
-    if-nez v4, :cond_1
+    if-nez v4, :cond_cmd
 
-    const-string/jumbo v1, "unknown command"
+    const-string v1, "unknown command"
 
-    goto :goto_0
+    goto :result
 
-    :cond_1
+    :cond_cmd
     new-instance v5, Lcom/byd/lite/RcContinuation;
 
     invoke-direct {v5}, Lcom/byd/lite/RcContinuation;-><init>()V
@@ -62,18 +62,18 @@
 
     move-result-object v9
 
-    if-ne v8, v9, :cond_2
+    if-ne v8, v9, :cond_res
 
     invoke-virtual {v5}, Lcom/byd/lite/RcContinuation;->await()Ljava/lang/Object;
 
     move-result-object v8
 
-    :cond_2
+    :cond_res
     invoke-static {v8}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v1
 
-    :goto_0
+    :result
     new-instance v0, Landroid/os/Bundle;
 
     invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
@@ -105,7 +105,7 @@
 .end method
 
 .method public delete(Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I
-    .locals 1
+    .registers 5
 
     const/4 v0, 0x0
 
@@ -113,23 +113,23 @@
 .end method
 
 .method public getType(Landroid/net/Uri;)Ljava/lang/String;
-    .locals 0
+    .registers 2
 
-    const/4 p0, 0x0
+    const/4 v0, 0x0
 
-    return-object p0
+    return-object v0
 .end method
 
 .method public insert(Landroid/net/Uri;Landroid/content/ContentValues;)Landroid/net/Uri;
-    .locals 0
+    .registers 3
 
-    const/4 p0, 0x0
+    const/4 v0, 0x0
 
-    return-object p0
+    return-object v0
 .end method
 
 .method public onCreate()Z
-    .locals 1
+    .registers 2
 
     const/4 v0, 0x1
 
@@ -137,15 +137,15 @@
 .end method
 
 .method public query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
-    .locals 0
+    .registers 6
 
-    const/4 p0, 0x0
+    const/4 v0, 0x0
 
-    return-object p0
+    return-object v0
 .end method
 
 .method public update(Landroid/net/Uri;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
-    .locals 1
+    .registers 6
 
     const/4 v0, 0x0
 

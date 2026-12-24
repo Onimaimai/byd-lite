@@ -1788,7 +1788,6 @@
 
     const/4 v5, 0x0
 
-    invoke-static/range {v4 .. v10}, Ltop/yukonga/miuix/kmp/basic/DividerKt;->HorizontalDivider-9IZ8Weo(Landroidx/compose/ui/Modifier;FJLandroidx/compose/runtime/Composer;II)V
 
     .line 83
     invoke-interface {v8}, Landroidx/compose/runtime/Composer;->endReplaceGroup()V

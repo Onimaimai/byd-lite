@@ -111,7 +111,7 @@ private fun VehicleHeader(state: com.byd.lite.data.VehicleState) {
         Spacer(Modifier.height(14.dp))
         Row(
             Modifier.fillMaxWidth(),
-            verticalArrangement = Alignment.Bottom,
+            verticalAlignment = Alignment.Bottom,
         ) {
             Column(Modifier.weight(1f)) {
                 BasicText(

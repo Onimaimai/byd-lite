@@ -166,12 +166,12 @@ fun ChargeGuardPage(onBack: () -> Unit) {
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Box(Modifier.weight(1f)) {
-                        KitButton(onClick = { openPicker(true) }, modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = 4.dp, vertical = 12.dp)) {
+                        KitButton(onClick = { openPicker(true) }, modifier = Modifier.fillMaxWidth(), insideMargin = PaddingValues(horizontal = 4.dp, vertical = 12.dp)) {
                             KitText("开始 " + hhmm(startMin), fontSize = 13.sp, maxLines = 1, softWrap = false)
                         }
                     }
                     Box(Modifier.weight(1f)) {
-                        KitButton(onClick = { openPicker(false) }, modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = 4.dp, vertical = 12.dp)) {
+                        KitButton(onClick = { openPicker(false) }, modifier = Modifier.fillMaxWidth(), insideMargin = PaddingValues(horizontal = 4.dp, vertical = 12.dp)) {
                             KitText("结束 " + hhmm(endMin), fontSize = 13.sp, maxLines = 1, softWrap = false)
                         }
                     }
@@ -181,7 +181,7 @@ fun ChargeGuardPage(onBack: () -> Unit) {
                             sp.edit().putBoolean("window_enabled", false).apply()
                             resetSession()
                             if (enabled) ChargeGuardReceiver.schedule(ctx)
-                        }, modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = 4.dp, vertical = 12.dp)) {
+                        }, modifier = Modifier.fillMaxWidth(), insideMargin = PaddingValues(horizontal = 4.dp, vertical = 12.dp)) {
                             KitText("全天", fontSize = 13.sp, maxLines = 1, softWrap = false)
                         }
                     }
@@ -232,7 +232,7 @@ fun ChargeGuardPage(onBack: () -> Unit) {
                         KitButton(onClick = {
                             ctx.sendBroadcast(Intent(ctx, ChargeGuardReceiver::class.java).setAction(ChargeGuard.ACTION_CHECK))
                             Toast.makeText(ctx, "已触发刷新", Toast.LENGTH_SHORT).show()
-                        }, modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = 6.dp, vertical = 12.dp)) {
+                        }, modifier = Modifier.fillMaxWidth(), insideMargin = PaddingValues(horizontal = 6.dp, vertical = 12.dp)) {
                             KitText("立即检查", fontSize = 14.sp, maxLines = 1, softWrap = false)
                         }
                     }
@@ -240,7 +240,7 @@ fun ChargeGuardPage(onBack: () -> Unit) {
                         KitButton(onClick = {
                             ChargeGuard.playRing(ctx)
                             ChargeGuard.postNotif(ctx, sp.getInt("soc", 0), 60 * 60_000L, true)
-                        }, modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = 6.dp, vertical = 12.dp)) {
+                        }, modifier = Modifier.fillMaxWidth(), insideMargin = PaddingValues(horizontal = 6.dp, vertical = 12.dp)) {
                             KitText("试听铃声", fontSize = 14.sp, maxLines = 1, softWrap = false)
                         }
                     }
@@ -248,7 +248,7 @@ fun ChargeGuardPage(onBack: () -> Unit) {
                         KitButton(onClick = {
                             ChargeGuard.stopRing(ctx)
                             ChargeGuard.cancelNotif(ctx)
-                        }, modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = 6.dp, vertical = 12.dp)) {
+                        }, modifier = Modifier.fillMaxWidth(), insideMargin = PaddingValues(horizontal = 6.dp, vertical = 12.dp)) {
                             KitText("停止铃声", fontSize = 14.sp, maxLines = 1, softWrap = false)
                         }
                     }

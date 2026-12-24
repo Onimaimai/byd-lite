@@ -1,8 +1,22 @@
 package com.byd.lite.ui.kit
 
+import androidx.compose.foundation.Indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.TextUnit
 import com.byd.lite.ui.theme.LocalUiStyle
 import com.byd.lite.ui.theme.UiStyle
 import io.github.suqi8.coui.kmp.basic.Button as CouiButton
@@ -15,10 +29,36 @@ import top.yukonga.miuix.kmp.basic.Switch as MiuixSwitch
 import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 /**
- * 双风格组件层：同名 API 分发到 Miuix 或 COUI 的官方组件。
- * 页面代码统一 import 本包，保证"设置里切换风格"即刻生效。
+ * 双风格组件层：签名与 Miuix 官方 API 对齐，内部分发到 Miuix 或 COUI。
  */
 
+@Composable
+fun KitButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    insideMargin: PaddingValues? = null,
+    content: @Composable RowScope.() -> Unit,
+) {
+    when (LocalUiStyle.current) {
+        UiStyle.Miuix -> MiuixButton(
+            onClick = onClick,
+            modifier = modifier,
+            enabled = enabled,
+            insideMargin = insideMargin ?: PaddingValues(),
+            content = content,
+        )
+        UiStyle.Coui -> CouiButton(
+            onClick = onClick,
+            modifier = modifier,
+            enabled = enabled,
+            insideMargin = insideMargin ?: PaddingValues(),
+            content = content,
+        )
+    }
+}
+
+/** 便捷重载：纯文字按钮。 */
 @Composable
 fun KitButton(
     text: String,
@@ -26,18 +66,53 @@ fun KitButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
+    KitButton(
+        onClick = onClick,
+        modifier = modifier,
+        enabled = enabled,
+    ) {
+        KitText(text = text)
+    }
+}
+
+@Composable
+fun KitText(
+    text: String,
+    modifier: Modifier = Modifier,
+    color: Color = Color.Unspecified,
+    fontSize: TextUnit = TextUnit.Unspecified,
+    fontStyle: FontStyle? = null,
+    fontWeight: FontWeight? = null,
+    fontFamily: FontFamily? = null,
+    textAlign: TextAlign? = null,
+    maxLines: Int = Int.MAX_VALUE,
+    softWrap: Boolean = true,
+    style: TextStyle? = null,
+) {
     when (LocalUiStyle.current) {
-        UiStyle.Miuix -> MiuixButton(
+        UiStyle.Miuix -> MiuixText(
             text = text,
-            onClick = onClick,
             modifier = modifier,
-            enabled = enabled,
+            color = color,
+            fontSize = fontSize,
+            fontStyle = fontStyle,
+            fontWeight = fontWeight,
+            fontFamily = fontFamily,
+            textAlign = textAlign,
+            maxLines = maxLines,
+            softWrap = softWrap,
         )
-        UiStyle.Coui -> CouiButton(
+        UiStyle.Coui -> CouiText(
             text = text,
-            onClick = onClick,
             modifier = modifier,
-            enabled = enabled,
+            color = color,
+            fontSize = fontSize,
+            fontStyle = fontStyle,
+            fontWeight = fontWeight,
+            fontFamily = fontFamily,
+            textAlign = textAlign,
+            maxLines = maxLines,
+            softWrap = softWrap,
         )
     }
 }
@@ -45,19 +120,22 @@ fun KitButton(
 @Composable
 fun KitSwitch(
     checked: Boolean,
-    onCheckedChange: ((Boolean) -> Unit)?,
+    onCheckedChange: ((Boolean) -> Unit)? = null,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
 ) {
     when (LocalUiStyle.current) {
         UiStyle.Miuix -> MiuixSwitch(
             checked = checked,
             onCheckedChange = onCheckedChange,
             modifier = modifier,
+            enabled = enabled,
         )
         UiStyle.Coui -> CouiSwitch(
             checked = checked,
             onCheckedChange = onCheckedChange,
             modifier = modifier,
+            enabled = enabled,
         )
     }
 }
@@ -67,46 +145,29 @@ fun KitSlider(
     value: Float,
     onValueChange: (Float) -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     valueRange: ClosedFloatingPointRange<Float> = 0f..1f,
+    steps: Int = 0,
+    onValueChangeFinished: (() -> Unit)? = null,
 ) {
     when (LocalUiStyle.current) {
         UiStyle.Miuix -> MiuixSlider(
             value = value,
             onValueChange = onValueChange,
             modifier = modifier,
+            enabled = enabled,
             valueRange = valueRange,
+            steps = steps,
+            onValueChangeFinished = onValueChangeFinished,
         )
         UiStyle.Coui -> CouiSlider(
             value = value,
             onValueChange = onValueChange,
             modifier = modifier,
+            enabled = enabled,
             valueRange = valueRange,
-        )
-    }
-}
-
-@Composable
-fun KitText(
-    text: String,
-    modifier: Modifier = Modifier,
-    color: androidx.compose.ui.graphics.Color? = null,
-    fontSize: androidx.compose.ui.unit.TextUnit = androidx.compose.ui.unit.TextUnit.Unspecified,
-    fontWeight: androidx.compose.ui.text.font.FontWeight? = null,
-) {
-    when (LocalUiStyle.current) {
-        UiStyle.Miuix -> MiuixText(
-            text = text,
-            modifier = modifier,
-            color = color ?: androidx.compose.ui.graphics.Color.Unspecified,
-            fontSize = fontSize,
-            fontWeight = fontWeight,
-        )
-        UiStyle.Coui -> CouiText(
-            text = text,
-            modifier = modifier,
-            color = color ?: androidx.compose.ui.graphics.Color.Unspecified,
-            fontSize = fontSize,
-            fontWeight = fontWeight,
+            steps = steps,
+            onValueChangeFinished = onValueChangeFinished,
         )
     }
 }

@@ -471,7 +471,7 @@ fun SchedulePage() {
                 )
             },
             modifier = Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = 4.dp, vertical = 12.dp)
+            insideMargin = PaddingValues(horizontal = 4.dp, vertical = 12.dp)
         ) { KitText("＋ 新建预约", fontSize = 15.sp, maxLines = 1, softWrap = false) }
 
         // -------- 远程开空调默认参数（入口） --------
@@ -694,7 +694,7 @@ private fun EditView(
         KitButton(
             onClick = onSave,
             modifier = Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = 4.dp, vertical = 14.dp)
+            insideMargin = PaddingValues(horizontal = 4.dp, vertical = 14.dp)
         ) { KitText("保存", fontSize = 16.sp, maxLines = 1, softWrap = false) }
 
         Box(

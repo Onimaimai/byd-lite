@@ -54,7 +54,7 @@ fun HomeScreen(onOpenSchedule: () -> Unit = {}) {
     val scope = rememberCoroutineScope()
     val state by CarController.state.collectAsState()
     val busy by CarController.busy.collectAsState()
-    val capabilities = remember { CarController.capabilities }
+    val capabilities = remember { CarController.getCapabilities() }
     var refreshing by remember { mutableStateOf(false) }
 
     KitPullToRefresh(
@@ -128,12 +128,13 @@ private fun VehicleHeader(state: com.byd.lite.data.VehicleState) {
                 horizontalAlignment = Alignment.End,
             ) {
                 val rangeText = remember(state.rangeKm, state.vin) {
-                    RangeDisplay.homeText(state.rangeKm.toString(), state.vin)
+                    RangeDisplay.homeText(state.rangeKm, state.vin)
                 }
                 HeaderRangeMetric(
                     icon = R.drawable.ic_st_gauge,
                     text = rangeText,
-                    tint = colors.onBackground,
+                    flag = true,
+                    tint = null,
                 )
                 Spacer(Modifier.height(4.dp))
                 if (state.charging && state.chargePowerKw > 0) {

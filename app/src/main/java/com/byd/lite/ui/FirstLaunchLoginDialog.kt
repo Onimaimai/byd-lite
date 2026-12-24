@@ -17,7 +17,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -58,16 +57,14 @@ fun FirstLaunchLoginDialog(onDismiss: () -> Unit) {
             KitTextField(
                 value = config.username,
                 onValueChange = { config = config.copy(username = it) },
-                placeholder = "账号（手机号）",
-                singleLine = true,
+                label = "账号（手机号）",
             )
             Spacer(Modifier.height(10.dp))
             KitTextField(
                 value = config.password,
                 onValueChange = { config = config.copy(password = it) },
-                placeholder = "密码",
-                singleLine = true,
-                visualTransformation = { PasswordVisualTransformation() },
+                label = "密码",
+                password = true,
             )
             Spacer(Modifier.height(16.dp))
             Row(Modifier.fillMaxWidth()) {

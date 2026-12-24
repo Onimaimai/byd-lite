@@ -6,6 +6,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.ui.platform.LocalContext
 import io.github.suqi8.coui.kmp.theme.COUITheme
 import top.yukonga.miuix.kmp.theme.MiuixTheme
@@ -30,6 +31,12 @@ val LocalAppColors = staticCompositionLocalOf<AppColors> {
 
 val LocalUiStyle = staticCompositionLocalOf<UiStyle> { UiStyle.Miuix }
 
+// COUI 的 Colors 不含 onBackground 文字色字段，用 ColorOS 标准文字色近似
+private val COUI_TEXT_LIGHT = androidx.compose.ui.graphics.Color(0xFF1A1A1A)
+private val COUI_TEXT_DARK = androidx.compose.ui.graphics.Color(0xFFF2F2F2)
+private val COUI_TEXT_LIGHT_VARIANT = androidx.compose.ui.graphics.Color(0xFF8C93B0)
+private val COUI_TEXT_DARK_VARIANT = androidx.compose.ui.graphics.Color(0x99FFFFFF)
+
 /** 便捷访问：风格化颜色。 */
 object AppColorsBridge
 
@@ -46,6 +53,7 @@ fun AppTheme(
     when (style) {
         UiStyle.Miuix -> MiuixTheme {
             val cs = MiuixTheme.colorScheme
+            val dark = isSystemInDarkTheme()
             CompositionLocalProvider(
                 LocalAppColors provides AppColors(
                     background = cs.background,
@@ -54,22 +62,23 @@ fun AppTheme(
                     primary = cs.primary,
                     secondary = cs.secondary,
                     surface = cs.surface,
-                    isDark = cs.isDark,
+                    isDark = dark,
                 ),
                 LocalUiStyle provides style,
             ) { content() }
         }
         UiStyle.Coui -> COUITheme {
             val cs = COUITheme.colorScheme
+            val dark = isSystemInDarkTheme()
             CompositionLocalProvider(
                 LocalAppColors provides AppColors(
                     background = cs.background,
-                    onBackground = cs.onBackground,
-                    onBackgroundVariant = cs.onBackgroundVariant,
+                    onBackground = if (dark) COUI_TEXT_DARK else COUI_TEXT_LIGHT,
+                    onBackgroundVariant = if (dark) COUI_TEXT_DARK_VARIANT else COUI_TEXT_LIGHT_VARIANT,
                     primary = cs.primary,
                     secondary = cs.secondary,
                     surface = cs.surface,
-                    isDark = cs.isDark,
+                    isDark = dark,
                 ),
                 LocalUiStyle provides style,
             ) { content() }

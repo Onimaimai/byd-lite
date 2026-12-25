@@ -84,7 +84,6 @@ fun AppRoot(open: String? = null) {
                 Modifier
                     .fillMaxSize()
                     .statusBarsPadding()
-                    .padding(bottom = 100.dp)
             ) {
                 when (page) {
                     0 -> HomeScreen()

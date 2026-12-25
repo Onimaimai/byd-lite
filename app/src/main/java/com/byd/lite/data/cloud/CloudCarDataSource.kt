@@ -174,17 +174,30 @@ class CloudCarDataSource(
         }
         try {
             val vin = ensureVehicle(cfg)
-            val controlParams = params ?: controlParamsFor(command, context)
+            // AC_ON 改走车端预约通道（BOOKINGAIR）：云端"立即开空调"必然覆盖车端设置（24度开AC），
+            // 车端 TBOX 按预约时刻自己执行，保留车端记忆（如"除雾模式关闭AC"）。
+            val isAcOn = command == ControlCommand.AC_ON
+            val commandType = if (isAcOn) "BOOKINGAIR" else command.type
+            val controlParams = if (isAcOn) {
+                val base = params ?: controlParamsFor(command, context)
+                val booking = JSONObject()
+                base?.keys()?.forEach { k -> booking.put(k, base.get(k)) }
+                booking.put("bookingTime", System.currentTimeMillis() + 60_000L)
+                booking.put("remoteMode", 4)
+                booking
+            } else {
+                params ?: controlParamsFor(command, context)
+            }
             val c = client(cfg)
             val s = ensureSession()
             val res = c.control(
                 session = s,
                 vin = vin,
-                commandType = command.type,
+                commandType = commandType,
                 params = controlParams,
                 idType = idType,
             )
-            Log.w("BYDLite", "control ${command.type} -> $res")
+            Log.w("BYDLite", "control $commandType -> $res")
             return if (res.optString("code") == "0") {
                 ControlResult.Success(command.label + " 已完成")
             } else {

@@ -341,6 +341,7 @@ private fun QuickControlCard(
                     rowItems.forEach { (command, label) ->
                         KitButton(
                             onClick = { doSend(command) },
+                            enabled = !busy,
                             modifier = Modifier.weight(1f),
                         ) {
                             KitText(text = label, maxLines = 1)

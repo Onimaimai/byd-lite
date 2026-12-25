@@ -423,9 +423,9 @@ private fun toVehicleState(map: Map<String, Any?>, old: VehicleState): VehicleSt
         tireRl = tireRl,
         tireRr = tireRr,
         odometerKm = intOr(map, "totalMileage", old.odometerKm),
-        // 车端自维护的最近 50km 平均电耗：每次上报即最新值，直接采用；缺失/无效显示 —
+        // 车端自维护的最近 50km 平均电耗：本次有效则更新，缺失/无效时用缓存值兜底（仅在成功刷新时更新）
         avgConsumptionKwh = (map["energyConsumption"]?.toString()?.toDoubleOrNull())
-            ?.takeIf { it.isFinite() && it >= 1.0 && it <= 100.0 },
+            ?.takeIf { it.isFinite() && it >= 1.0 && it <= 100.0 } ?: old.avgConsumptionKwh,
         location = location,
         lat = latRaw?.toDoubleOrNull() ?: old.lat,
         lon = lonRaw?.toDoubleOrNull() ?: old.lon,

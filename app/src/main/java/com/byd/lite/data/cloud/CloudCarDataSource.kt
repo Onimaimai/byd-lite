@@ -269,16 +269,21 @@ private fun span(min: Int): Int = when {
     else -> 5
 }
 
-private fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int): JSONObject {
-    // v1.x（重构前）指令逻辑：6 参数
+private fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int, overrides: Map<String, String> = emptyMap()): JSONObject {
+    // v1.x（重构前）指令逻辑：6 参数 + 用户自定义覆盖
     val t = tempC.coerceIn(16, 32)
-    return JSONObject()
+    val p = JSONObject()
         .put("mainSettingTemp", (t - 16).coerceIn(1, 17))
         .put("cycleMode", cycleMode)
         .put("remoteMode", 4)
         .put("copilotSettingTemp", 0)
         .put("timeSpan", span(durationMin))
         .put("ventilateStatus", 2)
+    overrides.forEach { (k, v) ->
+        val i = v.trim().toIntOrNull()
+        if (i != null) p.put(k, i) else p.put(k, v.trim())
+    }
+    return p
 }
 
 private fun flatten(json: JSONObject): HashMap<String, Any?> {

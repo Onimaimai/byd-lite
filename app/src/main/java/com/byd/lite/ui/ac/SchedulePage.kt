@@ -372,7 +372,7 @@ fun SchedulePage() {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Column(Modifier.fillMaxWidth()) {
-            Label("空调预约", LocalAppColors.current.onBackground, 22, true)
+            Label("指令预约", LocalAppColors.current.onBackground, 22, true)
             Spacer(Modifier.height(4.dp))
             Label(
                 if (items.isEmpty()) "还没有预约，点下方按钮新建"

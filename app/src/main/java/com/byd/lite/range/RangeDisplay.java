@@ -52,7 +52,25 @@ public final class RangeDisplay {
     /** Recent-50km average consumption (kWh/100km) from the same cloud status response. */
     public static void consumption(String vin, long t, double avg) {
         if (app == null || !vinOk(vin) || t<=0 || !Double.isFinite(avg) || avg<1 || avg>100) return;
-        data().edit().putLong(vin+"_avg",Double.doubleToRawLongBits(avg)).putLong(vin+"_avg_t",t).apply();
+        // 滚动平均：车端“最近50km”本身是滑动窗口，单次值受短期工况（暖风高峰/拥堵）影响波动大。
+        // 取最近 5 次上报的均值作为 avg，平滑尖峰；容量推导（avg*sKm/sDrop）也随之更稳。
+        SharedPreferences p=data();
+        String hist=p.getString(vin+"_avg_hist","");
+        java.util.List<Double> samples=new java.util.ArrayList<Double>();
+        if (hist!=null && !hist.isEmpty()) {
+            for (String s : hist.split(",")) {
+                try { double v=Double.parseDouble(s); if (v>=1 && v<=100) samples.add(v); } catch (Exception ignored) {}
+            }
+        }
+        samples.add(avg);
+        while (samples.size()>5) samples.remove(0);
+        double sum=0; for (double v : samples) sum+=v;
+        double smooth=sum/samples.size();
+        StringBuilder sb=new StringBuilder();
+        for (double v : samples) { if (sb.length()>0) sb.append(','); sb.append(v); }
+        data().edit().putLong(vin+"_avg",Double.doubleToRawLongBits(smooth))
+            .putLong(vin+"_avg_t",t)
+            .putString(vin+"_avg_hist",sb.toString()).apply();
         recompute(vin);
     }
     public static double avgFor(String vin) {

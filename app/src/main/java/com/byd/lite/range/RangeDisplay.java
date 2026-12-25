@@ -31,7 +31,17 @@ public final class RangeDisplay {
         if (app == null) init(context);
         if (!vinOk(vin) || start<=0 || end<=start || end>System.currentTimeMillis() || !Double.isFinite(km) || km<1) return;
         SharedPreferences p=data();
-        if (end < p.getLong(vin+"_trip_end",0)) return;
+        long prevEnd=p.getLong(vin+"_trip_end",0);
+        if (end < prevEnd) return;
+        long chargeT=p.getLong(vin+"_charge_t",0);
+        if (chargeT>0 && start>=chargeT && prevEnd>0) {
+            // 充电后的第一段新行程：切换到充电后的学习，清掉充电前的效率/容量累积
+            p.edit()
+                .remove(vin+"_cal_km").remove(vin+"_cal_drop").remove(vin+"_capacity")
+                .remove(vin+"_result_end").remove(vin+"_full")
+                .remove(vin+"_remaining").remove(vin+"_remaining_obs").remove(vin+"_remaining_avg_t")
+                .apply();
+        }
         p.edit().putLong(vin+"_trip_start",start).putLong(vin+"_trip_end",end).putLong(vin+"_km",Double.doubleToRawLongBits(km)).apply();
         recompute(vin);
     }
@@ -49,7 +59,7 @@ public final class RangeDisplay {
             // 行程被删除：连同学习累积一起清（无法从累积中拆分该行程的贡献）
             p.edit().remove(vin+"_trip_start").remove(vin+"_trip_end").remove(vin+"_km")
                 .remove(vin+"_cal_km").remove(vin+"_cal_drop").remove(vin+"_capacity")
-                .remove(vin+"_result_end").remove(vin+"_full").apply();
+                .remove(vin+"_result_end").remove(vin+"_full").remove(vin+"_charge_t").apply();
         }
     }
 
@@ -77,7 +87,7 @@ public final class RangeDisplay {
             .remove(vin+"_cal_km").remove(vin+"_cal_drop").remove(vin+"_capacity")
             .remove(vin+"_avg").remove(vin+"_avg_t")
             .remove(vin+"_remaining").remove(vin+"_remaining_obs").remove(vin+"_remaining_avg_t")
-            .remove(vin+"_result_end").remove(vin+"_full").apply();
+            .remove(vin+"_result_end").remove(vin+"_full").remove(vin+"_charge_t").apply();
         refreshWidgets();
     }
 
@@ -100,19 +110,13 @@ public final class RangeDisplay {
 
     private static String round1(double v) { return String.format(java.util.Locale.US, "%.1f", v); }
     /**
-     * 充电事件：充电后动态续航只通过充电后的行程计算——
-     * 清空行程记录与容量/效率累积（含 _trip_*），让估算回落并从充电后的新行程重新学习。
-     * 手动容量（_cap_manual）与观察状态（_soc/_obs/_avg）保留。
+     * 充电事件：只记录充电节点时间，不清数据——充电后若暂无新行程，
+     * 沿用充电前的行程数据继续计算；充电后的第一段新行程到来时（trip()）才切换重学。
+     * 无法获取充电节点（App 未运行期间充电）时同样沿用最后一段行程数据。
      */
     public static void chargeEvent(String vin, long t) {
         if (app == null || !vinOk(vin) || t <= 0) return;
-        data().edit()
-            .remove(vin+"_trip_start").remove(vin+"_trip_end").remove(vin+"_km")
-            .remove(vin+"_cal_km").remove(vin+"_cal_drop").remove(vin+"_capacity")
-            .remove(vin+"_result_end").remove(vin+"_full")
-            .remove(vin+"_remaining").remove(vin+"_remaining_obs").remove(vin+"_remaining_avg_t")
-            .apply();
-        refreshWidgets();
+        data().edit().putLong(vin+"_charge_t", t).apply();
     }
 
     /** Recent-50km average consumption (kWh/100km) from the same cloud status response. */

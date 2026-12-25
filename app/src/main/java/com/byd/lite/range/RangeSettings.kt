@@ -28,7 +28,7 @@ import com.byd.lite.ui.kit.KitSwitch
 
 private const val RANGE_PREFS = "byd_range_estimate"
 private const val RANGE_KEY = "use_estimated_range"
-private const val RANGE_NOTE = "按当前电量 × 估算容量 ÷ 最近50km平均电耗实时估算，不可用时显示原车续航。"
+private const val RANGE_NOTE = "按当前电量 × 电池容量 ÷ 最近50km平均电耗实时估算，不可用时显示原车续航。"
 
 /** 与设置页其它开关（如「使用云端通道」）同样的 SectionCard + 右侧 Switch 卡片样式。 */
 @Composable
@@ -75,6 +75,70 @@ private fun RangeSwitchCard() {
     }
 }
 
+
+/** 当前车辆 VIN（云端配置）。 */
+private fun currentVin(ctx: Context): String {
+    return try {
+        val prefs = ctx.getSharedPreferences("byd_lite_cloud", Context.MODE_PRIVATE)
+        prefs.getString("vin", "") ?: ""
+    } catch (_: Exception) { "" }
+}
+
+/** 动态续航学习参数：显示 + 手动容量 + 重置。 */
+@Composable
+private fun RangeLearningCard() {
+    val ctx = LocalContext.current
+    val vin = remember { currentVin(ctx) }
+    if (vin.isBlank()) return
+    var summary by remember { mutableStateOf(com.byd.lite.range.RangeDisplay.learningSummary(vin)) }
+    var manual by remember { mutableStateOf(com.byd.lite.range.RangeDisplay.manualCapacity(vin)) }
+    var input by remember(manual) { mutableStateOf(if (manual > 0) java.text.DecimalFormat("#.#").format(manual) else "") }
+    val fieldState = androidx.compose.runtime.remember { top.yukonga.miuix.kmp.textfield.rememberTextFieldState(input) }
+    SectionCard {
+        CardTitle("续航学习数据")
+        BasicText(
+            if (summary.isBlank()) "暂无学习数据（行驶几段后会自动累积）" else summary,
+            modifier = Modifier.padding(top = 4.dp, end = 12.dp),
+            style = TextStyle(color = LocalAppColors.current.onBackgroundVariant, fontSize = 12.sp, lineHeight = 16.sp)
+        )
+        com.byd.lite.ui.kit.KitTextField(
+            state = fieldState,
+            label = "电池容量 kWh（手动校准，留空自学习）",
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+        )
+        androidx.compose.foundation.layout.Row(
+            modifier = Modifier.padding(top = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            com.byd.lite.ui.kit.KitButton(
+                text = "保存容量",
+                modifier = Modifier.weight(1f),
+                onClick = {
+                    val v = fieldState.text.toString().trim().toDoubleOrNull()
+                    com.byd.lite.range.RangeDisplay.setManualCapacity(vin, v ?: 0.0)
+                    manual = com.byd.lite.range.RangeDisplay.manualCapacity(vin)
+                    summary = com.byd.lite.range.RangeDisplay.learningSummary(vin)
+                },
+            )
+            com.byd.lite.ui.kit.KitButton(
+                text = "重置学习数据",
+                modifier = Modifier.weight(1f),
+                onClick = {
+                    com.byd.lite.range.RangeDisplay.resetLearning(vin)
+                    manual = com.byd.lite.range.RangeDisplay.manualCapacity(vin)
+                    summary = com.byd.lite.range.RangeDisplay.learningSummary(vin)
+                },
+            )
+        }
+        BasicText(
+            "估算 = 电量 × 电池容量 ÷ 最近50km电耗。重置会清除行程样本与容量/电耗累积（删除云端异常行程后建议使用）。",
+            modifier = Modifier.padding(top = 6.dp, end = 12.dp),
+            style = TextStyle(color = LocalAppColors.current.onBackgroundVariant, fontSize = 11.sp, lineHeight = 14.sp)
+        )
+    }
+}
+
 fun registerRangeSettings(scope: LazyListScope) {
     scope.item(key = "range_display_settings") { RangeSwitchCard() }
+    scope.item(key = "range_learning_settings") { RangeLearningCard() }
 }

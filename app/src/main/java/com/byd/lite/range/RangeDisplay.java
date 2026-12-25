@@ -46,9 +46,59 @@ public final class RangeDisplay {
         SharedPreferences p = data();
         long stored = p.getLong(vin+"_trip_end", 0);
         if (stored > latestEnd) {
-            p.edit().remove(vin+"_trip_start").remove(vin+"_trip_end").remove(vin+"_km").apply();
+            // 行程被删除：连同学习累积一起清（无法从累积中拆分该行程的贡献）
+            p.edit().remove(vin+"_trip_start").remove(vin+"_trip_end").remove(vin+"_km")
+                .remove(vin+"_cal_km").remove(vin+"_cal_drop").remove(vin+"_capacity")
+                .remove(vin+"_result_end").remove(vin+"_full").apply();
         }
     }
+
+    /** 手动指定电池容量（kWh，5-200）；0 表示恢复自学习。 */
+    public static void setManualCapacity(String vin, double kwh) {
+        if (app == null || !vinOk(vin)) return;
+        SharedPreferences.Editor e = data().edit();
+        if (kwh >= 5 && kwh <= 200) e.putLong(vin+"_cap_manual", Double.doubleToRawLongBits(kwh));
+        else e.remove(vin+"_cap_manual");
+        e.apply();
+        recompute(vin);
+    }
+
+    public static double manualCapacity(String vin) {
+        if (app == null || !vinOk(vin)) return 0;
+        double v = Double.longBitsToDouble(data().getLong(vin+"_cap_manual", 0));
+        return v >= 5 && v <= 200 ? v : 0;
+    }
+
+    /** 重置学习数据（行程/容量/电耗累积全部清除，从零重新学习）。 */
+    public static void resetLearning(String vin) {
+        if (app == null || !vinOk(vin)) return;
+        data().edit()
+            .remove(vin+"_trip_start").remove(vin+"_trip_end").remove(vin+"_km")
+            .remove(vin+"_cal_km").remove(vin+"_cal_drop").remove(vin+"_capacity")
+            .remove(vin+"_avg").remove(vin+"_avg_t")
+            .remove(vin+"_remaining").remove(vin+"_remaining_obs").remove(vin+"_remaining_avg_t")
+            .remove(vin+"_result_end").remove(vin+"_full").apply();
+        refreshWidgets();
+    }
+
+    /** 学习数据诊断（设置页展示用）。 */
+    public static String learningSummary(String vin) {
+        if (app == null || !vinOk(vin)) return "";
+        SharedPreferences p = data();
+        double cap = Double.longBitsToDouble(p.getLong(vin+"_capacity", 0));
+        double avg = Double.longBitsToDouble(p.getLong(vin+"_avg", 0));
+        double sKm = Double.longBitsToDouble(p.getLong(vin+"_cal_km", 0));
+        double sDrop = Double.longBitsToDouble(p.getLong(vin+"_cal_drop", 0));
+        StringBuilder sb = new StringBuilder();
+        double manual = manualCapacity(vin);
+        if (manual > 0) sb.append("容量（手动）: ").append(round1(manual)).append(" kWh\n");
+        else if (cap >= 5 && cap <= 200) sb.append("容量（学习）: ").append(round1(cap)).append(" kWh\n");
+        if (avg >= 1 && avg <= 100) sb.append("车端电耗: ").append(round1(avg)).append(" kWh/100km\n");
+        if (sKm > 0) sb.append("样本: ").append(round1(sKm)).append(" km / ").append(round1(sDrop)).append("%");
+        return sb.toString().trim();
+    }
+
+    private static String round1(double v) { return String.format(java.util.Locale.US, "%.1f", v); }
     /** Recent-50km average consumption (kWh/100km) from the same cloud status response. */
     public static void consumption(String vin, long t, double avg) {
         if (app == null || !vinOk(vin) || t<=0 || !Double.isFinite(avg) || avg<1 || avg>100) return;
@@ -104,6 +154,8 @@ public final class RangeDisplay {
             long prevEnd=p.getLong(vin+"_result_end",0);
             double cap=Double.longBitsToDouble(p.getLong(vin+"_capacity",0));
             boolean capValid=cap>=5 && cap<=200;
+            double manual=manualCapacity(vin);
+            if (manual>0) { cap=manual; capValid=true; }
             double full=-1;
             if (r!=null && Double.isFinite(r.fullRangeKm) && r.fullRangeKm>=1 && r.fullRangeKm<=3000) {
                 e.putLong(vin+"_result_end",end);

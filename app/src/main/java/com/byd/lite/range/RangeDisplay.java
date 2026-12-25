@@ -94,7 +94,12 @@ public final class RangeDisplay {
         double manual = manualCapacity(vin);
         if (manual > 0) sb.append("容量（手动）: ").append(round1(manual)).append(" kWh\n");
         else if (cap >= 5 && cap <= 200) sb.append("容量（学习）: ").append(round1(cap)).append(" kWh\n");
-        if (avg >= 1 && avg <= 100) sb.append("车端电耗: ").append(round1(avg)).append(" kWh/100km\n");
+        if (avg >= 1 && avg <= 100) {
+            double avgLong=Double.longBitsToDouble(p.getLong(vin+"_avg_long",0));
+            sb.append("车端电耗: ").append(round1(avg)).append(" kWh/100km");
+            if (avgLong >= 1 && avgLong <= 100) sb.append("（长期 ").append(round1(avgLong)).append("）");
+            sb.append("\n");
+        }
         if (sKm > 0) sb.append("样本: ").append(round1(sKm)).append(" km / ").append(round1(sDrop)).append("%");
         return sb.toString().trim();
     }
@@ -148,8 +153,12 @@ public final class RangeDisplay {
         double smooth=sum/samples.size();
         StringBuilder sb=new StringBuilder();
         for (double v : samples) { if (sb.length()>0) sb.append(','); sb.append(v); }
+        // 长期电耗（慢速平滑，用于容量推导锚定）：冬夏短期工况尖峰不虚增容量
+        double prevLong=Double.longBitsToDouble(data().getLong(vin+"_avg_long",0));
+        double longAvg=(!Double.isFinite(prevLong)||prevLong<1||prevLong>100)?smooth:(prevLong*0.95+smooth*0.05);
         data().edit().putLong(vin+"_avg",Double.doubleToRawLongBits(smooth))
             .putLong(vin+"_avg_t",t)
+            .putLong(vin+"_avg_long",Double.doubleToRawLongBits(longAvg))
             .putString(vin+"_avg_hist",sb.toString()).apply();
         recompute(vin);
     }
@@ -198,10 +207,14 @@ public final class RangeDisplay {
                 // 数学上车端电耗被消去，容量随电耗同步重推不会让估算漂移。
                 double sKm=Double.longBitsToDouble(p.getLong(vin+"_cal_km",0));
                 double sDrop=Double.longBitsToDouble(p.getLong(vin+"_cal_drop",0));
+                // 容量锚定长期电耗（避免当前电耗尖峰与历史窗口错配虚增容量，如 42kWh 车推出 45+）；
+                // 估算续航仍用当前电耗（soc*cap/avg）——容量稳、投影动。
+                double avgLong=Double.longBitsToDouble(p.getLong(vin+"_avg_long",0));
+                double anchor=(!Double.isFinite(avgLong)||avgLong<1||avgLong>100)?avg:avgLong;
                 if (Double.isFinite(sKm) && sKm>=1 && sKm<=5000 &&
                     Double.isFinite(sDrop) && sDrop>=2 && sDrop<=500 &&
-                    Double.isFinite(avg) && avg>=1 && avg<=100 && sDrop>0) {
-                    double derived=avg*sKm/sDrop;
+                    Double.isFinite(anchor) && anchor>=1 && anchor<=100 && sDrop>0) {
+                    double derived=anchor*sKm/sDrop;
                     if (derived>=5 && derived<=200) {
                         cap=derived; capValid=true;
                         e.putLong(vin+"_capacity",Double.doubleToRawLongBits(cap));

@@ -193,20 +193,18 @@ public final class RangeDisplay {
                 // Integer SOC quantisation makes a 1-3% drop carry +/-20-30% error: a 9.2 km / 3%
                 // trip once produced 47 kWh while a 3.9 km / 2% trip produced 30 kWh for the same car.
                 // Qualifying trips are accumulated (sum km / sum drop) so the noise averages out.
-                if (prevEnd!=end && !p.contains(vin+"_cal_km") && r.socDropPercentPoints>=5 && km>=8) {
-                    double sKm=Double.longBitsToDouble(p.getLong(vin+"_cal_km",0));
-                    double sDrop=Double.longBitsToDouble(p.getLong(vin+"_cal_drop",0));
-                    if (!Double.isFinite(sKm) || sKm<0 || sKm>5000) sKm=0;
-                    if (!Double.isFinite(sDrop) || sDrop<0 || sDrop>500) sDrop=0;
-                    sKm+=km; sDrop+=r.socDropPercentPoints;
-                    e.putLong(vin+"_cal_km",Double.doubleToRawLongBits(sKm));
-                    e.putLong(vin+"_cal_drop",Double.doubleToRawLongBits(sDrop));
-                    if (Double.isFinite(avg) && avg>=1 && avg<=100 && sDrop>0) {
-                        double derived=avg*sKm/sDrop;
-                        if (derived>=5 && derived<=200) {
-                            cap=derived; capValid=true;
-                            e.putLong(vin+"_capacity",Double.doubleToRawLongBits(cap));
-                        }
+                // 窗口模式：cal（样本）由 tripWindow 维护——只要样本与车端电耗有效就重推容量。
+                // remaining = soc*cap/avg = soc*(avg*sKm/sDrop)/avg = soc*sKm/sDrop，
+                // 数学上车端电耗被消去，容量随电耗同步重推不会让估算漂移。
+                double sKm=Double.longBitsToDouble(p.getLong(vin+"_cal_km",0));
+                double sDrop=Double.longBitsToDouble(p.getLong(vin+"_cal_drop",0));
+                if (Double.isFinite(sKm) && sKm>=1 && sKm<=5000 &&
+                    Double.isFinite(sDrop) && sDrop>=2 && sDrop<=500 &&
+                    Double.isFinite(avg) && avg>=1 && avg<=100 && sDrop>0) {
+                    double derived=avg*sKm/sDrop;
+                    if (derived>=5 && derived<=200) {
+                        cap=derived; capValid=true;
+                        e.putLong(vin+"_capacity",Double.doubleToRawLongBits(cap));
                     }
                 }
                 if (capValid && Double.isFinite(avg) && avg>=1 && avg<=100) full=cap*100.0/avg;

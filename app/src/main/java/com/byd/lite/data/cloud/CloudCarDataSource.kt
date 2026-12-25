@@ -263,10 +263,17 @@ private fun span(min: Int): Int = when {
 }
 
 private fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int): JSONObject {
-    // 只携带循环模式与时长（2026-12-25 用户要求）
+    val t = tempC.coerceIn(16, 32)
     return JSONObject()
+        .put("tempType", 0)
+        .put("tempStepType", 1)
+        .put("mainT", t.toString())
+        .put("mainSettingTemp", (t - 16).coerceIn(1, 17))
+        .put("copilotSettingTemp", 0)
         .put("cycleMode", cycleMode)
+        .put("remoteMode", 4)
         .put("timeSpan", span(durationMin))
+        .put("ventilateStatus", 2)
 }
 
 private fun flatten(json: JSONObject): HashMap<String, Any?> {

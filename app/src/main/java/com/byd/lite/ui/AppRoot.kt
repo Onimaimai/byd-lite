@@ -118,6 +118,13 @@ fun AppRoot(open: String? = null) {
     }
 }
 
+/** 行程页数据缓存：切页回不重新拉取，仅下拉刷新或登录态/后台刷新（revision）变化时重载。 */
+private object TripCache {
+    var trips: List<com.byd.lite.trip.RecentTrip>? = null
+    var failed = false
+    var loadedKey: Pair<Any, Int>? = null
+}
+
 /** 行程页：多段行程列表（每段一张卡，点击展开轨迹预览，最新一段默认展开）。 */
 @Composable
 private fun TripScreen() {
@@ -125,18 +132,23 @@ private fun TripScreen() {
     val scope = rememberCoroutineScope()
     val source = com.byd.lite.trip.RecentTripSource.provider
     val revision = com.byd.lite.trip.RecentTripSource.revision
-    var trips by remember { mutableStateOf<List<com.byd.lite.trip.RecentTrip>?>(null) }
-    var failed by remember { mutableStateOf(false) }
+    var trips by remember { mutableStateOf(TripCache.trips) }
+    var failed by remember { mutableStateOf(TripCache.failed) }
     var expandedId by remember { mutableStateOf<String?>(null) }
+    var refreshing by remember { mutableStateOf(false) }
 
-    LaunchedEffect(source, revision) {
-        if (source == null) { trips = null; failed = false; return@LaunchedEffect }
-        trips = null; failed = false
+    suspend fun load(showSpinner: Boolean) {
+        if (source == null) return
+        if (showSpinner) refreshing = true
         try {
             val result = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 source.loadTrips(context, 10)
             }
             trips = result
+            failed = false
+            TripCache.trips = result
+            TripCache.failed = false
+            TripCache.loadedKey = source to revision
             expandedId = result.firstOrNull()?.tripId
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
@@ -144,9 +156,25 @@ private fun TripScreen() {
             com.byd.lite.trip.TripCloud.expired(context, source)
         } catch (_: Exception) {
             failed = true
+            TripCache.failed = true
+        } finally {
+            refreshing = false
         }
     }
 
+    LaunchedEffect(source, revision) {
+        if (source == null) { trips = null; failed = false; return@LaunchedEffect }
+        // 缓存命中（同一 provider 与 revision）且非失败态：不重新获取
+        if (TripCache.loadedKey == source to revision && !TripCache.failed) return@LaunchedEffect
+        trips = null; failed = false
+        load(showSpinner = false)
+    }
+
+    com.byd.lite.ui.kit.KitPullToRefresh(
+        isRefreshing = refreshing,
+        onRefresh = { scope.launch { load(showSpinner = true) } },
+        modifier = Modifier.fillMaxSize(),
+    ) {
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
@@ -203,6 +231,7 @@ private fun TripScreen() {
                 )
             }
         }
+    }
     }
 }
 

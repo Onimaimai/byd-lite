@@ -1,15 +1,19 @@
 package com.byd.lite.ui.theme
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.ui.platform.LocalContext
 import io.github.suqi8.coui.kmp.theme.COUITheme
+import io.github.suqi8.coui.kmp.theme.darkColorScheme as couiDark
+import io.github.suqi8.coui.kmp.theme.lightColorScheme as couiLight
 import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.theme.darkColorScheme as miuixDark
+import top.yukonga.miuix.kmp.theme.lightColorScheme as miuixLight
 
 /**
  * 风格中立的颜色抽象（页面只通过它取色）。
@@ -32,28 +36,25 @@ val LocalAppColors = staticCompositionLocalOf<AppColors> {
 val LocalUiStyle = staticCompositionLocalOf<UiStyle> { UiStyle.Miuix }
 
 // COUI 的 Colors 不含 onBackground 文字色字段，用 ColorOS 标准文字色近似
-private val COUI_TEXT_LIGHT = androidx.compose.ui.graphics.Color(0xFF1A1A1A)
-private val COUI_TEXT_DARK = androidx.compose.ui.graphics.Color(0xFFF2F2F2)
-private val COUI_TEXT_LIGHT_VARIANT = androidx.compose.ui.graphics.Color(0xFF8C93B0)
-private val COUI_TEXT_DARK_VARIANT = androidx.compose.ui.graphics.Color(0x99FFFFFF)
-
-/** 便捷访问：风格化颜色。 */
-object AppColorsBridge
-
-/** 取当前风格化颜色（页面用法：LocalAppColors.current.primary）。 */
+private val COUI_TEXT_LIGHT = Color(0xFF1A1A1A)
+private val COUI_TEXT_DARK = Color(0xFFF2F2F2)
+private val COUI_TEXT_LIGHT_VARIANT = Color(0xFF8C93B0)
+private val COUI_TEXT_DARK_VARIANT = Color(0x99FFFFFF)
 
 /**
- * 应用主题：按用户设置切换 Miuix / COUI 两种设计语言。
+ * 应用主题：按用户设置切换 Miuix / COUI 两种设计语言，跟随系统深浅色。
  */
 @Composable
 fun AppTheme(
     style: UiStyle,
     content: @Composable () -> Unit,
 ) {
+    val dark = isSystemInDarkTheme()
     when (style) {
-        UiStyle.Miuix -> MiuixTheme {
+        UiStyle.Miuix -> MiuixTheme(
+            colors = if (dark) miuixDark() else miuixLight(),
+        ) {
             val cs = MiuixTheme.colorScheme
-            val dark = isSystemInDarkTheme()
             CompositionLocalProvider(
                 LocalAppColors provides AppColors(
                     background = cs.background,
@@ -67,9 +68,10 @@ fun AppTheme(
                 LocalUiStyle provides style,
             ) { content() }
         }
-        UiStyle.Coui -> COUITheme {
+        UiStyle.Coui -> COUITheme(
+            colors = if (dark) couiDark() else couiLight(),
+        ) {
             val cs = COUITheme.colorScheme
-            val dark = isSystemInDarkTheme()
             CompositionLocalProvider(
                 LocalAppColors provides AppColors(
                     background = cs.background,

@@ -88,14 +88,18 @@ fun AppRoot(open: String? = null) {
             com.byd.lite.ui.FirstLaunchLoginDialog(onDismiss = { showLogin = false })
         }
 
-        KitFloatingNavBar(
-            modifier = Modifier
+        // 悬浮底栏：外层 Box 承担贴底居中定位（库组件自身不定位）
+        Box(
+            Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = 8.dp),
-            items = tabs.map { it.label to it.icon },
-            selected = current,
-            onSelect = { current = it },
-        )
+                .padding(bottom = 12.dp),
+        ) {
+            KitFloatingNavBar(
+                items = tabs.map { it.label to it.icon },
+                selected = current,
+                onSelect = { current = it },
+            )
+        }
     }
 }
 

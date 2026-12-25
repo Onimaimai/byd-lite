@@ -236,32 +236,66 @@ private fun QuickControlCard(
         }
     }
 
-    // 首页快捷按钮（高频操作，分组完整列表在设置页）
-    val quick = remember(capabilities) {
+    // 高频快捷（随车锁/空调状态切换方向）
+    val quick = remember(state.locked, state.acOn) {
         listOf(
-            Triple(if (state.locked) ControlCommand.UNLOCK else ControlCommand.LOCK, if (state.locked) "解锁" else "上锁", R.drawable.ic_tile_lock),
-            Triple(if (state.acOn) ControlCommand.AC_OFF else ControlCommand.AC_ON, if (state.acOn) "关空调" else "开空调", R.drawable.ic_tile_ac),
-            Triple(ControlCommand.FIND_CAR, "闪灯鸣笛", R.drawable.ic_tile_find),
-            Triple(ControlCommand.SHUTDOWN, "熄火", R.drawable.ic_act_power),
+            (if (state.locked) ControlCommand.UNLOCK else ControlCommand.LOCK) to (if (state.locked) "解锁" else "上锁"),
+            (if (state.acOn) ControlCommand.AC_OFF else ControlCommand.AC_ON) to (if (state.acOn) "关空调" else "开空调"),
+            ControlCommand.FIND_CAR to "闪灯鸣笛",
+            ControlCommand.SHUTDOWN to "熄火",
         )
     }
 
     SectionCard {
         CardTitle("快捷控制")
-        Row(
-            Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            quick.forEach { (command, label, iconRes) ->
-                Column(
-                    Modifier.weight(1f),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    KitButton(
-                        text = label,
-                        onClick = { doSend(command) },
-                        modifier = Modifier.fillMaxWidth(),
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            quick.chunked(2).forEach { rowItems ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    rowItems.forEach { (command, label) ->
+                        KitButton(
+                            onClick = { doSend(command) },
+                            modifier = Modifier.weight(1f),
+                        ) {
+                            KitText(text = label, maxLines = 1)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // 全部指令（按 v1.x 的分组，capabilities 过滤）
+    val grouped = remember(capabilities) {
+        ControlCommand.entries
+            .filter { capabilities.supports(it) }
+            .groupBy { it.group }
+    }
+    Spacer(Modifier.height(10.dp))
+    SectionCard {
+        CardTitle("全部控制")
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            grouped.forEach { (group, commands) ->
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    com.byd.lite.ui.components.Label(
+                        text = group.label,
+                        color = LocalAppColors.current.onBackgroundVariant,
+                        size = 13,
                     )
+                    commands.chunked(3).forEach { rowItems ->
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            rowItems.forEach { command ->
+                                KitButton(
+                                    onClick = { doSend(command) },
+                                    modifier = Modifier.weight(1f),
+                                ) {
+                                    KitText(text = command.label, maxLines = 1)
+                                }
+                            }
+                            repeat(3 - rowItems.size) {
+                                Spacer(Modifier.weight(1f))
+                            }
+                        }
+                    }
                 }
             }
         }

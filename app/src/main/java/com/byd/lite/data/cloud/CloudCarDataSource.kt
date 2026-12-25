@@ -220,9 +220,8 @@ class CloudCarDataSource(
  * 算法等价于 v1.1.8 的 AcScheduleEngine.remoteAcParams（内置实现，不依赖 ui.ac 包）。
  */
 fun controlParamsFor(command: ControlCommand, context: Context): JSONObject? =
-    // AC_ON 不带任何参数：control() 里 params=null 会完全省略 controlParamsMap 字段，
-    // 车端按记忆恢复（保留"只吹风不开AC"等下车前设置）；空 JSONObject 会变成 "{}" 导致车端默认 24 度开 AC。
-    null
+    // v1.x 指令逻辑：AC_ON 携带 6 参数（controlParamsMap 省略会被云端拒绝 code 45）
+    if (command == ControlCommand.AC_ON) remoteAcParams(context) else null
 
 private fun remoteAcParams(context: Context): JSONObject {
     val d = remoteDefaults(context)
@@ -265,15 +264,13 @@ private fun span(min: Int): Int = when {
 }
 
 private fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int): JSONObject {
+    // v1.x（重构前）指令逻辑：6 参数
     val t = tempC.coerceIn(16, 32)
     return JSONObject()
-        .put("tempType", 0)
-        .put("tempStepType", 1)
-        .put("mainT", t.toString())
         .put("mainSettingTemp", (t - 16).coerceIn(1, 17))
-        .put("copilotSettingTemp", 0)
         .put("cycleMode", cycleMode)
         .put("remoteMode", 4)
+        .put("copilotSettingTemp", 0)
         .put("timeSpan", span(durationMin))
         .put("ventilateStatus", 2)
 }

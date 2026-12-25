@@ -41,6 +41,7 @@ fun LoginScreen(onDone: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var config by remember { mutableStateOf(CloudConfigStore.config) }
+    var tripPassword by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     val colors = LocalAppColors.current
 
@@ -59,7 +60,7 @@ fun LoginScreen(onDone: () -> Unit) {
             )
             Spacer(Modifier.height(6.dp))
             BasicText(
-                "登录后可查看车辆状态、远程控制和预约。只需账号与密码，IMEI / imeiMD5 / 车架号将自动生成或获取。",
+                "登录后可查看车辆状态、远程控制和预约。只需账号与密码，IMEI / imeiMD5 / 车架号将自动生成或获取。行程数据密码用于连接云端行程（账号固定 admin）。",
                 style = TextStyle(colors.onBackgroundVariant, 13.sp, lineHeight = 17.sp),
             )
             Spacer(Modifier.height(16.dp))
@@ -75,6 +76,13 @@ fun LoginScreen(onDone: () -> Unit) {
                 label = "密码",
                 password = true,
             )
+            Spacer(Modifier.height(10.dp))
+            KitTextField(
+                value = tripPassword,
+                onValueChange = { tripPassword = it },
+                label = "行程数据密码（必填，用于连接云端行程数据）",
+                password = true,
+            )
             Spacer(Modifier.height(18.dp))
             Row(Modifier.fillMaxWidth()) {
                 KitButton(
@@ -85,15 +93,32 @@ fun LoginScreen(onDone: () -> Unit) {
                             Toast.makeText(context, "请填写账号和密码", Toast.LENGTH_SHORT).show()
                             return@KitButton
                         }
+                        if (tripPassword.isBlank()) {
+                            Toast.makeText(context, "请填写行程数据密码", Toast.LENGTH_SHORT).show()
+                            return@KitButton
+                        }
                         CloudConfigStore.save(context, config)
                         config = CloudConfigStore.regenerateDeviceIdentity(context)
                         CarController.switchSource(SourceMode.Cloud)
                         busy = true
                         scope.launch {
                             val msg = CarController.testCloud()
-                            busy = false
-                            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
-                            if (!msg.startsWith("失败")) onDone()
+                            if (!msg.startsWith("失败")) {
+                                // 比亚迪账号登录成功后，用行程数据密码连接云端行程（admin）
+                                com.byd.lite.trip.TripCloud.loginAdmin(context, scope, tripPassword) { tripOk ->
+                                    Toast.makeText(
+                                        context,
+                                        if (tripOk) "行程云端已连接" else "行程云端连接失败，可稍后在行程页重试",
+                                        Toast.LENGTH_SHORT,
+                                    ).show()
+                                }
+                                busy = false
+                                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                                onDone()
+                            } else {
+                                busy = false
+                                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                            }
                         }
                     },
                     modifier = Modifier.weight(1f),

@@ -73,61 +73,66 @@ internal object TripCloud {
             } catch (_: Exception) { /* 后台刷新失败不影响小组件 */ }
         }
     }
+    /** 行程云端账号固定为 admin。 */
+    const val CLOUD_USER = "admin"
+
+    /** 登录行程云端（账号固定 admin），供应用登录页在登录比亚迪账号后串联调用。 */
+    fun loginAdmin(context: Context, scope: CoroutineScope, password: String, onDone: (Boolean) -> Unit = {}) {
+        if (busy || password.isEmpty()) { onDone(false); return }
+        val ticket = ++generation
+        busy = true
+        scope.launch {
+            try {
+                val session = withContext(Dispatchers.IO) { login(CLOUD_USER, password) }
+                if (ticket != generation) return@launch
+                try {
+                    SessionVault(context.applicationContext).save(session)
+                    sessionMessage = null
+                } catch (_: Exception) {
+                    SessionVault(context.applicationContext).clear()
+                    sessionMessage = "会话无法安全保存，本次登录仅在当前进程有效"
+                }
+                cookie = session
+                RecentTripSource.install(CloudProvider(session))
+                onDone(true)
+            } catch (_: Exception) {
+                if (ticket == generation) onDone(false)
+            } finally {
+                if (ticket == generation) busy = false
+            }
+        }
+    }
+
     fun loginDialog(context: Context, scope: CoroutineScope) {
         val box = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             val pad = (20 * resources.displayMetrics.density).toInt()
             setPadding(pad, 0, pad, 0)
         }
-        val username = EditText(context).apply {
-            hint = "云端账号"
-            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
-            importantForAutofill = android.view.View.IMPORTANT_FOR_AUTOFILL_NO
-        }
         val password = EditText(context).apply {
-            hint = "云端密码"
+            hint = "行程数据密码"
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             importantForAutofill = android.view.View.IMPORTANT_FOR_AUTOFILL_NO
         }
-        box.addView(username); box.addView(password)
+        box.addView(password)
         val dialog = AlertDialog.Builder(context).setTitle("登录行程云端")
-            .setMessage("账号和密码仅用于登录，不保存在本机；登录会话加密保存在本机，会话失效后需重新登录。")
+            .setMessage("账号固定为 admin，只需输入行程数据密码；登录会话加密保存在本机，会话失效后需重新登录。")
             .setView(box).setNegativeButton("取消") { _, _ -> password.text.clear() }
             .setPositiveButton("登录", null).create()
         dialog.setOnCancelListener { password.text.clear() }
         dialog.setOnShowListener {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 if (busy) return@setOnClickListener
-                val u = username.text.toString().trim()
                 val p = password.text.toString()
-                if (u.isEmpty() || p.isEmpty()) {
-                    Toast.makeText(context, "请输入账号和密码", Toast.LENGTH_SHORT).show()
+                if (p.isEmpty()) {
+                    Toast.makeText(context, "请输入行程数据密码", Toast.LENGTH_SHORT).show()
                     return@setOnClickListener
                 }
                 password.text.clear()
                 dialog.dismiss()
-                val ticket = ++generation
-                busy = true
                 Toast.makeText(context, "正在登录行程云端", Toast.LENGTH_SHORT).show()
-                scope.launch {
-                    try {
-                        val session = withContext(Dispatchers.IO) { login(u, p) }
-                        if (ticket != generation) return@launch
-                        try {
-                            SessionVault(context.applicationContext).save(session)
-                            sessionMessage = null
-                        } catch (_: Exception) {
-                            SessionVault(context.applicationContext).clear()
-                            sessionMessage = "会话无法安全保存，本次登录仅在当前进程有效"
-                        }
-                        cookie = session
-                        RecentTripSource.install(CloudProvider(session))
-                        Toast.makeText(context, "行程云端登录成功", Toast.LENGTH_SHORT).show()
-                    } catch (_: Exception) {
-                        if (ticket == generation) Toast.makeText(context, "登录失败，请检查账号、密码或网络", Toast.LENGTH_LONG).show()
-                    } finally {
-                        if (ticket == generation) busy = false
-                    }
+                loginAdmin(context, scope, p) { ok ->
+                    Toast.makeText(context, if (ok) "行程云端登录成功" else "登录失败，请检查密码或网络", Toast.LENGTH_SHORT).show()
                 }
             }
         }

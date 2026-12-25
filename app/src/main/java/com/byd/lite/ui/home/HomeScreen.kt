@@ -80,7 +80,6 @@ fun HomeScreen(onOpenSchedule: () -> Unit = {}) {
             item(key = "vehicle_header") { VehicleHeader(state) }
             item(key = "realtime_status") { RealtimeStatusCard(state) }
             item(key = "quick_control") { QuickControlCard(state, busy, capabilities) }
-            item(key = "ac_settings") { AcSettingsCard(state, onOpenSchedule) }
             com.byd.lite.trip.registerRecentTripItem(this)
         }
     }
@@ -89,7 +88,6 @@ fun HomeScreen(onOpenSchedule: () -> Unit = {}) {
 @Composable
 private fun VehicleHeader(state: com.byd.lite.data.VehicleState) {
     val colors = LocalAppColors.current
-    val context = androidx.compose.ui.platform.LocalContext.current
     SectionCard {
         Row(
             Modifier.fillMaxWidth(),
@@ -107,7 +105,14 @@ private fun VehicleHeader(state: com.byd.lite.data.VehicleState) {
                     style = TextStyle(colors.onBackgroundVariant, 13.sp),
                 )
             }
-            OnlineBadge(state.online)
+            Column(horizontalAlignment = Alignment.End) {
+                OnlineBadge(state.online)
+                Spacer(Modifier.height(4.dp))
+                BasicText(
+                    formatTime(state.updatedAt),
+                    style = TextStyle(colors.onBackgroundVariant, 12.sp),
+                )
+            }
         }
         Spacer(Modifier.height(14.dp))
         Row(
@@ -128,22 +133,25 @@ private fun VehicleHeader(state: com.byd.lite.data.VehicleState) {
                 Modifier.weight(1f),
                 horizontalAlignment = Alignment.End,
             ) {
+                // 动态续航：沿用旧版数据链路（RangeDisplay.homeText，带 ·动态 后缀）与绿色 #34C759
                 val rangeText = remember(state.rangeKm, state.vin) {
                     RangeDisplay.homeText(state.rangeKm, state.vin)
                 }
-                HeaderRangeMetric(
-                    icon = R.drawable.ic_st_gauge,
-                    text = rangeText,
-                    flag = true,
-                    tint = null,
+                val estimated = rangeText.endsWith("·动态")
+                val rangeValue = rangeText.substringBefore('·')
+                BasicText(
+                    rangeValue,
+                    style = TextStyle(
+                        if (estimated) Color(0xFF34C759) else colors.onBackground,
+                        44.sp,
+                        FontWeight.Bold,
+                    ),
+                    maxLines = 1,
                 )
-                Spacer(Modifier.height(4.dp))
-                if (state.charging && state.chargePowerKw > 0) {
-                    BasicText(
-                        "充电功率 ${"%.1f".format(state.chargePowerKw)} kW",
-                        style = TextStyle(Color(0xFF34C759), 13.sp, FontWeight.SemiBold),
-                    )
-                }
+                BasicText(
+                    if (state.charging && state.chargePowerKw > 0) "续航 · 充电 %.1f kW".format(state.chargePowerKw) else "续航",
+                    style = TextStyle(colors.onBackgroundVariant, 12.sp),
+                )
             }
         }
     }
@@ -162,13 +170,6 @@ private fun OnlineBadge(online: Boolean) {
     ) {
         BasicText(text, style = TextStyle(fg, 12.sp, FontWeight.SemiBold))
     }
-}
-
-private fun tireSummary(state: com.byd.lite.data.VehicleState): String {
-    val values = listOf(state.tireFl, state.tireFr, state.tireRl, state.tireRr)
-    if (values.all { it <= 0 }) return "—"
-    val ok = if (state.tirePressureOk) "正常" else "异常"
-    return "$ok (${values.joinToString("/") { tireValue(it) }})"
 }
 
 private fun tireValue(v: Double): String =
@@ -197,48 +198,58 @@ private fun formatTime(ms: Long): String {
 private fun RealtimeStatusCard(state: com.byd.lite.data.VehicleState) {
     SectionCard {
         CardTitle("车辆状态")
-        // 短项双列排布（v1.x 布局），长项独占一行
         val pairs = listOf(
             "车门" to doorText(state.doors),
             "车锁" to if (state.locked) "已上锁" else "未上锁",
-            "车窗" to if (state.windowsOpen) "有开启" else "已关闭",
             "空调" to if (state.acOn) "已开启 ${state.acTempC.toInt()}°C" else "已关闭",
             "循环模式" to cycleLabel(state.cycleMode),
             "车内温度" to "${state.insideTempC.toInt()}°C",
             "车外温度" to "${state.outsideTempC.toInt()}°C",
-            "后备箱" to if (state.trunkOpen) "已打开" else "已关闭",
         )
         pairs.chunked(2).forEach { rowItems ->
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(24.dp),
-            ) {
-                rowItems.forEach { (label, value) ->
-                    Row(
-                        Modifier
-                            .weight(1f)
-                            .padding(vertical = 3.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        com.byd.lite.ui.components.Label(
-                            text = label,
-                            color = LocalAppColors.current.onBackgroundVariant,
-                            size = 13,
-                        )
-                        com.byd.lite.ui.components.Label(
-                            text = value,
-                            color = LocalAppColors.current.onBackground,
-                            size = 13,
-                        )
-                    }
-                }
-            }
+            StatusPairRow(rowItems)
         }
-        InfoRow("胎压", tireSummary(state))
+        // 胎压：四轮两行两列（v1.x 独立显示）
+        val tires = listOf(
+            "左前" to tireValue(state.tireFl),
+            "右前" to tireValue(state.tireFr),
+            "左后" to tireValue(state.tireRl),
+            "右后" to tireValue(state.tireRr),
+        )
+        tires.chunked(2).forEach { rowItems ->
+            StatusPairRow(rowItems)
+        }
         InfoRow("总里程", "${state.odometerKm} km")
         InfoRow("位置", state.location)
-        InfoRow("更新时间", formatTime(state.updatedAt))
+    }
+}
+
+@Composable
+private fun StatusPairRow(rowItems: List<Pair<String, String>>) {
+    Row(
+        Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(24.dp),
+    ) {
+        rowItems.forEach { (label, value) ->
+            Row(
+                Modifier
+                    .weight(1f)
+                    .padding(vertical = 3.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                com.byd.lite.ui.components.Label(
+                    text = label,
+                    color = LocalAppColors.current.onBackgroundVariant,
+                    size = 13,
+                )
+                com.byd.lite.ui.components.Label(
+                    text = value,
+                    color = LocalAppColors.current.onBackground,
+                    size = 13,
+                )
+            }
+        }
     }
 }
 
@@ -294,38 +305,4 @@ private fun QuickControlCard(
         }
     }
 
-}
-
-@Composable
-private fun AcSettingsCard(state: com.byd.lite.data.VehicleState, onOpenSchedule: () -> Unit) {
-    val context = LocalContext.current
-    val colors = LocalAppColors.current
-    SectionCard {
-        CardTitle("空调设置")
-        InfoRow(
-            "空调",
-            if (state.acOn) "已开启 ${state.acTempC.toInt()}°C" else "已关闭",
-        )
-        InfoRow("循环模式", cycleLabel(state.cycleMode))
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .padding(top = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            KitButton(
-                text = "循环模式",
-                onClick = {
-                    val next = if (state.cycleMode == 1) 2 else 1
-                    com.byd.lite.ui.ac.AcScheduleStore.setCycleMode(context, next)
-                },
-                modifier = Modifier.weight(1f),
-            )
-            KitButton(
-                text = "预约设置",
-                onClick = onOpenSchedule,
-                modifier = Modifier.weight(1f),
-            )
-        }
-    }
 }

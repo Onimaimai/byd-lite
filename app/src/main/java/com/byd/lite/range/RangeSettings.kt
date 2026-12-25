@@ -93,7 +93,6 @@ private fun RangeLearningCard() {
     var summary by remember { mutableStateOf(com.byd.lite.range.RangeDisplay.learningSummary(vin)) }
     var manual by remember { mutableStateOf(com.byd.lite.range.RangeDisplay.manualCapacity(vin)) }
     var input by remember(manual) { mutableStateOf(if (manual > 0) java.text.DecimalFormat("#.#").format(manual) else "") }
-    val fieldState = androidx.compose.runtime.remember { top.yukonga.miuix.kmp.textfield.rememberTextFieldState(input) }
     SectionCard {
         CardTitle("续航学习数据")
         BasicText(
@@ -102,7 +101,8 @@ private fun RangeLearningCard() {
             style = TextStyle(color = LocalAppColors.current.onBackgroundVariant, fontSize = 12.sp, lineHeight = 16.sp)
         )
         com.byd.lite.ui.kit.KitTextField(
-            state = fieldState,
+            value = input,
+            onValueChange = { input = it },
             label = "电池容量 kWh（手动校准，留空自学习）",
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
         )
@@ -114,7 +114,7 @@ private fun RangeLearningCard() {
                 text = "保存容量",
                 modifier = Modifier.weight(1f),
                 onClick = {
-                    val v = fieldState.text.toString().trim().toDoubleOrNull()
+                    val v = input.trim().toDoubleOrNull()
                     com.byd.lite.range.RangeDisplay.setManualCapacity(vin, v ?: 0.0)
                     manual = com.byd.lite.range.RangeDisplay.manualCapacity(vin)
                     summary = com.byd.lite.range.RangeDisplay.learningSummary(vin)

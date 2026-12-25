@@ -168,49 +168,46 @@ private fun OnlineBadge(online: Boolean) {
 private fun RealtimeStatusCard(state: com.byd.lite.data.VehicleState) {
     SectionCard {
         CardTitle("车辆状态")
-        InfoRow("车门", doorText(state.doors))
-        InfoRow("车锁", if (state.locked) "已上锁" else "未上锁")
-        InfoRow("车窗", if (state.windowsOpen) "有开启" else "已关闭")
-        if (state.trunkOpen) InfoRow("后备箱", "已打开")
-        if (state.skyWindowOpen) InfoRow("天窗", "透气中")
-        InfoRow("空调", if (state.acOn) "已开启 ${state.acTempC.toInt()}°C" else "已关闭")
-        InfoRow("循环模式", cycleLabel(state.cycleMode))
-        InfoRow("车内温度", "${state.insideTempC.toInt()}°C")
-        InfoRow("车外温度", "${state.outsideTempC.toInt()}°C")
+        // 短项双列排布（v1.x 布局），长项独占一行
+        val pairs = listOf(
+            "车门" to doorText(state.doors),
+            "车锁" to if (state.locked) "已上锁" else "未上锁",
+            "车窗" to if (state.windowsOpen) "有开启" else "已关闭",
+            "空调" to if (state.acOn) "已开启 ${state.acTempC.toInt()}°C" else "已关闭",
+            "循环模式" to cycleLabel(state.cycleMode),
+            "车内温度" to "${state.insideTempC.toInt()}°C",
+            "车外温度" to "${state.outsideTempC.toInt()}°C",
+            "后备箱" to if (state.trunkOpen) "已打开" else "已关闭",
+        )
+        pairs.chunked(2).forEach { rowItems ->
+            Row(Modifier.fillMaxWidth()) {
+                rowItems.forEach { (label, value) ->
+                    Row(
+                        Modifier
+                            .weight(1f)
+                            .padding(vertical = 3.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        com.byd.lite.ui.components.Label(
+                            text = label,
+                            color = LocalAppColors.current.onBackgroundVariant,
+                            size = 13,
+                        )
+                        com.byd.lite.ui.components.Label(
+                            text = value,
+                            color = LocalAppColors.current.onBackground,
+                            size = 13,
+                        )
+                    }
+                }
+            }
+        }
         InfoRow("胎压", tireSummary(state))
         InfoRow("总里程", "${state.odometerKm} km")
         InfoRow("位置", state.location)
         InfoRow("更新时间", formatTime(state.updatedAt))
     }
-}
-
-private fun tireSummary(state: com.byd.lite.data.VehicleState): String {
-    val values = listOf(state.tireFl, state.tireFr, state.tireRl, state.tireRr)
-    if (values.all { it <= 0 }) return "—"
-    val ok = if (state.tirePressureOk) "正常" else "异常"
-    return "$ok (${values.joinToString("/") { tireValue(it) }})"
-}
-
-private fun tireValue(v: Double): String =
-    if (v <= 0) "—" else if (v == v.toLong().toDouble()) "${v.toInt()}kPa" else "%.1fkPa".format(v)
-
-private fun doorText(doors: com.byd.lite.data.DoorState): String = when {
-    doors.openCount == 4 -> "全开"
-    doors.openCount == 0 -> "已关闭"
-    else -> "开${doors.openCount}扇"
-}
-
-private fun cycleLabel(mode: Int): String = if (mode == 1) "外循环" else "内循环"
-
-private fun formatTime(ms: Long): String {
-    if (ms <= 0) return "—"
-    val cal = java.util.Calendar.getInstance().apply { timeInMillis = ms }
-    return "%02d-%02d %02d:%02d".format(
-        cal.get(java.util.Calendar.MONTH) + 1,
-        cal.get(java.util.Calendar.DAY_OF_MONTH),
-        cal.get(java.util.Calendar.HOUR_OF_DAY),
-        cal.get(java.util.Calendar.MINUTE),
-    )
 }
 
 @Composable
@@ -265,42 +262,6 @@ private fun QuickControlCard(
         }
     }
 
-    // 全部指令（按 v1.x 的分组，capabilities 过滤）
-    val grouped = remember(capabilities) {
-        ControlCommand.entries
-            .filter { capabilities.supports(it) }
-            .groupBy { it.group }
-    }
-    Spacer(Modifier.height(10.dp))
-    SectionCard {
-        CardTitle("全部控制")
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            grouped.forEach { (group, commands) ->
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    com.byd.lite.ui.components.Label(
-                        text = group.label,
-                        color = LocalAppColors.current.onBackgroundVariant,
-                        size = 13,
-                    )
-                    commands.chunked(3).forEach { rowItems ->
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            rowItems.forEach { command ->
-                                KitButton(
-                                    onClick = { doSend(command) },
-                                    modifier = Modifier.weight(1f),
-                                ) {
-                                    KitText(text = command.label, maxLines = 1)
-                                }
-                            }
-                            repeat(3 - rowItems.size) {
-                                Spacer(Modifier.weight(1f))
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
 }
 
 @Composable

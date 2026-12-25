@@ -9,6 +9,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ListAlt
@@ -73,7 +74,8 @@ fun AppRoot(open: String? = null) {
             Box(
                 Modifier
                     .fillMaxSize()
-                    .padding(bottom = 150.dp)
+                    .statusBarsPadding()
+                    .padding(bottom = 100.dp)
             ) {
                 when (index) {
                     0 -> HomeScreen()

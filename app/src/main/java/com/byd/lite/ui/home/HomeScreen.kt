@@ -237,12 +237,12 @@ private fun RealtimeStatusCard(state: com.byd.lite.data.VehicleState) {
         tires.chunked(2).forEach { rowItems ->
             StatusPairRow(rowItems)
         }
-        InfoRow(
+        StatusInfoRow(
             "最近50km电耗",
             state.avgConsumptionKwh?.let { "%.1f kWh/100km".format(it) } ?: "—",
         )
-        InfoRow("总里程", "${state.odometerKm} km")
-        InfoRow("位置", state.location)
+        StatusInfoRow("总里程", "${state.odometerKm} km")
+        StatusInfoRow("位置", state.location)
     }
 }
 
@@ -250,28 +250,53 @@ private fun RealtimeStatusCard(state: com.byd.lite.data.VehicleState) {
 private fun StatusPairRow(rowItems: List<Pair<String, String>>) {
     Row(
         Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(24.dp),
+        horizontalArrangement = Arrangement.spacedBy(20.dp),
     ) {
         rowItems.forEach { (label, value) ->
             Row(
                 Modifier
                     .weight(1f)
-                    .padding(vertical = 3.dp),
+                    .padding(vertical = 5.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 com.byd.lite.ui.components.Label(
                     text = label,
                     color = LocalAppColors.current.onBackgroundVariant,
-                    size = 13,
+                    size = 14,
                 )
                 com.byd.lite.ui.components.Label(
                     text = value,
                     color = LocalAppColors.current.onBackground,
-                    size = 13,
+                    size = 16,
+                    bold = true,
                 )
             }
         }
+    }
+}
+
+/** 车辆状态卡的大字信息行（老人友好：标签 14sp、数值 16sp 加粗）。 */
+@Composable
+private fun StatusInfoRow(label: String, value: String) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(vertical = 5.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        com.byd.lite.ui.components.Label(
+            text = label,
+            color = LocalAppColors.current.onBackgroundVariant,
+            size = 14,
+        )
+        com.byd.lite.ui.components.Label(
+            text = value,
+            color = LocalAppColors.current.onBackground,
+            size = 16,
+            bold = true,
+        )
     }
 }
 

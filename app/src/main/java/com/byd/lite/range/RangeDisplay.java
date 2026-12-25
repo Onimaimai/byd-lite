@@ -32,11 +32,7 @@ public final class RangeDisplay {
         if (!vinOk(vin) || start<=0 || end<=start || end>System.currentTimeMillis() || !Double.isFinite(km) || km<1) return;
         SharedPreferences p=data();
         long prevEnd=p.getLong(vin+"_trip_end",0);
-        long replayFrom=p.getLong(vin+"_replay_from",0);
-        if (replayFrom>0) {
-            // 重放窗口（充电边界切换后）：只喂边界之后的行程，允许比本地记录更早的行程重建累积
-            if (start < replayFrom) return;
-        } else if (end < prevEnd) return; // 常规：只接受更新的行程
+        if (end < prevEnd) return; // 只接受更新的行程
         p.edit().putLong(vin+"_trip_start",start).putLong(vin+"_trip_end",end).putLong(vin+"_km",Double.doubleToRawLongBits(km)).apply();
         recompute(vin);
     }
@@ -115,37 +111,22 @@ public final class RangeDisplay {
     }
 
     /**
-     * 从行程数据推得的充电边界（相邻行程间电量上升）：
-     * 若当前累积包含边界前的行程，则切换——清空行程/效率/容量累积，
-     * 由调用方按升序重喂边界之后的行程重新学习。
+     * 电量下降窗口：由调用方（行程拉取）从最新窗口往回选出的第一个可用窗口。
+     * 窗口整体写入行程记录与样本（总里程 / 总掉电），容量与续航据此推导。
      */
-    public static synchronized void setChargeBoundary(String vin, long t) {
-        if (app == null || !vinOk(vin) || t <= 0) return;
-        SharedPreferences p = data();
-        long chargeT = p.getLong(vin+"_charge_t", 0);
-        if (t <= chargeT) {
-            // 已有同/更晚边界。但若样本为空（历史遗留：标记过边界但未成功重建，
-            // 例如重置学习数据前的旧版本写入），仍需打开重放窗口重建样本。
-            if (p.contains(vin+"_cal_km")) return;
-            if (chargeT > 0) {
-                p.edit().putLong(vin+"_replay_from", chargeT).apply();
-            }
-            return;
-        }
-        // 清掉充电前的效率/容量累积并打开重放窗口：随后 loadTrips 的喂循环会
-        // 重放边界之后的行程重建累积（_trip_* 保留，由重放逐条覆盖为最新一条）。
-        p.edit().putLong(vin+"_charge_t", t).putLong(vin+"_replay_from", t)
-            .remove(vin+"_cal_km").remove(vin+"_cal_drop").remove(vin+"_capacity")
-            .remove(vin+"_result_end").remove(vin+"_full")
-            .remove(vin+"_remaining").remove(vin+"_remaining_obs").remove(vin+"_remaining_avg_t")
+    public static synchronized void tripWindow(Context context, String vin, long firstStart, long lastEnd, double totalKm, int totalDrop) {
+        if (app == null) init(context);
+        if (!vinOk(vin) || firstStart <= 0 || lastEnd <= firstStart || lastEnd > System.currentTimeMillis()) return;
+        if (!Double.isFinite(totalKm) || totalKm < 1 || totalDrop < 2) return;
+        data().edit()
+            .putLong(vin+"_trip_start", firstStart)
+            .putLong(vin+"_trip_end", lastEnd)
+            .putLong(vin+"_km", Double.doubleToRawLongBits(totalKm))
+            .putLong(vin+"_cal_km", Double.doubleToRawLongBits(totalKm))
+            .putLong(vin+"_cal_drop", Double.doubleToRawLongBits(totalDrop))
+            .remove(vin+"_replay_from")
             .apply();
-        refreshWidgets();
-    }
-
-    /** 重放结束：关闭窗口。loadTrips 喂循环完成后调用。 */
-    public static void endReplay(String vin) {
-        if (app == null || !vinOk(vin)) return;
-        data().edit().remove(vin+"_replay_from").apply();
+        recompute(vin);
     }
 
     /** Recent-50km average consumption (kWh/100km) from the same cloud status response. */
@@ -212,7 +193,7 @@ public final class RangeDisplay {
                 // Integer SOC quantisation makes a 1-3% drop carry +/-20-30% error: a 9.2 km / 3%
                 // trip once produced 47 kWh while a 3.9 km / 2% trip produced 30 kWh for the same car.
                 // Qualifying trips are accumulated (sum km / sum drop) so the noise averages out.
-                if (prevEnd!=end && r.socDropPercentPoints>=5 && km>=8) {
+                if (prevEnd!=end && !p.contains(vin+"_cal_km") && r.socDropPercentPoints>=5 && km>=8) {
                     double sKm=Double.longBitsToDouble(p.getLong(vin+"_cal_km",0));
                     double sDrop=Double.longBitsToDouble(p.getLong(vin+"_cal_drop",0));
                     if (!Double.isFinite(sKm) || sKm<0 || sKm>5000) sKm=0;

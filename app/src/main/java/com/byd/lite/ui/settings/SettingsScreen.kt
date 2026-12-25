@@ -185,7 +185,9 @@ fun SettingsScreen(onLoggedOut: () -> Unit = {}) {
         item(key = "about") {
             SectionCard {
                 CardTitle("关于")
-                InfoRow("版本", "2.0.0")
+                InfoRow("版本", try {
+    context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "?"
+} catch (_: Exception) { "?" })
                 InfoRow("数据源模式", mode.name)
             }
         }

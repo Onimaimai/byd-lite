@@ -209,7 +209,10 @@ private fun RealtimeStatusCard(state: com.byd.lite.data.VehicleState) {
             "后备箱" to if (state.trunkOpen) "已打开" else "已关闭",
         )
         pairs.chunked(2).forEach { rowItems ->
-            Row(Modifier.fillMaxWidth()) {
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(24.dp),
+            ) {
                 rowItems.forEach { (label, value) ->
                     Row(
                         Modifier

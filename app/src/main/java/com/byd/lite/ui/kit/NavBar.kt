@@ -36,7 +36,8 @@ fun KitFloatingNavBar(
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(32.dp)
+    // Miuix：大圆角悬浮胶囊；COUI：更收敛的圆角条
+    val shape = RoundedCornerShape(if (colors.cardCorner >= 20.dp) 34.dp else 26.dp)
     Box(
         modifier
             .shadow(elevation = 12.dp, shape = shape, clip = false)

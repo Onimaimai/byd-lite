@@ -1,6 +1,7 @@
 package com.byd.lite.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -36,14 +37,17 @@ fun SectionCard(
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
 ) {
     val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(18.dp)
-    val base = Modifier
+    val shape = RoundedCornerShape(colors.cardCorner)
+    var base = Modifier
         .fillMaxWidth()
         .clip(shape)
         .background(colors.container)
+    // COUI（ColorOS）：卡片带细描边；Miuix（HyperOS）：纯净大圆角无描边
+    if (colors.cardStroke != null) base = base.border(0.75.dp, colors.cardStroke, shape)
     val m = if (onClick != null) base.clickable(onClick = onClick) else base
+    val vPad = if (colors.cardCorner >= 20.dp) 14.dp else 12.dp
     Column(
-        modifier = m.then(modifier).padding(horizontal = 16.dp, vertical = 14.dp),
+        modifier = m.then(modifier).padding(horizontal = 16.dp, vertical = vPad),
         verticalArrangement = Arrangement.spacedBy(6.dp),
         content = content,
     )
@@ -52,10 +56,12 @@ fun SectionCard(
 /** 卡片标题（左对齐加粗）。 */
 @Composable
 fun CardTitle(text: String, modifier: Modifier = Modifier) {
+    // Miuix（HyperOS）大标题风格；COUI（ColorOS）更小更轻
+    val big = LocalAppColors.current.cardCorner >= 20.dp
     Label(
         text = text,
         color = LocalAppColors.current.onBackground,
-        size = 15,
+        size = if (big) 17 else 14,
         bold = true,
         modifier = modifier,
     )

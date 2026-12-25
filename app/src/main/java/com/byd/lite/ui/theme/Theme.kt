@@ -8,6 +8,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import io.github.suqi8.coui.kmp.theme.COUITheme
 import io.github.suqi8.coui.kmp.theme.darkColorScheme as couiDark
 import io.github.suqi8.coui.kmp.theme.lightColorScheme as couiLight
@@ -28,6 +30,10 @@ data class AppColors(
     val surface: Color,
     val container: Color,
     val isDark: Boolean,
+    /** 卡片圆角（Miuix 大圆角 / COUI 中圆角）。 */
+    val cardCorner: Dp,
+    /** 卡片描边（COUI 有细描边，Miuix 无）。 */
+    val cardStroke: Color? = null,
 )
 
 val LocalAppColors = staticCompositionLocalOf<AppColors> {
@@ -66,6 +72,7 @@ fun AppTheme(
                     surface = cs.surface,
                     container = cs.surfaceContainer,
                     isDark = dark,
+                    cardCorner = 24.dp,
                 ),
                 LocalUiStyle provides style,
             ) { content() }
@@ -84,6 +91,8 @@ fun AppTheme(
                     surface = cs.surface,
                     container = cs.surfaceContainerHighest,
                     isDark = dark,
+                    cardCorner = 14.dp,
+                    cardStroke = if (dark) Color(0x14FFFFFF) else Color(0x0F000000),
                 ),
                 LocalUiStyle provides style,
             ) { content() }

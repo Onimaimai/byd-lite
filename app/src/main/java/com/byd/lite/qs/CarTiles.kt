@@ -10,8 +10,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.plus
 
 /**
  * 磁贴基类：乐观切换 + 发指令 + 回真状态。
@@ -33,10 +31,14 @@ abstract class BaseCarTileService : TileService() {
     override fun onClick() {
         CarController.ensureInit(this)
         if (CarController.busy.value) return
+        // 立即乐观切换为点下状态；指令与车况刷新完成后由 updateTile() 用真实状态纠正
         onOptimisticToggle()
         scope.launch {
-            sendCommand()
-            updateTile()
+            try {
+                sendCommand()
+            } finally {
+                updateTile()
+            }
         }
     }
 
@@ -53,18 +55,20 @@ abstract class BaseCarTileService : TileService() {
         tile.updateTile()
     }
 
-    protected fun toggleLock() {
+    // suspend 直发（不再内嵌 launch）：onClick 的外层协程会等待指令完成，
+    // 之后 updateTile() 用刷新后的真实车况纠正磁贴状态。
+    protected suspend fun toggleLock() {
         val locked = CarController.currentState().locked
-        scope.launch { CarController.send(if (locked) ControlCommand.UNLOCK else ControlCommand.LOCK) }
+        CarController.send(if (locked) ControlCommand.UNLOCK else ControlCommand.LOCK)
     }
 
-    protected fun toggleAc() {
+    protected suspend fun toggleAc() {
         val acOn = CarController.currentState().acOn
-        scope.launch { CarController.send(if (acOn) ControlCommand.AC_OFF else ControlCommand.AC_ON) }
+        CarController.send(if (acOn) ControlCommand.AC_OFF else ControlCommand.AC_ON)
     }
 
-    protected fun findCar() {
-        scope.launch { CarController.send(ControlCommand.FIND_CAR) }
+    protected suspend fun findCar() {
+        CarController.send(ControlCommand.FIND_CAR)
     }
 
     protected abstract fun onOptimisticToggle()

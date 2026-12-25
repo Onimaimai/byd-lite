@@ -137,7 +137,8 @@ private fun VehicleHeader(state: com.byd.lite.data.VehicleState) {
                     RangeDisplay.homeText(state.rangeKm, state.vin)
                 }
                 val estimated = rangeText.endsWith("·动态")
-                val rangeValue = rangeText.substringBefore('·')
+                // 大字只显示数字（与电量的 "64" 对称），单位并入下方小标签
+                val rangeValue = rangeText.substringBefore('·').removeSuffix(" km").trim()
                 BasicText(
                     rangeValue,
                     style = TextStyle(
@@ -148,7 +149,7 @@ private fun VehicleHeader(state: com.byd.lite.data.VehicleState) {
                     maxLines = 1,
                 )
                 BasicText(
-                    if (state.charging && state.chargePowerKw > 0) "续航 · 充电 %.1f kW".format(state.chargePowerKw) else "续航",
+                    if (state.charging && state.chargePowerKw > 0) "续航 km · 充电 %.1f kW".format(state.chargePowerKw) else "续航 km",
                     style = TextStyle(colors.onBackgroundVariant, 12.sp),
                 )
             }

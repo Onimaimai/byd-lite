@@ -39,7 +39,9 @@ data class AcItem(
 data class RemoteAcDefaults(
     var tempC: Int = 24,
     var durationMin: Int = 10,
-    var cycleMode: Int = 2
+    var cycleMode: Int = 2,
+    /** 开空调指令的自定义参数（键值 → 附加/覆盖到 controlParamsMap） */
+    var custom: Map<String, String> = emptyMap()
 )
 
 /**
@@ -216,6 +218,16 @@ object AcScheduleEngine {
             d.cycleMode = old.getInt("cycleMode", 2)
             saveRemoteDefaults(context, d)
         }
+        d.custom = try {
+            val raw = context.getSharedPreferences(PREF_DEFAULTS, Context.MODE_PRIVATE)
+                .getString("custom_json", null)
+            if (raw == null) emptyMap() else {
+                val o = JSONObject(raw)
+                val out = LinkedHashMap<String, String>()
+                o.keys().forEach { k -> o.optString(k, "")?.let { v -> if (v.isNotBlank()) out[k] = v } }
+                out
+            }
+        } catch (_: Throwable) { emptyMap() }
         return d
     }
 
@@ -226,6 +238,7 @@ object AcScheduleEngine {
             .putInt("tempC", d.tempC.coerceIn(16, 32))
             .putInt("durationMin", d.durationMin)
             .putInt("cycleMode", d.cycleMode)
+            .putString("custom_json", JSONObject(d.custom.mapValues { it.value }).toString())
             .apply()
     }
 
@@ -236,11 +249,15 @@ object AcScheduleEngine {
      * timeSpan: 1..5 对应 10/15/20/25/30 分钟（m7.a.getDuration / autoDuration）。
      */
     @JvmStatic
-    fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int): JSONObject {
-        // 开空调只携带循环模式与时长（其余参数一律不带）
+    fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int, overrides: Map<String, String> = emptyMap()): JSONObject {
+        // 开空调基础参数：循环模式与时长；overrides（自定义参数）中的键值附加/覆盖
         val params = JSONObject()
         params.put("cycleMode", cycleMode)
         params.put("timeSpan", span(durationMin))
+        overrides.forEach { (k, v) ->
+            val i = v.trim().toIntOrNull()
+            if (i != null) params.put(k, i) else params.put(k, v.trim())
+        }
         return params
     }
 

@@ -263,11 +263,16 @@ private fun span(min: Int): Int = when {
     else -> 5
 }
 
-private fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int): JSONObject {
-    // 开空调只携带循环模式与时长（其余参数一律不带）
-    return JSONObject()
+private fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int, overrides: Map<String, String> = emptyMap()): JSONObject {
+    // 开空调基础参数：循环模式与时长；自定义参数附加/覆盖
+    val p = JSONObject()
         .put("cycleMode", cycleMode)
         .put("timeSpan", span(durationMin))
+    overrides.forEach { (k, v) ->
+        val i = v.trim().toIntOrNull()
+        if (i != null) p.put(k, i) else p.put(k, v.trim())
+    }
+    return p
 }
 
 private fun flatten(json: JSONObject): HashMap<String, Any?> {

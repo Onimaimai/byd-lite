@@ -6,6 +6,9 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.gestures.DraggableState
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -18,6 +21,7 @@ import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -27,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.byd.lite.data.cloud.CloudConfigStore
 import com.byd.lite.trip.registerRecentTripItem
@@ -64,18 +69,38 @@ fun AppRoot(open: String? = null) {
         mutableStateOf(CloudConfigStore.config.username.isBlank())
     }
 
+    // 全局左右滑动切换底栏 tab
+    val density = LocalDensity.current
+    val swipeThreshold = with(density) { 72.dp.toPx() }
+    val swipeAccum = remember { mutableFloatStateOf(0f) }
+    val dragState = remember { DraggableState { swipeAccum.floatValue += it } }
+    fun handleSwipeEnd() {
+        val dx = swipeAccum.floatValue
+        swipeAccum.floatValue = 0f
+        when {
+            dx < -swipeThreshold && current < tabs.size - 1 -> current++
+            dx > swipeThreshold && current > 0 -> current--
+        }
+    }
+
     Box(Modifier.fillMaxSize()) {
         AnimatedContent(
             targetState = current,
             transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) },
             label = "tab",
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .draggable(
+                    orientation = Orientation.Horizontal,
+                    state = dragState,
+                    onDragStopped = { handleSwipeEnd() },
+                ),
         ) { index ->
             Box(
                 Modifier
                     .fillMaxSize()
                     .statusBarsPadding()
-                    .padding(bottom = 122.dp)
+                    .padding(bottom = 100.dp)
             ) {
                 when (index) {
                     0 -> HomeScreen()
@@ -90,11 +115,12 @@ fun AppRoot(open: String? = null) {
             com.byd.lite.ui.FirstLaunchLoginDialog(onDismiss = { showLogin = false })
         }
 
-        // 悬浮底栏：外层 Box 承担贴底居中定位（库组件自身不定位）
+        // 悬浮底栏：外层 Box 承担贴底居中定位，贴近屏幕底部
         Box(
             Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = 12.dp),
+                .fillMaxWidth()
+                .padding(start = 12.dp, end = 12.dp, bottom = 6.dp),
         ) {
             KitFloatingNavBar(
                 items = tabs.map { it.label to it.icon },

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">比亚迪轻控</string>
+    <string name="tile_ac">空调</string>
+    <string name="tile_car_door">车门</string>
+    <string name="tile_find_car">寻车</string>
+    <string name="widget_description">显示车辆状态并快捷控车</string>
+    <string name="widget_large_name">车辆控制（大）</string>
+    <string name="widget_small_name">车辆控制（小）</string>
+</resources>

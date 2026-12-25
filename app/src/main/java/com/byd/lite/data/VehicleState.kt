@@ -1,0 +1,56 @@
+package com.byd.lite.data
+
+/**
+ * 四门开关状态。
+ */
+data class DoorState(
+    val frontLeft: Boolean = false,
+    val frontRight: Boolean = false,
+    val rearLeft: Boolean = false,
+    val rearRight: Boolean = false,
+) {
+    val anyOpen: Boolean
+        get() = frontLeft || frontRight || rearLeft || rearRight
+
+    val openCount: Int
+        get() = listOf(frontLeft, frontRight, rearLeft, rearRight).count { it }
+}
+
+/**
+ * 车辆状态不可变快照（29 字段，字段顺序即 copy/component 顺序，勿调整）。
+ */
+data class VehicleState(
+    val modelName: String = "汉 EV 四驱旗舰型",
+    val plate: String = "粤B·D12345",
+    val imageUrl: String = "",
+    val vin: String = "LGXCE6CB0N0000001",
+    val online: Boolean = true,
+    val locked: Boolean = true,
+    val doors: DoorState = DoorState(),
+    val windowsOpen: Boolean = false,
+    val trunkOpen: Boolean = false,
+    val skyWindowOpen: Boolean = false,
+    val batteryPercent: Int = 82,
+    val rangeKm: Int = 512,
+    val charging: Boolean = false,
+    val chargePowerKw: Double = 0.0,
+    val acOn: Boolean = false,
+    val acTempC: Double = 24.0,
+    val cycleMode: Int = 0,
+    val insideTempC: Double = 27.0,
+    val outsideTempC: Double = 21.0,
+    val tirePressureOk: Boolean = true,
+    val tireFl: Double = 0.0,
+    val tireFr: Double = 0.0,
+    val tireRl: Double = 0.0,
+    val tireRr: Double = 0.0,
+    val odometerKm: Int = 12345,
+    val location: String = "深圳市坪山区比亚迪总部",
+    val lat: Double = 0.0,
+    val lon: Double = 0.0,
+    val updatedAt: Long = System.currentTimeMillis(),
+) {
+    /** 四门全关的便捷属性（原版用于首页头部文案）。 */
+    val doorsClosed: Boolean
+        get() = !doors.anyOpen
+}

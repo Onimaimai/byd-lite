@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <id name="btn_ac" />
+    <id name="btn_find" />
+    <id name="btn_lock" />
+    <id name="btn_refresh" />
+    <id name="btn_trunk" />
+    <id name="tv_battery" />
+    <id name="tv_car_name" />
+    <id name="tv_range" />
+    <id name="tv_refresh_time" />
+    <id name="tv_status" />
+    <id name="widget_root" />
+</resources>

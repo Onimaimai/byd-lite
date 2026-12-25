@@ -75,6 +75,12 @@ fun AppRoot(open: String? = null) {
         pageCount = { tabs.size },
     )
 
+    // 未登录：整页登录页，不渲染主界面与底栏
+    if (showLogin) {
+        com.byd.lite.ui.LoginScreen(onDone = { showLogin = false })
+        return
+    }
+
     Box(Modifier.fillMaxSize()) {
         androidx.compose.foundation.pager.HorizontalPager(
             state = pagerState,
@@ -92,10 +98,6 @@ fun AppRoot(open: String? = null) {
                     3 -> SettingsScreen()
                 }
             }
-        }
-
-        if (showLogin) {
-            com.byd.lite.ui.FirstLaunchLoginDialog(onDismiss = { showLogin = false })
         }
 
         // 悬浮底栏：外层 Box 承担贴底居中定位，贴近屏幕底部

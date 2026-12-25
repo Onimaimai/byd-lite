@@ -60,32 +60,71 @@ fun SettingsScreen() {
                 InfoRow("账号", config.username.ifBlank { "未设置" })
                 InfoRow("VIN", config.vin.ifBlank { "自动匹配" })
                 Spacer(Modifier.height(6.dp))
+                // 已登录：隐藏账号/密码输入，提供重新登录与退出登录
+                var reloginMode by remember { mutableStateOf(false) }
+                val loggedIn = config.username.isNotBlank()
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    KitTextField(
-                        value = config.username,
-                        onValueChange = { config = config.copy(username = it) },
-                        label = "账号（手机号）",
-                    )
-                    KitTextField(
-                        value = config.password,
-                        onValueChange = { config = config.copy(password = it) },
-                        label = "密码",
-                        password = true,
-                    )
-                    KitButton(
-                        text = "保存并连接云端",
-                        modifier = Modifier.fillMaxWidth(),
-                        onClick = {
-                            if (config.username.isBlank() || config.password.isBlank()) {
-                                Toast.makeText(context, "请填写账号和密码", Toast.LENGTH_SHORT).show()
-                                return@KitButton
+                    if (!loggedIn || reloginMode) {
+                        KitTextField(
+                            value = config.username,
+                            onValueChange = { config = config.copy(username = it) },
+                            label = "账号（手机号）",
+                        )
+                        KitTextField(
+                            value = config.password,
+                            onValueChange = { config = config.copy(password = it) },
+                            label = "密码",
+                            password = true,
+                        )
+                        Row(Modifier.fillMaxWidth()) {
+                            KitButton(
+                                text = if (reloginMode) "重新连接" else "保存并连接云端",
+                                modifier = Modifier.weight(1f),
+                                onClick = {
+                                    if (config.username.isBlank() || config.password.isBlank()) {
+                                        Toast.makeText(context, "请填写账号和密码", Toast.LENGTH_SHORT).show()
+                                        return@KitButton
+                                    }
+                                    CloudConfigStore.save(context, config)
+                                    config = CloudConfigStore.regenerateDeviceIdentity(context)
+                                    CarController.switchSource(SourceMode.Cloud)
+                                    reloginMode = false
+                                    Toast.makeText(context, "已切换到云端数据源，下拉首页测试连接", Toast.LENGTH_SHORT).show()
+                                },
+                            )
+                            if (reloginMode) {
+                                Spacer(Modifier.padding(2.dp))
+                                KitButton(
+                                    text = "取消",
+                                    modifier = Modifier.weight(1f),
+                                    onClick = {
+                                        config = CloudConfigStore.config
+                                        reloginMode = false
+                                    },
+                                )
                             }
-                            CloudConfigStore.save(context, config)
-                            config = CloudConfigStore.regenerateDeviceIdentity(context)
-                            CarController.switchSource(SourceMode.Cloud)
-                            Toast.makeText(context, "已切换到云端数据源，下拉首页测试连接", Toast.LENGTH_SHORT).show()
-                        },
-                    )
+                        }
+                    } else {
+                        Row(Modifier.fillMaxWidth()) {
+                            KitButton(
+                                text = "重新登录",
+                                modifier = Modifier.weight(1f),
+                                onClick = { reloginMode = true },
+                            )
+                            Spacer(Modifier.padding(2.dp))
+                            KitButton(
+                                text = "退出登录",
+                                modifier = Modifier.weight(1f),
+                                onClick = {
+                                    val cleared = CloudConfigStore.config.copy(username = "", password = "")
+                                    CloudConfigStore.save(context, cleared)
+                                    CloudConfigStore.clearSession(context)
+                                    config = CloudConfigStore.config
+                                    Toast.makeText(context, "已退出登录", Toast.LENGTH_SHORT).show()
+                                },
+                            )
+                        }
+                    }
                 }
             }
         }

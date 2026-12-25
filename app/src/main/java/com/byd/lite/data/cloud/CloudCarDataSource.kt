@@ -238,7 +238,7 @@ private fun bookingAirParams(context: Context, base: JSONObject?): JSONObject {
     } catch (_: Throwable) { emptyMap() }
     val booking = JSONObject()
     booking.put("acSwitch", custom["acSwitch"]?.trim()?.toIntOrNull() ?: 1)
-    booking.put("bookingTime", System.currentTimeMillis() / 1000L + (custom["bookingDelaySec"]?.trim()?.toIntOrNull() ?: 60L))
+    booking.put("bookingTime", System.currentTimeMillis() / 1000L + (custom["bookingDelaySec"]?.trim()?.toIntOrNull() ?: 60))
     booking.put("copilotSettingTemp", base?.optInt("copilotSettingTemp", 0) ?: 0)
     booking.put("cycleMode", base?.optInt("cycleMode", 2) ?: 2)
     booking.put("mainSettingTemp", base?.optInt("mainSettingTemp", 8) ?: 8)

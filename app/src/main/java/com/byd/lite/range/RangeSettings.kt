@@ -101,7 +101,7 @@ private fun RangeLearningCard() {
         com.byd.lite.ui.kit.KitTextField(
             value = input,
             onValueChange = { input = it },
-            label = "如 33",
+            label = "",
             modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
         )
         androidx.compose.foundation.layout.Row(

@@ -4,6 +4,8 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.gestures.DraggableState
@@ -97,7 +99,16 @@ fun AppRoot(open: String? = null) {
     Box(Modifier.fillMaxSize()) {
         AnimatedContent(
             targetState = current,
-            transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) },
+            transitionSpec = {
+                val forward = targetState > initialState
+                (
+                    slideInHorizontally(tween(240)) { if (forward) it / 4 else -it / 4 } +
+                        fadeIn(tween(180))
+                    ) togetherWith (
+                    slideOutHorizontally(tween(240)) { if (forward) -it / 4 else it / 4 } +
+                        fadeOut(tween(140))
+                    )
+            },
             label = "tab",
             modifier = Modifier
                 .fillMaxSize()

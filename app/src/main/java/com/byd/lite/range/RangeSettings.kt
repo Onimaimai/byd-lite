@@ -93,11 +93,16 @@ private fun RangeLearningCard() {
             modifier = Modifier.padding(top = 4.dp, end = 12.dp),
             style = TextStyle(color = LocalAppColors.current.onBackgroundVariant, fontSize = 12.sp, lineHeight = 16.sp)
         )
+        BasicText(
+            "电池容量（kWh，手动校准，留空则自学习）",
+            modifier = Modifier.padding(top = 8.dp, end = 12.dp),
+            style = TextStyle(color = LocalAppColors.current.onBackground, fontSize = 13.sp)
+        )
         com.byd.lite.ui.kit.KitTextField(
             value = input,
             onValueChange = { input = it },
-            label = "电池容量 kWh（手动校准，留空自学习）",
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            label = "如 33",
+            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
         )
         androidx.compose.foundation.layout.Row(
             modifier = Modifier.padding(top = 8.dp),

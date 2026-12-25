@@ -78,8 +78,8 @@ fun HomeScreen(onOpenSchedule: () -> Unit = {}) {
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             item(key = "vehicle_header") { VehicleHeader(state) }
-            item(key = "realtime_status") { RealtimeStatusCard(state) }
             item(key = "quick_control") { QuickControlCard(state, busy, capabilities) }
+            item(key = "realtime_status") { RealtimeStatusCard(state) }
         }
     }
 }
@@ -113,7 +113,7 @@ private fun VehicleHeader(state: com.byd.lite.data.VehicleState) {
                 )
             }
         }
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(8.dp))
         Row(
             Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.Bottom,
@@ -122,12 +122,12 @@ private fun VehicleHeader(state: com.byd.lite.data.VehicleState) {
                 Row(verticalAlignment = Alignment.Bottom) {
                     BasicText(
                         "${state.batteryPercent}",
-                        style = TextStyle(colors.onBackground, 44.sp, FontWeight.Bold),
+                        style = TextStyle(colors.onBackground, 36.sp, FontWeight.Bold),
                     )
                     BasicText(
                         "%",
-                        style = TextStyle(colors.onBackground, 20.sp, FontWeight.Bold),
-                        modifier = Modifier.padding(start = 2.dp, bottom = 6.dp),
+                        style = TextStyle(colors.onBackground, 17.sp, FontWeight.Bold),
+                        modifier = Modifier.padding(start = 2.dp, bottom = 5.dp),
                     )
                 }
                 BasicText(
@@ -151,7 +151,7 @@ private fun VehicleHeader(state: com.byd.lite.data.VehicleState) {
                         rangeValue,
                         style = TextStyle(
                             if (estimated) Color(0xFF34C759) else colors.onBackground,
-                            44.sp,
+                            36.sp,
                             FontWeight.Bold,
                         ),
                         maxLines = 1,
@@ -160,10 +160,10 @@ private fun VehicleHeader(state: com.byd.lite.data.VehicleState) {
                         "km",
                         style = TextStyle(
                             if (estimated) Color(0xFF34C759) else colors.onBackground,
-                            20.sp,
+                            17.sp,
                             FontWeight.Bold,
                         ),
-                        modifier = Modifier.padding(start = 2.dp, bottom = 6.dp),
+                        modifier = Modifier.padding(start = 2.dp, bottom = 5.dp),
                     )
                 }
                 BasicText(

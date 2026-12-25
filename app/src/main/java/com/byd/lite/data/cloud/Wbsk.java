@@ -5,7 +5,7 @@ import java.nio.ByteOrder;
 import java.util.Arrays;
 import java.util.Base64;
 import kotlin.Metadata;
-import kotlin.UByte;
+
 import kotlin.collections.ArraysKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.CharsKt;
@@ -126,7 +126,7 @@ public final class Wbsk {
         }
         int[] iArr = new int[256];
         for (int i = 0; i < 256; i++) {
-            iArr[i] = bArrDecode[i] & UByte.MAX_VALUE;
+            iArr[i] = bArrDecode[i] & 255;
         }
         return iArr;
     }
@@ -183,7 +183,7 @@ public final class Wbsk {
         if (bArrHexToBytes.length < 5) {
             throw new IllegalArgumentException(("WBC key blob too short: " + bArrHexToBytes.length).toString());
         }
-        int i2 = (bArrHexToBytes[0] & UByte.MAX_VALUE) ^ (bArrHexToBytes[3] & UByte.MAX_VALUE);
+        int i2 = (bArrHexToBytes[0] & 255) ^ (bArrHexToBytes[3] & 255);
         byte[] bArr = new byte[bArrHexToBytes.length - 4];
         int length = bArrHexToBytes.length;
         for (int i3 = 4; i3 < length; i3++) {
@@ -237,12 +237,12 @@ public final class Wbsk {
         byte[] bArr2 = new byte[16];
         byte[] bArr3 = new byte[16];
         for (int i = 0; i < 16; i++) {
-            bArr[i] = (byte) sFn(ge, data[i] & UByte.MAX_VALUE, key[i] & UByte.MAX_VALUE);
+            bArr[i] = (byte) sFn(ge, data[i] & 255, key[i] & 255);
         }
         for (int i2 = 1; i2 < rounds; i2++) {
             for (int i3 = 0; i3 < 4; i3++) {
                 int i4 = i3 * 4;
-                int i5 = me[bArr[i4] & UByte.MAX_VALUE];
+                int i5 = me[bArr[i4] & 255];
                 bArr2[i4] = (byte) (i5 >>> 24);
                 bArr2[i4 + 1] = (byte) (i5 >>> 16);
                 bArr2[i4 + 2] = (byte) (i5 >>> 8);
@@ -250,7 +250,7 @@ public final class Wbsk {
             }
             int[] iArr = {5, 9, 13, 1};
             for (int i6 = 0; i6 < 4; i6++) {
-                int i7 = he[bArr[iArr[i6]] & UByte.MAX_VALUE];
+                int i7 = he[bArr[iArr[i6]] & 255];
                 int i8 = i6 * 4;
                 bArr3[i8] = (byte) (i7 >>> 24);
                 bArr3[i8 + 1] = (byte) (i7 >>> 16);
@@ -258,11 +258,11 @@ public final class Wbsk {
                 bArr3[i8 + 3] = (byte) i7;
             }
             for (int i9 = 0; i9 < 16; i9++) {
-                bArr2[i9] = (byte) sFn(kRound, bArr2[i9] & UByte.MAX_VALUE, bArr3[i9] & UByte.MAX_VALUE);
+                bArr2[i9] = (byte) sFn(kRound, bArr2[i9] & 255, bArr3[i9] & 255);
             }
             int[] iArr2 = {10, 14, 2, 6};
             for (int i10 = 0; i10 < 4; i10++) {
-                int i11 = te[bArr[iArr2[i10]] & UByte.MAX_VALUE];
+                int i11 = te[bArr[iArr2[i10]] & 255];
                 int i12 = i10 * 4;
                 bArr3[i12] = (byte) (i11 >>> 24);
                 bArr3[i12 + 1] = (byte) (i11 >>> 16);
@@ -270,11 +270,11 @@ public final class Wbsk {
                 bArr3[i12 + 3] = (byte) i11;
             }
             for (int i13 = 0; i13 < 16; i13++) {
-                bArr2[i13] = (byte) sFn(kRound, bArr2[i13] & UByte.MAX_VALUE, bArr3[i13] & UByte.MAX_VALUE);
+                bArr2[i13] = (byte) sFn(kRound, bArr2[i13] & 255, bArr3[i13] & 255);
             }
             int[] iArr3 = {15, 3, 7, 11};
             for (int i14 = 0; i14 < 4; i14++) {
-                int i15 = se[bArr[iArr3[i14]] & UByte.MAX_VALUE];
+                int i15 = se[bArr[iArr3[i14]] & 255];
                 int i16 = i14 * 4;
                 bArr3[i16] = (byte) (i15 >>> 24);
                 bArr3[i16 + 1] = (byte) (i15 >>> 16);
@@ -282,21 +282,21 @@ public final class Wbsk {
                 bArr3[i16 + 3] = (byte) i15;
             }
             for (int i17 = 0; i17 < 16; i17++) {
-                bArr2[i17] = (byte) sFn(kRound, bArr2[i17] & UByte.MAX_VALUE, bArr3[i17] & UByte.MAX_VALUE);
+                bArr2[i17] = (byte) sFn(kRound, bArr2[i17] & 255, bArr3[i17] & 255);
             }
             int i18 = i2 * 16;
             for (int i19 = 0; i19 < 16; i19++) {
-                bArr[i19] = (byte) sFn(kRound, bArr2[i19] & UByte.MAX_VALUE, key[i18 + i19] & UByte.MAX_VALUE);
+                bArr[i19] = (byte) sFn(kRound, bArr2[i19] & 255, key[i18 + i19] & 255);
             }
         }
         int[] iArr4 = {0, 5, 10, 15, 4, 9, 14, 3, 8, 13, 2, 7, 12, 1, 6, 11};
         for (int i20 = 0; i20 < 16; i20++) {
-            bArr2[i20] = (byte) ye[bArr[iArr4[i20]] & UByte.MAX_VALUE];
+            bArr2[i20] = (byte) ye[bArr[iArr4[i20]] & 255];
         }
         byte[] bArr4 = new byte[16];
         int i21 = rounds * 16;
         for (int i22 = 0; i22 < 16; i22++) {
-            bArr4[i22] = (byte) sFn(be, bArr2[i22] & UByte.MAX_VALUE, key[i21 + i22] & UByte.MAX_VALUE);
+            bArr4[i22] = (byte) sFn(be, bArr2[i22] & 255, key[i21 + i22] & 255);
         }
         return bArr4;
     }
@@ -306,12 +306,12 @@ public final class Wbsk {
         byte[] bArr2 = new byte[16];
         byte[] bArr3 = new byte[16];
         for (int i = 0; i < 16; i++) {
-            bArr[i] = (byte) sFn(beInit, data[i] & UByte.MAX_VALUE, key[i] & UByte.MAX_VALUE);
+            bArr[i] = (byte) sFn(beInit, data[i] & 255, key[i] & 255);
         }
         for (int i2 = 1; i2 < rounds; i2++) {
             for (int i3 = 0; i3 < 4; i3++) {
                 int i4 = i3 * 4;
-                int i5 = ve[bArr[i4] & UByte.MAX_VALUE];
+                int i5 = ve[bArr[i4] & 255];
                 bArr2[i4] = (byte) (i5 >>> 24);
                 bArr2[i4 + 1] = (byte) (i5 >>> 16);
                 bArr2[i4 + 2] = (byte) (i5 >>> 8);
@@ -319,7 +319,7 @@ public final class Wbsk {
             }
             int[] iArr = {13, 1, 5, 9};
             for (int i6 = 0; i6 < 4; i6++) {
-                int i7 = we[bArr[iArr[i6]] & UByte.MAX_VALUE];
+                int i7 = we[bArr[iArr[i6]] & 255];
                 int i8 = i6 * 4;
                 bArr3[i8] = (byte) (i7 >>> 24);
                 bArr3[i8 + 1] = (byte) (i7 >>> 16);
@@ -327,11 +327,11 @@ public final class Wbsk {
                 bArr3[i8 + 3] = (byte) i7;
             }
             for (int i9 = 0; i9 < 16; i9++) {
-                bArr2[i9] = (byte) sFn(xRound, bArr2[i9] & UByte.MAX_VALUE, bArr3[i9] & UByte.MAX_VALUE);
+                bArr2[i9] = (byte) sFn(xRound, bArr2[i9] & 255, bArr3[i9] & 255);
             }
             int[] iArr2 = {10, 14, 2, 6};
             for (int i10 = 0; i10 < 4; i10++) {
-                int i11 = ie[bArr[iArr2[i10]] & UByte.MAX_VALUE];
+                int i11 = ie[bArr[iArr2[i10]] & 255];
                 int i12 = i10 * 4;
                 bArr3[i12] = (byte) (i11 >>> 24);
                 bArr3[i12 + 1] = (byte) (i11 >>> 16);
@@ -339,11 +339,11 @@ public final class Wbsk {
                 bArr3[i12 + 3] = (byte) i11;
             }
             for (int i13 = 0; i13 < 16; i13++) {
-                bArr2[i13] = (byte) sFn(xRound, bArr2[i13] & UByte.MAX_VALUE, bArr3[i13] & UByte.MAX_VALUE);
+                bArr2[i13] = (byte) sFn(xRound, bArr2[i13] & 255, bArr3[i13] & 255);
             }
             int[] iArr3 = {7, 11, 15, 3};
             for (int i14 = 0; i14 < 4; i14++) {
-                int i15 = ne[bArr[iArr3[i14]] & UByte.MAX_VALUE];
+                int i15 = ne[bArr[iArr3[i14]] & 255];
                 int i16 = i14 * 4;
                 bArr3[i16] = (byte) (i15 >>> 24);
                 bArr3[i16 + 1] = (byte) (i15 >>> 16);
@@ -351,21 +351,21 @@ public final class Wbsk {
                 bArr3[i16 + 3] = (byte) i15;
             }
             for (int i17 = 0; i17 < 16; i17++) {
-                bArr2[i17] = (byte) sFn(xRound, bArr2[i17] & UByte.MAX_VALUE, bArr3[i17] & UByte.MAX_VALUE);
+                bArr2[i17] = (byte) sFn(xRound, bArr2[i17] & 255, bArr3[i17] & 255);
             }
             int i18 = i2 * 16;
             for (int i19 = 0; i19 < 16; i19++) {
-                bArr[i19] = (byte) sFn(xRound, bArr2[i19] & UByte.MAX_VALUE, key[i18 + i19] & UByte.MAX_VALUE);
+                bArr[i19] = (byte) sFn(xRound, bArr2[i19] & 255, key[i18 + i19] & 255);
             }
         }
         int[] iArr4 = {0, 13, 10, 7, 4, 1, 14, 11, 8, 5, 2, 15, 12, 9, 6, 3};
         for (int i20 = 0; i20 < 16; i20++) {
-            bArr2[i20] = (byte) ee[bArr[iArr4[i20]] & UByte.MAX_VALUE];
+            bArr2[i20] = (byte) ee[bArr[iArr4[i20]] & 255];
         }
         byte[] bArr4 = new byte[16];
         int i21 = rounds * 16;
         for (int i22 = 0; i22 < 16; i22++) {
-            bArr4[i22] = (byte) sFn(de, bArr2[i22] & UByte.MAX_VALUE, key[i21 + i22] & UByte.MAX_VALUE);
+            bArr4[i22] = (byte) sFn(de, bArr2[i22] & 255, key[i21 + i22] & 255);
         }
         return bArr4;
     }
@@ -378,7 +378,7 @@ public final class Wbsk {
         for (int i = 0; i < length; i++) {
             byte[] bArr2 = new byte[16];
             for (int i2 = 0; i2 < 16; i2++) {
-                bArr2[i2] = (byte) (data[(i * 16) + i2] ^ (bArrCopyOf[i2] & UByte.MAX_VALUE));
+                bArr2[i2] = (byte) (data[(i * 16) + i2] ^ (bArrCopyOf[i2] & 255));
             }
             bArrCopyOf = encBlock(bArr2, key.getKeyData(), key.getNumRounds());
             System.arraycopy(bArrCopyOf, 0, bArr, i * 16, 16);
@@ -397,7 +397,7 @@ public final class Wbsk {
             byte[] bArrCopyOfRange = ArraysKt.copyOfRange(data, i2, i2 + 16);
             byte[] bArrDecBlock = decBlock(bArrCopyOfRange, key.getKeyData(), key.getNumRounds());
             for (int i3 = 0; i3 < 16; i3++) {
-                bArr[i2 + i3] = (byte) (bArrDecBlock[i3] ^ (bArrCopyOf[i3] & UByte.MAX_VALUE));
+                bArr[i2 + i3] = (byte) (bArrDecBlock[i3] ^ (bArrCopyOf[i3] & 255));
             }
             i++;
             bArrCopyOf = bArrCopyOfRange;
@@ -410,7 +410,7 @@ public final class Wbsk {
         byte[] bArr = new byte[length];
         for (int i = 0; i < length; i++) {
             byte b = data[i];
-            int i2 = b & UByte.MAX_VALUE;
+            int i2 = b & 255;
             int[] iArr = E;
             bArr[i] = (byte) (iArr[b & 15] | (iArr[i2 >> 4] << 4));
         }
@@ -422,7 +422,7 @@ public final class Wbsk {
         byte[] bArr = new byte[length];
         for (int i = 0; i < length; i++) {
             byte b = data[i];
-            int i2 = b & UByte.MAX_VALUE;
+            int i2 = b & 255;
             int[] iArr = Z;
             bArr[i] = (byte) (iArr[b & 15] | (iArr[i2 >> 4] << 4));
         }
@@ -434,7 +434,7 @@ public final class Wbsk {
         byte[] bArr = new byte[length];
         for (int i = 0; i < length; i++) {
             byte b = data[i];
-            int i2 = b & UByte.MAX_VALUE;
+            int i2 = b & 255;
             int[] iArr = L;
             bArr[i] = (byte) (iArr[b & 15] | (iArr[i2 >> 4] << 4));
         }
@@ -446,7 +446,7 @@ public final class Wbsk {
         byte[] bArr = new byte[length];
         for (int i = 0; i < length; i++) {
             byte b = data[i];
-            int i2 = b & UByte.MAX_VALUE;
+            int i2 = b & 255;
             int[] iArr = E;
             bArr[i] = (byte) (iArr[iArr[b & 15]] | (iArr[iArr[i2 >> 4]] << 4));
         }
@@ -469,10 +469,10 @@ public final class Wbsk {
 
     private final byte[] unpad(byte[] data) {
         int i;
-        if (data.length != 0 && (i = data[data.length - 1] & UByte.MAX_VALUE) >= 1 && i <= 16) {
+        if (data.length != 0 && (i = data[data.length - 1] & 255) >= 1 && i <= 16) {
             boolean allMatch = true;
             for (int length2 = data.length - i; length2 < data.length; length2++) {
-                if ((data[length2] & UByte.MAX_VALUE) != i) {
+                if ((data[length2] & 255) != i) {
                     allMatch = false;
                     break;
                 }

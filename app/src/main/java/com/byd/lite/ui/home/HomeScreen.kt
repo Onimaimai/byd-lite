@@ -80,7 +80,6 @@ fun HomeScreen(onOpenSchedule: () -> Unit = {}) {
             item(key = "vehicle_header") { VehicleHeader(state) }
             item(key = "realtime_status") { RealtimeStatusCard(state) }
             item(key = "quick_control") { QuickControlCard(state, busy, capabilities) }
-            com.byd.lite.trip.registerRecentTripItem(this)
         }
     }
 }

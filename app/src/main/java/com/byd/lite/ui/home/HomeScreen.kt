@@ -229,10 +229,10 @@ private fun RealtimeStatusCard(state: com.byd.lite.data.VehicleState) {
         }
         // 胎压：四轮两行两列（v1.x 独立显示）
         val tires = listOf(
-            "左前" to tireValue(state.tireFl),
-            "右前" to tireValue(state.tireFr),
-            "左后" to tireValue(state.tireRl),
-            "右后" to tireValue(state.tireRr),
+            "左前轮" to tireValue(state.tireFl),
+            "右前轮" to tireValue(state.tireFr),
+            "左后轮" to tireValue(state.tireRl),
+            "右后轮" to tireValue(state.tireRr),
         )
         tires.chunked(2).forEach { rowItems ->
             StatusPairRow(rowItems)

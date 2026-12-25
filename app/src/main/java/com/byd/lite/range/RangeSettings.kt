@@ -76,22 +76,14 @@ private fun RangeSwitchCard() {
 }
 
 
-/** 当前车辆 VIN（云端配置）。 */
-private fun currentVin(ctx: Context): String {
-    return try {
-        val prefs = ctx.getSharedPreferences("byd_lite_cloud", Context.MODE_PRIVATE)
-        prefs.getString("vin", "") ?: ""
-    } catch (_: Exception) { "" }
-}
-
-/** 动态续航学习参数：显示 + 手动容量 + 重置。 */
+/** 动态续航学习参数：显示 + 手动容量 + 重置。VIN 取自运行时车辆状态（支持「自动匹配 VIN」）。 */
 @Composable
 private fun RangeLearningCard() {
-    val ctx = LocalContext.current
-    val vin = remember { currentVin(ctx) }
+    val vehicle by com.byd.lite.data.CarController.state.collectAsState()
+    val vin = vehicle.vin
     if (vin.isBlank()) return
-    var summary by remember { mutableStateOf(com.byd.lite.range.RangeDisplay.learningSummary(vin)) }
-    var manual by remember { mutableStateOf(com.byd.lite.range.RangeDisplay.manualCapacity(vin)) }
+    var summary by remember(vin) { mutableStateOf(com.byd.lite.range.RangeDisplay.learningSummary(vin)) }
+    var manual by remember(vin) { mutableStateOf(com.byd.lite.range.RangeDisplay.manualCapacity(vin)) }
     var input by remember(manual) { mutableStateOf(if (manual > 0) java.text.DecimalFormat("#.#").format(manual) else "") }
     SectionCard {
         CardTitle("续航学习数据")

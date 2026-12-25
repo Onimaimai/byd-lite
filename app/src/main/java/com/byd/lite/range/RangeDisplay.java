@@ -95,9 +95,11 @@ public final class RangeDisplay {
         if (manual > 0) sb.append("容量（手动）: ").append(round1(manual)).append(" kWh\n");
         else if (cap >= 5 && cap <= 200) sb.append("容量（学习）: ").append(round1(cap)).append(" kWh\n");
         if (avg >= 1 && avg <= 100) {
+            double avgBase=Double.longBitsToDouble(p.getLong(vin+"_avg_base",0));
             double avgLong=Double.longBitsToDouble(p.getLong(vin+"_avg_long",0));
             sb.append("车端电耗: ").append(round1(avg)).append(" kWh/100km");
-            if (avgLong >= 1 && avgLong <= 100) sb.append("（长期 ").append(round1(avgLong)).append("）");
+            if (avgBase >= 1 && avgBase <= 100) sb.append("（总电耗基准 ").append(round1(avgBase)).append("）");
+            else if (avgLong >= 1 && avgLong <= 100) sb.append("（长期 ").append(round1(avgLong)).append("）");
             sb.append("\n");
         }
         if (sKm > 0) sb.append("样本: ").append(round1(sKm)).append(" km / ").append(round1(sDrop)).append("%");
@@ -132,6 +134,15 @@ public final class RangeDisplay {
             .remove(vin+"_replay_from")
             .apply();
         recompute(vin);
+    }
+
+    /**
+     * 车端总电耗（kWh/100km，如「16.3度/百公里」）：长期基准水平，
+     * 用于行程与当前电耗不同步时的容量推导锚定，优先于本地平滑值。
+     */
+    public static void baseConsumption(String vin, double base) {
+        if (app == null || !vinOk(vin) || !Double.isFinite(base) || base < 1 || base > 100) return;
+        data().edit().putLong(vin+"_avg_base", Double.doubleToRawLongBits(base)).apply();
     }
 
     /** Recent-50km average consumption (kWh/100km) from the same cloud status response. */
@@ -207,10 +218,12 @@ public final class RangeDisplay {
                 // 数学上车端电耗被消去，容量随电耗同步重推不会让估算漂移。
                 double sKm=Double.longBitsToDouble(p.getLong(vin+"_cal_km",0));
                 double sDrop=Double.longBitsToDouble(p.getLong(vin+"_cal_drop",0));
-                // 容量锚定长期电耗（避免当前电耗尖峰与历史窗口错配虚增容量，如 42kWh 车推出 45+）；
-                // 估算续航仍用当前电耗（soc*cap/avg）——容量稳、投影动。
+                // 容量锚定长期基准电耗：优先车端总电耗（_avg_base，长期累计水平），
+                // 其次本地慢速平滑（_avg_long），最后当前值——避免行程窗口与当前电耗
+                // 时间错配虚增容量（如 42kWh 车推出 45+）。估算续航仍用当前电耗（soc*cap/avg）。
+                double avgBase=Double.longBitsToDouble(p.getLong(vin+"_avg_base",0));
                 double avgLong=Double.longBitsToDouble(p.getLong(vin+"_avg_long",0));
-                double anchor=(!Double.isFinite(avgLong)||avgLong<1||avgLong>100)?avg:avgLong;
+                double anchor=(avgBase>=1&&avgBase<=100)?avgBase:((avgLong>=1&&avgLong<=100)?avgLong:avg);
                 if (Double.isFinite(sKm) && sKm>=1 && sKm<=5000 &&
                     Double.isFinite(sDrop) && sDrop>=2 && sDrop<=500 &&
                     Double.isFinite(anchor) && anchor>=1 && anchor<=100 && sDrop>0) {

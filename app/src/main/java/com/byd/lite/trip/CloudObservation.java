@@ -63,6 +63,17 @@ public final class CloudObservation {
             Double avg=number(response,"energyConsumption");
             if (avg!=null && avg>=1 && avg<=100)
                 com.byd.lite.range.RangeDisplay.consumption(requestVin,System.currentTimeMillis(),avg);
+            // 车端总电耗（如「16.3度/百公里」）：长期基准，用于容量推导锚定
+            Object total=response.opt("totalConsumption");
+            if (total!=null) {
+                java.util.regex.Matcher m=java.util.regex.Pattern.compile("([0-9]+(?:\\.[0-9]+)?)").matcher(total.toString().trim());
+                if (m.find()) {
+                    try {
+                        double v=Double.parseDouble(m.group(1));
+                        com.byd.lite.range.RangeDisplay.baseConsumption(requestVin,v);
+                    } catch (Exception ignored) {}
+                }
+            }
         } catch(Exception ignored) { /* never affect vehicle refresh */ }
     }
 }

@@ -242,6 +242,10 @@ internal object TripCloud {
                     if (a != null && b != null && distance.isFinite())
                         com.byd.lite.range.RangeDisplay.trip(context, v, a, b, distance)
                 }
+                // 重放结束：关闭充电边界的重放窗口
+                items.map { it.optString("vin", "").trim() }.toSet().forEach { v ->
+                    if (v.isNotEmpty()) com.byd.lite.range.RangeDisplay.endReplay(v)
+                }
                 return items
                     .map { parseTrip(context, it) }
                     .sortedByDescending { it.startedAtMs ?: Long.MIN_VALUE }

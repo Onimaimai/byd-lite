@@ -32,16 +32,11 @@ public final class RangeDisplay {
         if (!vinOk(vin) || start<=0 || end<=start || end>System.currentTimeMillis() || !Double.isFinite(km) || km<1) return;
         SharedPreferences p=data();
         long prevEnd=p.getLong(vin+"_trip_end",0);
-        if (end < prevEnd) return;
-        long chargeT=p.getLong(vin+"_charge_t",0);
-        if (chargeT>0 && start>=chargeT && prevEnd>0) {
-            // 充电后的第一段新行程：切换到充电后的学习，清掉充电前的效率/容量累积
-            p.edit()
-                .remove(vin+"_cal_km").remove(vin+"_cal_drop").remove(vin+"_capacity")
-                .remove(vin+"_result_end").remove(vin+"_full")
-                .remove(vin+"_remaining").remove(vin+"_remaining_obs").remove(vin+"_remaining_avg_t")
-                .apply();
-        }
+        long replayFrom=p.getLong(vin+"_replay_from",0);
+        if (replayFrom>0) {
+            // 重放窗口（充电边界切换后）：只喂边界之后的行程，允许比本地记录更早的行程重建累积
+            if (start < replayFrom) return;
+        } else if (end < prevEnd) return; // 常规：只接受更新的行程
         p.edit().putLong(vin+"_trip_start",start).putLong(vin+"_trip_end",end).putLong(vin+"_km",Double.doubleToRawLongBits(km)).apply();
         recompute(vin);
     }
@@ -59,7 +54,7 @@ public final class RangeDisplay {
             // 行程被删除：连同学习累积一起清（无法从累积中拆分该行程的贡献）
             p.edit().remove(vin+"_trip_start").remove(vin+"_trip_end").remove(vin+"_km")
                 .remove(vin+"_cal_km").remove(vin+"_cal_drop").remove(vin+"_capacity")
-                .remove(vin+"_result_end").remove(vin+"_full").remove(vin+"_charge_t").apply();
+                .remove(vin+"_result_end").remove(vin+"_full").remove(vin+"_charge_t").remove(vin+"_replay_from").apply();
         }
     }
 
@@ -87,7 +82,7 @@ public final class RangeDisplay {
             .remove(vin+"_cal_km").remove(vin+"_cal_drop").remove(vin+"_capacity")
             .remove(vin+"_avg").remove(vin+"_avg_t")
             .remove(vin+"_remaining").remove(vin+"_remaining_obs").remove(vin+"_remaining_avg_t")
-            .remove(vin+"_result_end").remove(vin+"_full").remove(vin+"_charge_t").apply();
+            .remove(vin+"_result_end").remove(vin+"_full").remove(vin+"_charge_t").remove(vin+"_replay_from").apply();
         refreshWidgets();
     }
 
@@ -129,17 +124,20 @@ public final class RangeDisplay {
         SharedPreferences p = data();
         long chargeT = p.getLong(vin+"_charge_t", 0);
         if (t <= chargeT) return; // 已有更晚的充电节点，不动
-        long tripStart = p.getLong(vin+"_trip_start", 0);
-        SharedPreferences.Editor e = p.edit().putLong(vin+"_charge_t", t);
-        if (tripStart > 0 && tripStart < t) {
-            // 当前累积含有边界前的行程：切换到充电后的学习
-            e.remove(vin+"_cal_km").remove(vin+"_cal_drop").remove(vin+"_capacity")
-                .remove(vin+"_trip_start").remove(vin+"_trip_end").remove(vin+"_km")
-                .remove(vin+"_result_end").remove(vin+"_full")
-                .remove(vin+"_remaining").remove(vin+"_remaining_obs").remove(vin+"_remaining_avg_t");
-        }
-        e.apply();
+        // 清掉充电前的效率/容量累积并打开重放窗口：随后 loadTrips 的喂循环会
+        // 重放边界之后的行程重建累积（_trip_* 保留，由重放逐条覆盖为最新一条）。
+        p.edit().putLong(vin+"_charge_t", t).putLong(vin+"_replay_from", t)
+            .remove(vin+"_cal_km").remove(vin+"_cal_drop").remove(vin+"_capacity")
+            .remove(vin+"_result_end").remove(vin+"_full")
+            .remove(vin+"_remaining").remove(vin+"_remaining_obs").remove(vin+"_remaining_avg_t")
+            .apply();
         refreshWidgets();
+    }
+
+    /** 重放结束：关闭窗口。loadTrips 喂循环完成后调用。 */
+    public static void endReplay(String vin) {
+        if (app == null || !vinOk(vin)) return;
+        data().edit().remove(vin+"_replay_from").apply();
     }
 
     /** Recent-50km average consumption (kWh/100km) from the same cloud status response. */

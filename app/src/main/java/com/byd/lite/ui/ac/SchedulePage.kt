@@ -748,62 +748,14 @@ private fun DefaultsView(
             ) { idx -> onChange(defaults.copy(durationMin = DURATIONS[idx])) }
             Spacer(Modifier.height(14.dp))
             FieldTitle("循环模式")
+            // 发送语义：外循环=2、内循环=1（与车况字段 cycleChoice 相反；实测 cycleMode=1 车端强制内循环）
             ChoiceGrid(
                 listOf("外循环", "内循环"),
-                if (defaults.cycleMode == 1) 0 else 1,
+                if (defaults.cycleMode == 2) 0 else 1,
                 2
-            ) { idx -> onChange(defaults.copy(cycleMode = if (idx == 0) 1 else 2)) }
+            ) { idx -> onChange(defaults.copy(cycleMode = if (idx == 0) 2 else 1)) }
         }
 
-        SectionCard {
-            CardTitle("自定义参数（可多选）")
-            Label(
-                "选择要附加到开空调指令的参数，可同时设置多个；选「默认」表示不发送该参数。",
-                LocalAppColors.current.onBackgroundVariant,
-                13
-            )
-            Spacer(Modifier.height(8.dp))
-
-            fun pick(key: String, value: String) {
-                val m = defaults.custom.toMutableMap()
-                if (value.isBlank()) m.remove(key) else m[key] = value
-                onChange(defaults.copy(custom = m))
-            }
-
-            listOf(
-                Triple("空调总开关 status", "status", listOf("开" to "1", "关" to "2")),
-                Triple("A/C 压缩机 acSwitch", "acSwitch", listOf("只吹风" to "1", "开压缩机" to "2")),
-                Triple("出风方向 windMode", "windMode", listOf(
-                    "吹脸" to "1", "脸+脚" to "2", "吹脚" to "3",
-                    "脚+前窗" to "4", "前窗除雾" to "5", "全开" to "6"
-                )),
-                Triple("内外循环 cycleMode 覆盖", "cycleMode", listOf("外循环" to "1", "内循环" to "2")),
-                Triple("前除霜 airDefrost", "airDefrost", listOf("开" to "2", "关" to "1")),
-                Triple("后除霜 edefrost", "edefrost", listOf("开" to "1", "关" to "0")),
-                Triple("快速升温 fastTempUp", "fastTempUp", listOf("开" to "1", "关" to "0")),
-                Triple("快速降温 fastTempDown", "fastTempDown", listOf("开" to "1", "关" to "0")),
-                Triple("空气净化 airSelfCleanMode", "airSelfCleanMode", listOf("开" to "1", "关" to "0")),
-                Triple("通风 airVentilate", "airVentilate", listOf("开" to "1", "关" to "0")),
-            ).forEach { (title, key, options) ->
-                FieldTitle(title)
-                val labels = listOf("默认") + options.map { it.first }
-                val currentVal = defaults.custom[key] ?: ""
-                val sel = if (currentVal.isBlank()) 0
-                    else options.indexOfFirst { it.second == currentVal }.let { if (it < 0) 0 else it + 1 }
-                ChoiceGrid(labels, sel, 3) { idx ->
-                    pick(key, if (idx == 0) "" else options[idx - 1].second)
-                }
-                Spacer(Modifier.height(4.dp))
-            }
-
-            FieldTitle("风速 windPosition（0=关）")
-            val windLabels = listOf("默认") + (0..7).map { if (it == 0) "关" else "$it 档" }
-            val windVal = defaults.custom["windPosition"] ?: ""
-            val windSel = if (windVal.isBlank()) 0 else (windVal.toIntOrNull() ?: -1).let { if (it in 0..7) it + 1 else 0 }
-            ChoiceGrid(windLabels, windSel, 4) { idx ->
-                pick("windPosition", if (idx == 0) "" else (idx - 1).toString())
-            }
-        }
     }
 }
 

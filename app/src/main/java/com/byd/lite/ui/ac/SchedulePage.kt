@@ -773,6 +773,8 @@ private fun DefaultsView(
                 "ventilateStatus" to "ventilateStatus（默认 2）",
                 "timeSpan" to "timeSpan 时长档（默认按时长换算，1-5）",
                 "cycleMode" to "cycleMode 覆盖（默认按循环模式，1=外/2=内）",
+                "acSwitch" to "A/C 压缩机（车端预约通道，试验：1=只吹风/2=开压缩机）",
+                "bookingDelaySec" to "车端预约延迟秒数（默认 60，到点后车端自主执行）",
             ).forEach { (key, desc) ->
                 Row(
                     Modifier.fillMaxWidth().padding(vertical = 4.dp),

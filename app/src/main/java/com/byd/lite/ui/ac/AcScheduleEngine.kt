@@ -39,9 +39,7 @@ data class AcItem(
 data class RemoteAcDefaults(
     var tempC: Int = 24,
     var durationMin: Int = 10,
-    var cycleMode: Int = 2,
-    /** 远程开空调指令的自定义参数覆盖（键值 → 覆盖 acOnParams 默认换算） */
-    var custom: Map<String, String> = emptyMap()
+    var cycleMode: Int = 2
 )
 
 /**
@@ -218,19 +216,7 @@ object AcScheduleEngine {
             d.cycleMode = old.getInt("cycleMode", 2)
             saveRemoteDefaults(context, d)
         }
-        d.custom = readCustomParams(context)
         return d
-    }
-
-    private fun readCustomParams(context: Context): Map<String, String> {
-        return try {
-            val raw = context.getSharedPreferences(PREF_DEFAULTS, Context.MODE_PRIVATE)
-                .getString("custom_json", null) ?: return emptyMap()
-            val o = JSONObject(raw)
-            val out = LinkedHashMap<String, String>()
-            o.keys().forEach { k -> o.optString(k, "")?.let { v -> if (v.isNotBlank()) out[k] = v } }
-            out
-        } catch (_: Throwable) { emptyMap() }
     }
 
     @JvmStatic
@@ -240,7 +226,6 @@ object AcScheduleEngine {
             .putInt("tempC", d.tempC.coerceIn(16, 32))
             .putInt("durationMin", d.durationMin)
             .putInt("cycleMode", d.cycleMode)
-            .putString("custom_json", JSONObject(d.custom.mapValues { it.value }).toString())
             .apply()
     }
 
@@ -251,22 +236,11 @@ object AcScheduleEngine {
      * timeSpan: 1..5 对应 10/15/20/25/30 分钟（m7.a.getDuration / autoDuration）。
      */
     @JvmStatic
-    fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int, overrides: Map<String, String> = emptyMap()): JSONObject {
-        // v1.x（重构前）指令逻辑的精确恢复：6 参数（温度档位/循环/远程模式/副驾档位/时长/通风状态）。
-        // 注：controlParamsMap 字段省略会被云端拒绝（code 45），必须携带。
-        // overrides：用户在「远程开空调默认参数 → 自定义参数」设置的键值，覆盖默认换算。
-        val t = tempC.coerceIn(16, 32)
+    fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int): JSONObject {
+        // 开空调只携带循环模式与时长（其余参数一律不带）
         val params = JSONObject()
-        params.put("mainSettingTemp", (t - 16).coerceIn(1, 17))
         params.put("cycleMode", cycleMode)
-        params.put("remoteMode", 4)
-        params.put("copilotSettingTemp", 0)
         params.put("timeSpan", span(durationMin))
-        params.put("ventilateStatus", 2)
-        overrides.forEach { (k, v) ->
-            val i = v.trim().toIntOrNull()
-            if (i != null) params.put(k, i) else params.put(k, v.trim())
-        }
         return params
     }
 

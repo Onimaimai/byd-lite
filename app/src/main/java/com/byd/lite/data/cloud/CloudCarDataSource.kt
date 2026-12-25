@@ -174,26 +174,17 @@ class CloudCarDataSource(
         }
         try {
             val vin = ensureVehicle(cfg)
-            // AC_ON 走车端预约通道（BOOKINGAIR）：车端 TBOX 按预约时刻自主执行。
-            // 逆向发现：车端 A/C 压缩机状态值 2=开，BOOKINGAIR 的 acSwitch 参数可试验（1=只吹风/2=开压缩机），
-            // 用户可在「远程开空调默认参数 → 自定义参数」中调整 acSwitch 与 bookingDelaySec。
-            val isAcOn = command == ControlCommand.AC_ON
-            val commandType = if (isAcOn) "BOOKINGAIR" else command.type
-            val controlParams = if (isAcOn) {
-                bookingAirParams(context, params ?: controlParamsFor(command, context))
-            } else {
-                params ?: controlParamsFor(command, context)
-            }
+            val controlParams = params ?: controlParamsFor(command, context)
             val c = client(cfg)
             val s = ensureSession()
             val res = c.control(
                 session = s,
                 vin = vin,
-                commandType = commandType,
+                commandType = command.type,
                 params = controlParams,
                 idType = idType,
             )
-            Log.w("BYDLite", "control $commandType -> $res")
+            Log.w("BYDLite", "control ${command.type} -> $res")
             return if (res.optString("code") == "0") {
                 ControlResult.Success(command.label + " 已完成")
             } else {
@@ -228,40 +219,13 @@ class CloudCarDataSource(
  * AC_ON 未显式给参数时，自动用"预约默认值"生成一份开空调参数；其余指令返回 null。
  * 算法等价于 v1.1.8 的 AcScheduleEngine.remoteAcParams（内置实现，不依赖 ui.ac 包）。
  */
-/**
- * BOOKINGAIR（车端预约开空调）参数：acSwitch/bookingDelaySec 可由自定义参数覆盖（默认 1 / 10 秒），
- * 其余自定义键值直接覆盖对应字段。
- */
-private fun bookingAirParams(context: Context, base: JSONObject?): JSONObject {
-    val custom = try {
-        com.byd.lite.ui.ac.AcScheduleEngine.remoteDefaults(context).custom
-    } catch (_: Throwable) { emptyMap() }
-    val booking = JSONObject()
-    booking.put("acSwitch", custom["acSwitch"]?.trim()?.toIntOrNull() ?: 1)
-    booking.put("bookingTime", System.currentTimeMillis() / 1000L + (custom["bookingDelaySec"]?.trim()?.toIntOrNull() ?: 10))
-    booking.put("copilotSettingTemp", base?.optInt("copilotSettingTemp", 0) ?: 0)
-    booking.put("cycleMode", base?.optInt("cycleMode", 2) ?: 2)
-    booking.put("mainSettingTemp", base?.optInt("mainSettingTemp", 8) ?: 8)
-    booking.put("remoteMode", 1)
-    booking.put("timeSpan", base?.optInt("timeSpan", 2) ?: 2)
-    custom.forEach { (k, v) ->
-        if (k == "acSwitch" || k == "bookingDelaySec") return@forEach
-        val i = v.trim().toIntOrNull()
-        if (i != null) booking.put(k, i) else booking.put(k, v.trim())
-    }
-    return booking
-}
-
 fun controlParamsFor(command: ControlCommand, context: Context): JSONObject? =
     // v1.x 指令逻辑：AC_ON 携带 6 参数（controlParamsMap 省略会被云端拒绝 code 45）
     if (command == ControlCommand.AC_ON) remoteAcParams(context) else null
 
 private fun remoteAcParams(context: Context): JSONObject {
     val d = remoteDefaults(context)
-    val custom = try {
-        com.byd.lite.ui.ac.AcScheduleEngine.remoteDefaults(context).custom
-    } catch (_: Throwable) { emptyMap() }
-    return acOnParams(d.first, d.second, d.third, custom)
+    return acOnParams(d.first, d.second, d.third)
 }
 
 private const val PREF_AC_DEFAULTS = "byd_lite_ac_defaults"
@@ -299,21 +263,11 @@ private fun span(min: Int): Int = when {
     else -> 5
 }
 
-private fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int, overrides: Map<String, String> = emptyMap()): JSONObject {
-    // v1.x（重构前）指令逻辑：6 参数 + 用户自定义覆盖
-    val t = tempC.coerceIn(16, 32)
-    val p = JSONObject()
-        .put("mainSettingTemp", (t - 16).coerceIn(1, 17))
+private fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int): JSONObject {
+    // 开空调只携带循环模式与时长（其余参数一律不带）
+    return JSONObject()
         .put("cycleMode", cycleMode)
-        .put("remoteMode", 4)
-        .put("copilotSettingTemp", 0)
         .put("timeSpan", span(durationMin))
-        .put("ventilateStatus", 2)
-    overrides.forEach { (k, v) ->
-        val i = v.trim().toIntOrNull()
-        if (i != null) p.put(k, i) else p.put(k, v.trim())
-    }
-    return p
 }
 
 private fun flatten(json: JSONObject): HashMap<String, Any?> {

@@ -755,47 +755,4 @@ private fun DefaultsView(
             ) { idx -> onChange(defaults.copy(cycleMode = if (idx == 0) 1 else 2)) }
         }
 
-        SectionCard {
-            CardTitle("自定义参数")
-            Label(
-                "远程开空调指令的所有参数；留空使用默认换算值，填写的值将覆盖上方设置。",
-                LocalAppColors.current.onBackgroundVariant,
-                13
-            )
-            Spacer(Modifier.height(8.dp))
-            listOf(
-                "mainSettingTemp" to "主驾温度档（默认 温度℃-16，范围 1-17）",
-                "copilotSettingTemp" to "副驾温度档（默认 0，范围 0-17）",
-                "tempType" to "tempType（默认不带）",
-                "tempStepType" to "tempStepType（默认不带）",
-                "mainT" to "mainT 温度字符串（默认不带，如 24）",
-                "remoteMode" to "remoteMode（默认 4）",
-                "ventilateStatus" to "ventilateStatus（默认 2）",
-                "timeSpan" to "timeSpan 时长档（默认按时长换算，1-5）",
-                "cycleMode" to "cycleMode 覆盖（默认按循环模式，1=外/2=内）",
-                "acSwitch" to "A/C 压缩机（车端预约通道，试验：1=只吹风/2=开压缩机）",
-                "bookingDelaySec" to "车端预约延迟秒数（默认 10，到点后车端自主执行）",
-            ).forEach { (key, desc) ->
-                Row(
-                    Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(Modifier.weight(1.4f)) {
-                        Label(key, LocalAppColors.current.onBackground, 13, true)
-                        Label(desc, LocalAppColors.current.onBackgroundVariant, 11)
-                    }
-                    KitTextField(
-                        value = defaults.custom[key] ?: "",
-                        onValueChange = { v ->
-                            val m = defaults.custom.toMutableMap()
-                            if (v.isBlank()) m.remove(key) else m[key] = v
-                            onChange(defaults.copy(custom = m))
-                        },
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-            }
-        }
-    }
-}
+

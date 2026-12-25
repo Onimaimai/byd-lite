@@ -123,7 +123,15 @@ public final class RangeDisplay {
         if (app == null || !vinOk(vin) || t <= 0) return;
         SharedPreferences p = data();
         long chargeT = p.getLong(vin+"_charge_t", 0);
-        if (t <= chargeT) return; // 已有更晚的充电节点，不动
+        if (t <= chargeT) {
+            // 已有同/更晚边界。但若样本为空（历史遗留：标记过边界但未成功重建，
+            // 例如重置学习数据前的旧版本写入），仍需打开重放窗口重建样本。
+            if (p.contains(vin+"_cal_km")) return;
+            if (chargeT > 0) {
+                p.edit().putLong(vin+"_replay_from", chargeT).apply();
+            }
+            return;
+        }
         // 清掉充电前的效率/容量累积并打开重放窗口：随后 loadTrips 的喂循环会
         // 重放边界之后的行程重建累积（_trip_* 保留，由重放逐条覆盖为最新一条）。
         p.edit().putLong(vin+"_charge_t", t).putLong(vin+"_replay_from", t)

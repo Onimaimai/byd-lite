@@ -184,67 +184,52 @@ internal object TripCloud {
                 if (c.responseCode !in 200..299) throw IllegalStateException("trip query failed")
                 val trips = JSONObject(body(c)).getJSONArray("trips")
                 if (trips.length() == 0) return emptyList()
-                var items = (0 until trips.length()).mapNotNull { trips.optJSONObject(it) }
-                // 过滤没有完整耗电记录的行程（区间电池样本不足/未结束）：
-                // 不展示、也不喂给动态续航计算。
-                items = items.filter { candidate ->
-                    val v = candidate.optString("vin", "").trim()
-                    val a = parseTime(candidate.opt("start_at")); val b = parseTime(candidate.opt("end_at"))
-                    val distance = candidate.optDouble("distance_m", Double.NaN) / 1000.0
-                    val measurable = v.matches(Regex("[A-HJ-NPR-Z0-9]{17}")) &&
-                        a != null && b != null && b > a && b <= System.currentTimeMillis() &&
-                        distance.isFinite() && distance >= 1
-                    if (!measurable) return@filter false
-                    try {
-                        BatteryHistory(context).use { it.estimate(v, a, b, distance) != null }
-                    } catch (_: Exception) { false }
+                val raw = (0 until trips.length()).mapNotNull { trips.optJSONObject(it) }
+                // 计算每段行程的区间估算（VIN 合法、已结束、里程有效、样本足够），
+                // 估算不可得的行程不展示、也不参与动态续航。
+                data class Measured(val obj: JSONObject, val vin: String, val start: Long, val end: Long, val km: Double, val est: com.byd.lite.trip.RangeEstimator.Result)
+                val measured = raw.mapNotNull { o ->
+                    val v = o.optString("vin", "").trim()
+                    val a = parseTime(o.opt("start_at")); val b = parseTime(o.opt("end_at"))
+                    val distance = o.optDouble("distance_m", Double.NaN) / 1000.0
+                    if (!v.matches(Regex("[A-HJ-NPR-Z0-9]{17}")) || a == null || b == null || b <= a ||
+                        b > System.currentTimeMillis() || !distance.isFinite() || distance < 1) return@mapNotNull null
+                    val est = try {
+                        BatteryHistory(context).use { it.estimate(v, a, b, distance) }
+                    } catch (_: Exception) { null } ?: return@mapNotNull null
+                    Measured(o, v, a, b, distance, est)
                 }
-                // 行程对齐：本地残留的 _trip_* 若比云端现存最新行程更新（说明对应行程已被删除），
+                val items = measured.map { it.obj }
+                // 行程对齐：本地残留的 _trip_* 若比云端现存最新行程更新（对应行程已被删除），
                 // 先清掉残留，避免动态续航继续使用被删除的行程数据。
-                items.groupBy { it.optString("vin", "").trim() }
-                    .forEach { (vin, group) ->
-                        val maxEnd = group.mapNotNull { parseTime(it.opt("end_at")) }.maxOrNull() ?: 0L
-                        if (maxEnd > 0 && vin.isNotEmpty())
-                            com.byd.lite.range.RangeDisplay.dropTripsAfter(vin, maxEnd)
-                    }
-                // 充电边界检测：相邻行程间电量上升（下一段 startSoc > 上一段 endSoc + 1，
-                // 容差 1 点 SOC 量化噪声）说明中途充过电。最后一次边界之后的行程才参与
-                // 动态续航计算——setChargeBoundary 会清掉边界前的累积并重喂边界后的行程。
-                items.groupBy { it.optString("vin", "").trim() }
-                    .forEach { (vin, group) ->
-                        if (vin.isEmpty()) return@forEach
-                        val sorted = group.sortedBy { parseTime(it.opt("end_at")) ?: Long.MIN_VALUE }
-                        var boundary = 0L
-                        for (i in 0 until sorted.size - 1) {
-                            val cur = sorted[i]; val next = sorted[i + 1]
-                            val a = parseTime(cur.opt("start_at")); val b = parseTime(cur.opt("end_at"))
-                            val km = cur.optDouble("distance_m", Double.NaN) / 1000.0
-                            val nextA = parseTime(next.opt("start_at"))
-                            if (a == null || b == null || nextA == null || !km.isFinite()) continue
-                            val curEst = try {
-                                BatteryHistory(context).use { it.estimate(vin, a, b, km) }
-                            } catch (_: Exception) { null }
-                            if (curEst == null) continue
-                            val nextKm = next.optDouble("distance_m", Double.NaN) / 1000.0
-                            val nextEst = try {
-                                BatteryHistory(context).use { it.estimate(vin, nextA, parseTime(next.opt("end_at")) ?: 0, nextKm) }
-                            } catch (_: Exception) { null } ?: continue
-                            if (nextEst.startSoc > curEst.endSoc + 1) boundary = b
-                        }
-                        if (boundary > 0)
-                            com.byd.lite.range.RangeDisplay.setChargeBoundary(vin, boundary)
-                    }
-                // 与 v1.x 一致：把每段行程（按结束时间升序）喂给动态续航
-                for (candidate in items.sortedBy { parseTime(it.opt("end_at")) ?: Long.MIN_VALUE }) {
-                    val v = candidate.optString("vin", "").trim()
-                    val a = parseTime(candidate.opt("start_at")); val b = parseTime(candidate.opt("end_at"))
-                    val distance = candidate.optDouble("distance_m", Double.NaN) / 1000.0
-                    if (a != null && b != null && distance.isFinite())
-                        com.byd.lite.range.RangeDisplay.trip(context, v, a, b, distance)
+                measured.groupBy { it.vin }.forEach { (vin, group) ->
+                    val maxEnd = group.maxOf { it.end }
+                    com.byd.lite.range.RangeDisplay.dropTripsAfter(vin, maxEnd)
                 }
-                // 重放结束：关闭充电边界的重放窗口
-                items.map { it.optString("vin", "").trim() }.toSet().forEach { v ->
-                    if (v.isNotEmpty()) com.byd.lite.range.RangeDisplay.endReplay(v)
+                // 电量下降窗口选择：按相邻行程电量上升（startSoc > endSoc + 1）切分窗口，
+                // 从最新窗口往回取第一个含可用数据（km>=8 且 socDrop>=5）的窗口，
+                // 用该窗口整体（首段出发→末段结束，总里程/总掉电）计算动态续航。
+                measured.groupBy { it.vin }.forEach { (vin, group) ->
+                    val sorted = group.sortedBy { it.end }
+                    val windows = mutableListOf<MutableList<Measured>>()
+                    var cur = mutableListOf<Measured>()
+                    for (m in sorted) {
+                        if (cur.isNotEmpty() && m.est.startSoc > cur.last().est.endSoc + 1) {
+                            windows.add(cur); cur = mutableListOf()
+                        }
+                        cur.add(m)
+                    }
+                    if (cur.isNotEmpty()) windows.add(cur)
+                    val usable = windows.lastOrNull { w ->
+                        w.any { it.km >= 8 && it.est.socDropPercentPoints >= 5 }
+                    } ?: return@forEach
+                    val totalKm = usable.sumOf { it.km }
+                    val totalDrop = usable.first().est.startSoc - usable.last().est.endSoc
+                    com.byd.lite.range.RangeDisplay.tripWindow(
+                        context, vin,
+                        usable.first().start, usable.last().end,
+                        totalKm, totalDrop,
+                    )
                 }
                 return items
                     .map { parseTrip(context, it) }

@@ -229,7 +229,7 @@ class CloudCarDataSource(
  * 算法等价于 v1.1.8 的 AcScheduleEngine.remoteAcParams（内置实现，不依赖 ui.ac 包）。
  */
 /**
- * BOOKINGAIR（车端预约开空调）参数：acSwitch/bookingDelaySec 可由自定义参数覆盖（默认 1 / 60 秒），
+ * BOOKINGAIR（车端预约开空调）参数：acSwitch/bookingDelaySec 可由自定义参数覆盖（默认 1 / 10 秒），
  * 其余自定义键值直接覆盖对应字段。
  */
 private fun bookingAirParams(context: Context, base: JSONObject?): JSONObject {
@@ -238,7 +238,7 @@ private fun bookingAirParams(context: Context, base: JSONObject?): JSONObject {
     } catch (_: Throwable) { emptyMap() }
     val booking = JSONObject()
     booking.put("acSwitch", custom["acSwitch"]?.trim()?.toIntOrNull() ?: 1)
-    booking.put("bookingTime", System.currentTimeMillis() / 1000L + (custom["bookingDelaySec"]?.trim()?.toIntOrNull() ?: 60))
+    booking.put("bookingTime", System.currentTimeMillis() / 1000L + (custom["bookingDelaySec"]?.trim()?.toIntOrNull() ?: 10))
     booking.put("copilotSettingTemp", base?.optInt("copilotSettingTemp", 0) ?: 0)
     booking.put("cycleMode", base?.optInt("cycleMode", 2) ?: 2)
     booking.put("mainSettingTemp", base?.optInt("mainSettingTemp", 8) ?: 8)

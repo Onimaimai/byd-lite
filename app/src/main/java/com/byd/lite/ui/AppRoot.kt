@@ -1,20 +1,9 @@
 package com.byd.lite.ui
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.gestures.DraggableState
-import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -28,20 +17,16 @@ import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.byd.lite.data.cloud.CloudConfigStore
 import com.byd.lite.trip.registerRecentTripItem
@@ -52,6 +37,7 @@ import com.byd.lite.ui.components.SectionCard
 import com.byd.lite.ui.kit.KitButton
 import com.byd.lite.ui.kit.KitFloatingNavBar
 import com.byd.lite.ui.kit.KitText
+import kotlinx.coroutines.launch
 import com.byd.lite.ui.settings.SettingsScreen
 import com.byd.lite.ui.theme.LocalAppColors
 
@@ -71,66 +57,36 @@ fun AppRoot(open: String? = null) {
             MainTab("设置", Icons.Outlined.Settings),
         )
     }
-    var current by rememberSaveable {
-        mutableIntStateOf(
-            when (open) {
-                "schedule" -> 2
-                "settings" -> 3
-                else -> 0
-            }
-        )
+    val initialPage = remember(open) {
+        when (open) {
+            "schedule" -> 2
+            "settings" -> 3
+            else -> 0
+        }
     }
     var showLogin by remember {
         mutableStateOf(CloudConfigStore.config.username.isBlank())
     }
-
-    // 全局左右滑动切换底栏 tab
-    val density = LocalDensity.current
-    val swipeThreshold = with(density) { 72.dp.toPx() }
-    val swipeAccum = remember { mutableFloatStateOf(0f) }
-    val dragState = remember { DraggableState { swipeAccum.floatValue += it } }
-    fun handleSwipeEnd() {
-        val dx = swipeAccum.floatValue
-        swipeAccum.floatValue = 0f
-        when {
-            dx < -swipeThreshold && current < tabs.size - 1 -> current++
-            dx > swipeThreshold && current > 0 -> current--
-        }
-    }
+    val scope = rememberCoroutineScope()
+    // 官方 Pager：整页跟手滑动、松手吸附；beyondBoundsPageCount=3 启动即预组合全部四页
+    val pagerState = androidx.compose.foundation.pager.rememberPagerState(
+        initialPage = initialPage,
+        pageCount = { tabs.size },
+    )
 
     Box(Modifier.fillMaxSize()) {
-        AnimatedContent(
-            targetState = current,
-            transitionSpec = {
-                val forward = targetState > initialState
-                (
-                    slideInHorizontally(tween(240)) { if (forward) it / 4 else -it / 4 } +
-                        fadeIn(tween(180))
-                    ) togetherWith (
-                    slideOutHorizontally(tween(240)) { if (forward) -it / 4 else it / 4 } +
-                        fadeOut(tween(140))
-                    )
-            },
-            label = "tab",
-            modifier = Modifier
-                .fillMaxSize()
-                .draggable(
-                    orientation = Orientation.Horizontal,
-                    state = dragState,
-                    onDragStopped = { handleSwipeEnd() },
-                ),
-        ) { index ->
+        androidx.compose.foundation.pager.HorizontalPager(
+            state = pagerState,
+            modifier = Modifier.fillMaxSize(),
+            beyondBoundsPageCount = 3,
+        ) { page ->
             Box(
                 Modifier
                     .fillMaxSize()
-                    .offset {
-                        // 拖动时内容跟手实时平移（lambda 内读 state，每帧取新值）
-                        IntOffset((swipeAccum.floatValue * 0.30f).toInt(), 0)
-                    }
                     .statusBarsPadding()
                     .padding(bottom = 100.dp)
             ) {
-                when (index) {
+                when (page) {
                     0 -> HomeScreen()
                     1 -> TripScreen()
                     2 -> com.byd.lite.ui.ac.SchedulePage()
@@ -152,8 +108,10 @@ fun AppRoot(open: String? = null) {
         ) {
             KitFloatingNavBar(
                 items = tabs.map { it.label to it.icon },
-                selected = current,
-                onSelect = { current = it },
+                selected = pagerState.currentPage,
+                onSelect = { tab ->
+                    scope.launch { pagerState.animateScrollToPage(tab) }
+                },
             )
         }
     }

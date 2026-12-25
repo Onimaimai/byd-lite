@@ -164,6 +164,35 @@ private fun OnlineBadge(online: Boolean) {
     }
 }
 
+private fun tireSummary(state: com.byd.lite.data.VehicleState): String {
+    val values = listOf(state.tireFl, state.tireFr, state.tireRl, state.tireRr)
+    if (values.all { it <= 0 }) return "—"
+    val ok = if (state.tirePressureOk) "正常" else "异常"
+    return "$ok (${values.joinToString("/") { tireValue(it) }})"
+}
+
+private fun tireValue(v: Double): String =
+    if (v <= 0) "—" else if (v == v.toLong().toDouble()) "${v.toInt()}kPa" else "%.1fkPa".format(v)
+
+private fun doorText(doors: com.byd.lite.data.DoorState): String = when {
+    doors.openCount == 4 -> "全开"
+    doors.openCount == 0 -> "已关闭"
+    else -> "开${doors.openCount}扇"
+}
+
+private fun cycleLabel(mode: Int): String = if (mode == 1) "外循环" else "内循环"
+
+private fun formatTime(ms: Long): String {
+    if (ms <= 0) return "—"
+    val cal = java.util.Calendar.getInstance().apply { timeInMillis = ms }
+    return "%02d-%02d %02d:%02d".format(
+        cal.get(java.util.Calendar.MONTH) + 1,
+        cal.get(java.util.Calendar.DAY_OF_MONTH),
+        cal.get(java.util.Calendar.HOUR_OF_DAY),
+        cal.get(java.util.Calendar.MINUTE),
+    )
+}
+
 @Composable
 private fun RealtimeStatusCard(state: com.byd.lite.data.VehicleState) {
     SectionCard {

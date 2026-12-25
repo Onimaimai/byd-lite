@@ -95,7 +95,7 @@ fun AppRoot(open: String? = null) {
                     0 -> HomeScreen()
                     1 -> TripScreen()
                     2 -> com.byd.lite.ui.ac.SchedulePage()
-                    3 -> SettingsScreen()
+                    3 -> SettingsScreen(onLoggedOut = { showLogin = true })
                 }
             }
         }

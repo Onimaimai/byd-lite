@@ -73,7 +73,7 @@ fun AppRoot(open: String? = null) {
             Box(
                 Modifier
                     .fillMaxSize()
-                    .padding(bottom = 96.dp)
+                    .padding(bottom = 150.dp)
             ) {
                 when (index) {
                     0 -> HomeScreen()

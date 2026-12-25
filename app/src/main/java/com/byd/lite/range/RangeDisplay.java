@@ -99,6 +99,22 @@ public final class RangeDisplay {
     }
 
     private static String round1(double v) { return String.format(java.util.Locale.US, "%.1f", v); }
+    /**
+     * 充电事件：充电后动态续航只通过充电后的行程计算——
+     * 清空行程记录与容量/效率累积（含 _trip_*），让估算回落并从充电后的新行程重新学习。
+     * 手动容量（_cap_manual）与观察状态（_soc/_obs/_avg）保留。
+     */
+    public static void chargeEvent(String vin, long t) {
+        if (app == null || !vinOk(vin) || t <= 0) return;
+        data().edit()
+            .remove(vin+"_trip_start").remove(vin+"_trip_end").remove(vin+"_km")
+            .remove(vin+"_cal_km").remove(vin+"_cal_drop").remove(vin+"_capacity")
+            .remove(vin+"_result_end").remove(vin+"_full")
+            .remove(vin+"_remaining").remove(vin+"_remaining_obs").remove(vin+"_remaining_avg_t")
+            .apply();
+        refreshWidgets();
+    }
+
     /** Recent-50km average consumption (kWh/100km) from the same cloud status response. */
     public static void consumption(String vin, long t, double avg) {
         if (app == null || !vinOk(vin) || t<=0 || !Double.isFinite(avg) || avg<1 || avg>100) return;

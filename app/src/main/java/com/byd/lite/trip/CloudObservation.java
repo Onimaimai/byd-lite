@@ -58,7 +58,13 @@ public final class CloudObservation {
             try(BatteryHistory h=new BatteryHistory(c)) {
                 long received=System.currentTimeMillis();
                 h.recordCloudObservation(requestVin,received,soc,charging,known);
+                // 必须在 observation() 覆盖 _soc 之前读取上次电量
+                int prevSoc = com.byd.lite.range.RangeDisplay.socFor(requestVin);
                 com.byd.lite.range.RangeDisplay.observation(requestVin,received,soc,known && !charging);
+                // 真实充电（充电中且电量较上次上升/无上次记录）：清空充电前的行程累积，
+                // 充电后动态续航只通过充电后的行程计算。
+                if (charging && (prevSoc < 0 || soc > prevSoc))
+                    com.byd.lite.range.RangeDisplay.chargeEvent(requestVin, received);
             }
             Double avg=number(response,"energyConsumption");
             if (avg!=null && avg>=1 && avg<=100)

@@ -260,7 +260,10 @@ private fun TripHistoryCard(
         trip.durationMinutes?.takeIf { it >= 0 }?.let {
             InfoRow("时长", if (it < 60) "$it 分钟" else "${it / 60} 小时 ${it % 60} 分")
         }
-        trip.estimate?.let { InfoRow("耗电百分比", "${it.socDropPercentPoints}%") }
+        trip.estimate?.let { est ->
+            InfoRow("电量", "${est.startSoc}% → ${est.endSoc}%")
+            InfoRow("耗电百分比", "${est.socDropPercentPoints}%")
+        }
         trip.maxSpeed?.takeIf { it >= 0 }?.let { InfoRow("最高速度", "${Math.round(it)} km/h") }
         when (trip.endReason) {
             "lock" -> InfoRow("结束状态", "已锁车")

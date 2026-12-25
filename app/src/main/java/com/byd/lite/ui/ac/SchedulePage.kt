@@ -378,6 +378,49 @@ fun SchedulePage() {
             )
         }
 
+        KitButton(
+            onClick = {
+                editingId = 0
+                draft = AcItem(
+                    id = 0,
+                    enabled = true,
+                    repeat = "DAILY",
+                    weekdays = listOf(1, 2, 3, 4, 5, 6, 7),
+                    hour = 8,
+                    minute = 0,
+                    action = AcScheduleEngine.ACTION_AC_ON,
+                    durationMin = defaults.durationMin,
+                    tempC = defaults.tempC,
+                    cycleMode = defaults.cycleMode,
+                    times = listOf(8 * 60)
+                )
+            },
+            modifier = Modifier.fillMaxWidth(),
+            insideMargin = PaddingValues(horizontal = 4.dp, vertical = 12.dp)
+        ) { KitText("＋ 新建预约", fontSize = 15.sp, maxLines = 1, softWrap = false) }
+
+        // -------- 远程开空调默认参数（入口） --------
+        SectionCard(Modifier.clickable { showDefaults = true }) {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Label("远程开空调默认参数", LocalAppColors.current.onBackground, 15, true)
+                    Spacer(Modifier.height(3.dp))
+                    Label(
+                        defaults.durationMin.toString() + " 分钟 · " + cycleLabel(defaults.cycleMode),
+                        LocalAppColors.current.onBackgroundVariant,
+                        13
+                    )
+                }
+                Label("›", LocalAppColors.current.onBackgroundVariant, 18)
+            }
+        }
+
+
         if (items.isEmpty()) {
             SectionCard {
                 Label("暂无预约", LocalAppColors.current.onBackground, 15, true)
@@ -450,48 +493,6 @@ fun SchedulePage() {
                         }
                     )
                 }
-            }
-        }
-
-        KitButton(
-            onClick = {
-                editingId = 0
-                draft = AcItem(
-                    id = 0,
-                    enabled = true,
-                    repeat = "DAILY",
-                    weekdays = listOf(1, 2, 3, 4, 5, 6, 7),
-                    hour = 8,
-                    minute = 0,
-                    action = AcScheduleEngine.ACTION_AC_ON,
-                    durationMin = defaults.durationMin,
-                    tempC = defaults.tempC,
-                    cycleMode = defaults.cycleMode,
-                    times = listOf(8 * 60)
-                )
-            },
-            modifier = Modifier.fillMaxWidth(),
-            insideMargin = PaddingValues(horizontal = 4.dp, vertical = 12.dp)
-        ) { KitText("＋ 新建预约", fontSize = 15.sp, maxLines = 1, softWrap = false) }
-
-        // -------- 远程开空调默认参数（入口） --------
-        SectionCard(Modifier.clickable { showDefaults = true }) {
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(Modifier.weight(1f)) {
-                    Label("远程开空调默认参数", LocalAppColors.current.onBackground, 15, true)
-                    Spacer(Modifier.height(3.dp))
-                    Label(
-                        defaults.durationMin.toString() + " 分钟 · " + cycleLabel(defaults.cycleMode),
-                        LocalAppColors.current.onBackgroundVariant,
-                        13
-                    )
-                }
-                Label("›", LocalAppColors.current.onBackgroundVariant, 18)
             }
         }
 

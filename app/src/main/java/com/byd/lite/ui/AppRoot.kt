@@ -37,6 +37,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -121,6 +122,10 @@ fun AppRoot(open: String? = null) {
             Box(
                 Modifier
                     .fillMaxSize()
+                    .graphicsLayer {
+                        // 拖动时内容跟手实时平移（读 swipeAccum，每帧取新值）
+                        translationX = swipeAccum.floatValue * 0.30f
+                    }
                     .statusBarsPadding()
                     .padding(bottom = 100.dp)
             ) {

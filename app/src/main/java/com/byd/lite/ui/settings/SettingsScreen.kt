@@ -74,6 +74,7 @@ fun SettingsScreen() {
                     )
                     KitButton(
                         text = "保存并连接云端",
+                        modifier = Modifier.fillMaxWidth(),
                         onClick = {
                             if (config.username.isBlank() || config.password.isBlank()) {
                                 Toast.makeText(context, "请填写账号和密码", Toast.LENGTH_SHORT).show()
@@ -98,12 +99,12 @@ fun SettingsScreen() {
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     KitButton(
-                        text = "云端",
+                        text = if (mode == SourceMode.Cloud) "云端（当前）" else "切换到云端",
                         onClick = { CarController.switchSource(SourceMode.Cloud) },
                         modifier = Modifier.weight(1f),
                     )
                     KitButton(
-                        text = "Mock",
+                        text = if (mode == SourceMode.Mock) "Mock（当前）" else "切换到 Mock",
                         onClick = { CarController.switchSource(SourceMode.Mock) },
                         modifier = Modifier.weight(1f),
                     )

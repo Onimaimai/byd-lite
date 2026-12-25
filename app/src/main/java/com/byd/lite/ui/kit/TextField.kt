@@ -7,6 +7,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.graphics.Color
+import com.byd.lite.ui.theme.LocalAppColors
 import com.byd.lite.ui.theme.LocalUiStyle
 import com.byd.lite.ui.theme.UiStyle
 import io.github.suqi8.coui.kmp.basic.TextField as CouiTextField
@@ -35,18 +38,21 @@ fun KitTextField(
             if (text != value) onValueChange(text)
         }
     }
+    val textStyle = TextStyle(color = LocalAppColors.current.onBackground)
     when (LocalUiStyle.current) {
         UiStyle.Miuix -> MiuixTextField(
             state = state,
             modifier = modifier,
             label = label,
             useLabelAsPlaceholder = true,
+            textStyle = textStyle,
         )
         UiStyle.Coui -> CouiTextField(
             state = state,
             modifier = modifier,
             label = label,
             useLabelAsPlaceholder = true,
+            textStyle = textStyle,
         )
     }
 }

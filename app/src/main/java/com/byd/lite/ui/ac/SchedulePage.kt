@@ -70,8 +70,11 @@ private val REPEATS = listOf("ONCE", "DAILY", "WEEKDAYS", "WEEKENDS", "CUSTOM")
 private val REPEAT_LABELS = listOf("仅一次", "每天", "工作日", "周末", "自定义")
 private val ACTIONS = listOf(
     AcScheduleEngine.ACTION_AC_ON,
+    AcScheduleEngine.ACTION_AC_OFF,
     AcScheduleEngine.ACTION_UNLOCK,
-    AcScheduleEngine.ACTION_LOCK
+    AcScheduleEngine.ACTION_LOCK,
+    AcScheduleEngine.ACTION_FIND_CAR,
+    AcScheduleEngine.ACTION_SHUTDOWN
 )
 
 private fun hhmm(h: Int, m: Int): String = String.format(Locale.getDefault(), "%02d:%02d", h, m)
@@ -234,9 +237,10 @@ private fun ActionBadge(action: String) {
     val bg = when (action) {
         AcScheduleEngine.ACTION_LOCK -> LocalAppColors.current.secondary
         AcScheduleEngine.ACTION_UNLOCK -> LocalAppColors.current.surface
+        AcScheduleEngine.ACTION_AC_OFF, AcScheduleEngine.ACTION_SHUTDOWN -> LocalAppColors.current.onBackgroundVariant
         else -> LocalAppColors.current.primary
     }
-    val fg = if (action == AcScheduleEngine.ACTION_UNLOCK) {
+    val fg = if (action == AcScheduleEngine.ACTION_UNLOCK || action == AcScheduleEngine.ACTION_AC_OFF || action == AcScheduleEngine.ACTION_SHUTDOWN) {
         LocalAppColors.current.onBackground
     } else {
         Color.White

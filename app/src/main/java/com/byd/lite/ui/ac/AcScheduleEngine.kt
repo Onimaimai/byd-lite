@@ -67,8 +67,11 @@ object AcScheduleEngine {
     private const val REQ_BASE = 2000
 
     const val ACTION_AC_ON = "AC_ON"
+    const val ACTION_AC_OFF = "AC_OFF"
     const val ACTION_LOCK = "LOCK"
     const val ACTION_UNLOCK = "UNLOCK"
+    const val ACTION_FIND_CAR = "FIND_CAR"
+    const val ACTION_SHUTDOWN = "SHUTDOWN"
 
     @JvmStatic
     fun span(min: Int): Int = when {
@@ -496,6 +499,18 @@ object AcScheduleEngine {
                     cmd = ControlCommand.UNLOCK
                     params = null
                 }
+                ACTION_AC_OFF -> {
+                    cmd = ControlCommand.AC_OFF
+                    params = null
+                }
+                ACTION_FIND_CAR -> {
+                    cmd = ControlCommand.FIND_CAR
+                    params = null
+                }
+                ACTION_SHUTDOWN -> {
+                    cmd = ControlCommand.SHUTDOWN
+                    params = null
+                }
                 else -> {
                     cmd = ControlCommand.AC_ON
                     params = acOnParams(item.tempC, item.cycleMode, item.durationMin)
@@ -569,6 +584,9 @@ object AcScheduleEngine {
     fun actionLabel(action: String): String = when (action) {
         ACTION_LOCK -> "车门上锁"
         ACTION_UNLOCK -> "车门解锁"
+        ACTION_AC_OFF -> "关闭空调"
+        ACTION_FIND_CAR -> "闪灯鸣笛"
+        ACTION_SHUTDOWN -> "车辆熄火"
         else -> "开启空调"
     }
 }

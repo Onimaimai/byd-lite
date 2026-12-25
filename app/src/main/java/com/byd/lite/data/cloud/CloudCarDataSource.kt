@@ -179,12 +179,9 @@ class CloudCarDataSource(
             val isAcOn = command == ControlCommand.AC_ON
             val commandType = if (isAcOn) "BOOKINGAIR" else command.type
             val controlParams = if (isAcOn) {
-                val base = params ?: controlParamsFor(command, context)
-                val booking = JSONObject()
-                base?.keys()?.forEach { k -> booking.put(k, base.get(k)) }
-                booking.put("bookingTime", System.currentTimeMillis() + 60_000L)
-                booking.put("remoteMode", 4)
-                booking
+                // BOOKINGAIR 参数（对照 byd-geek 服务端 buildControlParams）：
+                // bookingTime 秒级、acSwitch=1、remoteMode=1、timeSpan=档位（10/15/20/25/30 分钟→1..5）
+                bookingAirParams(params)
             } else {
                 params ?: controlParamsFor(command, context)
             }
@@ -232,6 +229,22 @@ class CloudCarDataSource(
  * AC_ON 未显式给参数时，自动用"预约默认值"生成一份开空调参数；其余指令返回 null。
  * 算法等价于 v1.1.8 的 AcScheduleEngine.remoteAcParams（内置实现，不依赖 ui.ac 包）。
  */
+/** BOOKINGAIR（车端预约开空调）参数：从 acOnParams 的时长档位换算预约时间（秒级）。 */
+private fun bookingAirParams(acOnParams: JSONObject?): JSONObject {
+    val tempC = acOnParams?.optInt("mainSettingTemp", 8)?.plus(16) ?: 24
+    val t = tempC.coerceIn(16, 32)
+    val level = acOnParams?.optInt("timeSpan", 2) ?: 2
+    val booking = JSONObject()
+    booking.put("acSwitch", 1)
+    booking.put("bookingTime", System.currentTimeMillis() / 1000L + 60L)
+    booking.put("copilotSettingTemp", (t - 16).coerceIn(1, 17))
+    booking.put("cycleMode", 2)
+    booking.put("mainSettingTemp", (t - 16).coerceIn(1, 17))
+    booking.put("remoteMode", 1)
+    booking.put("timeSpan", level.coerceIn(1, 5))
+    return booking
+}
+
 fun controlParamsFor(command: ControlCommand, context: Context): JSONObject? =
     // v1.x 指令逻辑：AC_ON 携带 6 参数（controlParamsMap 省略会被云端拒绝 code 45）
     if (command == ControlCommand.AC_ON) remoteAcParams(context) else null

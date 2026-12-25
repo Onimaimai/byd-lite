@@ -133,10 +133,8 @@ object AcDiag {
             })
 
             val params = JSONObject()
-            params.put("mainSettingTemp", (tempC - 16).coerceIn(1, 17))
             params.put("cycleMode", cycleMode)
             params.put("remoteMode", 4)
-            params.put("copilotSettingTemp", 0)
             params.put("timeSpan", span(durationMin))
             params.put("ventilateStatus", 2)
             put(context, "last_params", params.toString())

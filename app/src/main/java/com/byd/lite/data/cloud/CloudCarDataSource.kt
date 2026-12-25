@@ -263,12 +263,10 @@ private fun span(min: Int): Int = when {
 }
 
 private fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int): JSONObject {
-    // 不含温度参数：温度由车端记忆/上次设定决定
+    // 只携带循环模式与时长（2026-12-25 用户要求）
     return JSONObject()
         .put("cycleMode", cycleMode)
-        .put("remoteMode", 4)
         .put("timeSpan", span(durationMin))
-        .put("ventilateStatus", 2)
 }
 
 private fun flatten(json: JSONObject): HashMap<String, Any?> {

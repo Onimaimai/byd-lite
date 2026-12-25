@@ -134,9 +134,7 @@ object AcDiag {
 
             val params = JSONObject()
             params.put("cycleMode", cycleMode)
-            params.put("remoteMode", 4)
             params.put("timeSpan", span(durationMin))
-            params.put("ventilateStatus", 2)
             put(context, "last_params", params.toString())
             Log.w(TAG, "ac schedule send " + params)
 

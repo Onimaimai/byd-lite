@@ -237,12 +237,10 @@ object AcScheduleEngine {
      */
     @JvmStatic
     fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int): JSONObject {
-        // 不含温度参数：温度由车端记忆/上次设定决定（2026-12-25 用户要求）
+        // 只携带循环模式与时长（2026-12-25 用户要求）
         val params = JSONObject()
         params.put("cycleMode", cycleMode)
-        params.put("remoteMode", 4)
         params.put("timeSpan", span(durationMin))
-        params.put("ventilateStatus", 2)
         return params
     }
 

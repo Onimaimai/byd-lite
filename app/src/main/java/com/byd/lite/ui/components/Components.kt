@@ -40,7 +40,7 @@ fun SectionCard(
     val base = Modifier
         .fillMaxWidth()
         .clip(shape)
-        .background(colors.surface)
+        .background(colors.container)
     val m = if (onClick != null) base.clickable(onClick = onClick) else base
     Column(
         modifier = m.then(modifier).padding(horizontal = 16.dp, vertical = 14.dp),

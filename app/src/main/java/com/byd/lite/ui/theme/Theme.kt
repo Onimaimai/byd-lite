@@ -26,6 +26,7 @@ data class AppColors(
     val primary: Color,
     val secondary: Color,
     val surface: Color,
+    val container: Color,
     val isDark: Boolean,
 )
 
@@ -63,6 +64,7 @@ fun AppTheme(
                     primary = cs.primary,
                     secondary = cs.secondary,
                     surface = cs.surface,
+                    container = cs.surfaceContainer,
                     isDark = dark,
                 ),
                 LocalUiStyle provides style,
@@ -80,6 +82,7 @@ fun AppTheme(
                     primary = cs.primary,
                     secondary = cs.secondary,
                     surface = cs.surface,
+                    container = cs.surfaceContainerHighest,
                     isDark = dark,
                 ),
                 LocalUiStyle provides style,

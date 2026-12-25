@@ -30,7 +30,7 @@ fun KitFloatingNavBar(
     when (LocalUiStyle.current) {
         UiStyle.Miuix -> MiuixNavBar(
             modifier = modifier,
-            color = colors.surface,
+            color = colors.container,
         ) {
             items.forEachIndexed { index, (label, icon) ->
                 MiuixNavItem(
@@ -43,7 +43,7 @@ fun KitFloatingNavBar(
         }
         UiStyle.Coui -> CouiNavBar(
             modifier = modifier,
-            color = colors.surface,
+            color = colors.container,
         ) {
             items.forEachIndexed { index, (label, icon) ->
                 CouiNavItem(

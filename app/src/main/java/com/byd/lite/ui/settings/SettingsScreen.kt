@@ -125,28 +125,6 @@ fun SettingsScreen(onLoggedOut: () -> Unit = {}) {
             }
         }
 
-        item(key = "source") {
-            SectionCard {
-                CardTitle("数据源")
-                InfoRow("当前", if (mode == SourceMode.Cloud) "云端（真实车辆）" else "Mock（演示数据）")
-                Row(
-                    Modifier.fillMaxWidth().padding(top = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    KitButton(
-                        text = if (mode == SourceMode.Cloud) "云端（当前）" else "切换到云端",
-                        onClick = { CarController.switchSource(SourceMode.Cloud) },
-                        modifier = Modifier.weight(1f),
-                    )
-                    KitButton(
-                        text = if (mode == SourceMode.Mock) "Mock（当前）" else "切换到 Mock",
-                        onClick = { CarController.switchSource(SourceMode.Mock) },
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-            }
-        }
-
         item(key = "polling") {
             SectionCard {
                 CardTitle("轮询设置")

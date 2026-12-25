@@ -119,6 +119,29 @@ public final class RangeDisplay {
         data().edit().putLong(vin+"_charge_t", t).apply();
     }
 
+    /**
+     * 从行程数据推得的充电边界（相邻行程间电量上升）：
+     * 若当前累积包含边界前的行程，则切换——清空行程/效率/容量累积，
+     * 由调用方按升序重喂边界之后的行程重新学习。
+     */
+    public static synchronized void setChargeBoundary(String vin, long t) {
+        if (app == null || !vinOk(vin) || t <= 0) return;
+        SharedPreferences p = data();
+        long chargeT = p.getLong(vin+"_charge_t", 0);
+        if (t <= chargeT) return; // 已有更晚的充电节点，不动
+        long tripStart = p.getLong(vin+"_trip_start", 0);
+        SharedPreferences.Editor e = p.edit().putLong(vin+"_charge_t", t);
+        if (tripStart > 0 && tripStart < t) {
+            // 当前累积含有边界前的行程：切换到充电后的学习
+            e.remove(vin+"_cal_km").remove(vin+"_cal_drop").remove(vin+"_capacity")
+                .remove(vin+"_trip_start").remove(vin+"_trip_end").remove(vin+"_km")
+                .remove(vin+"_result_end").remove(vin+"_full")
+                .remove(vin+"_remaining").remove(vin+"_remaining_obs").remove(vin+"_remaining_avg_t");
+        }
+        e.apply();
+        refreshWidgets();
+    }
+
     /** Recent-50km average consumption (kWh/100km) from the same cloud status response. */
     public static void consumption(String vin, long t, double avg) {
         if (app == null || !vinOk(vin) || t<=0 || !Double.isFinite(avg) || avg<1 || avg>100) return;

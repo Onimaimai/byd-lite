@@ -207,6 +207,33 @@ internal object TripCloud {
                         if (maxEnd > 0 && vin.isNotEmpty())
                             com.byd.lite.range.RangeDisplay.dropTripsAfter(vin, maxEnd)
                     }
+                // 充电边界检测：相邻行程间电量上升（下一段 startSoc > 上一段 endSoc + 1，
+                // 容差 1 点 SOC 量化噪声）说明中途充过电。最后一次边界之后的行程才参与
+                // 动态续航计算——setChargeBoundary 会清掉边界前的累积并重喂边界后的行程。
+                items.groupBy { it.optString("vin", "").trim() }
+                    .forEach { (vin, group) ->
+                        if (vin.isEmpty()) return@forEach
+                        val sorted = group.sortedBy { parseTime(it.opt("end_at")) ?: Long.MIN_VALUE }
+                        var boundary = 0L
+                        for (i in 0 until sorted.size - 1) {
+                            val cur = sorted[i]; val next = sorted[i + 1]
+                            val a = parseTime(cur.opt("start_at")); val b = parseTime(cur.opt("end_at"))
+                            val km = cur.optDouble("distance_m", Double.NaN) / 1000.0
+                            val nextA = parseTime(next.opt("start_at"))
+                            if (a == null || b == null || nextA == null || !km.isFinite()) continue
+                            val curEst = try {
+                                BatteryHistory(context).use { it.estimate(vin, a, b, km) }
+                            } catch (_: Exception) { null }
+                            if (curEst == null) continue
+                            val nextKm = next.optDouble("distance_m", Double.NaN) / 1000.0
+                            val nextEst = try {
+                                BatteryHistory(context).use { it.estimate(vin, nextA, parseTime(next.opt("end_at")) ?: 0, nextKm) }
+                            } catch (_: Exception) { null } ?: continue
+                            if (nextEst.startSoc > curEst.endSoc + 1) boundary = b
+                        }
+                        if (boundary > 0)
+                            com.byd.lite.range.RangeDisplay.setChargeBoundary(vin, boundary)
+                    }
                 // 与 v1.x 一致：把每段行程（按结束时间升序）喂给动态续航
                 for (candidate in items.sortedBy { parseTime(it.opt("end_at")) ?: Long.MIN_VALUE }) {
                     val v = candidate.optString("vin", "").trim()

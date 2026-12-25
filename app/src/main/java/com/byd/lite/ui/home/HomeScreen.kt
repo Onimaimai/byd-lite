@@ -113,7 +113,7 @@ private fun VehicleHeader(state: com.byd.lite.data.VehicleState) {
                 )
             }
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(3.dp))
         Row(
             Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.Bottom,
@@ -242,7 +242,6 @@ private fun RealtimeStatusCard(state: com.byd.lite.data.VehicleState) {
             state.avgConsumptionKwh?.let { "%.1f kWh/100km".format(it) } ?: "—",
         )
         StatusInfoRow("总里程", "${state.odometerKm} km")
-        StatusInfoRow("位置", state.location)
     }
 }
 

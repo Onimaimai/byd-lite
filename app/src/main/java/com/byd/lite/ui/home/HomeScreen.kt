@@ -140,7 +140,7 @@ private fun VehicleHeader(state: com.byd.lite.data.VehicleState) {
                 horizontalAlignment = Alignment.End,
             ) {
                 // 动态续航：沿用旧版数据链路（RangeDisplay.homeText，带 ·动态 后缀）与绿色 #34C759
-                val rangeText = remember(state.rangeKm, state.vin) {
+                val rangeText = remember(state.rangeKm, state.vin, com.byd.lite.range.RangeLearn.revision) {
                     RangeDisplay.homeText(state.rangeKm, state.vin)
                 }
                 val estimated = rangeText.endsWith("·动态")

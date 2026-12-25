@@ -109,6 +109,7 @@ private fun RangeLearningCard() {
                 onClick = {
                     val v = input.trim().toDoubleOrNull()
                     com.byd.lite.range.RangeDisplay.setManualCapacity(vin, v ?: 0.0)
+                    com.byd.lite.range.RangeLearn.bump()
                     manual = com.byd.lite.range.RangeDisplay.manualCapacity(vin)
                     summary = com.byd.lite.range.RangeDisplay.learningSummary(vin)
                 },
@@ -118,6 +119,7 @@ private fun RangeLearningCard() {
                 modifier = Modifier.weight(1f),
                 onClick = {
                     com.byd.lite.range.RangeDisplay.resetLearning(vin)
+                    com.byd.lite.range.RangeLearn.bump()
                     manual = com.byd.lite.range.RangeDisplay.manualCapacity(vin)
                     summary = com.byd.lite.range.RangeDisplay.learningSummary(vin)
                 },

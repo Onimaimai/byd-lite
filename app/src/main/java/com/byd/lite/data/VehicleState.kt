@@ -45,6 +45,8 @@ data class VehicleState(
     val tireRl: Double = 0.0,
     val tireRr: Double = 0.0,
     val odometerKm: Int = 12345,
+    /** 车端自报的最近平均电耗（kWh/100km，云端口径约等于最近 50km），null 表示未知。 */
+    val avgConsumptionKwh: Double? = null,
     val location: String = "深圳市坪山区比亚迪总部",
     val lat: Double = 0.0,
     val lon: Double = 0.0,

@@ -423,6 +423,8 @@ private fun toVehicleState(map: Map<String, Any?>, old: VehicleState): VehicleSt
         tireRl = tireRl,
         tireRr = tireRr,
         odometerKm = intOr(map, "totalMileage", old.odometerKm),
+        avgConsumptionKwh = (map["energyConsumption"]?.toString()?.toDoubleOrNull())
+            ?.takeIf { it.isFinite() && it >= 1.0 && it <= 100.0 } ?: old.avgConsumptionKwh,
         location = location,
         lat = latRaw?.toDoubleOrNull() ?: old.lat,
         lon = lonRaw?.toDoubleOrNull() ?: old.lon,

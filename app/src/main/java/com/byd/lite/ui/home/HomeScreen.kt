@@ -119,12 +119,19 @@ private fun VehicleHeader(state: com.byd.lite.data.VehicleState) {
             verticalAlignment = Alignment.Bottom,
         ) {
             Column(Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.Bottom) {
+                    BasicText(
+                        "${state.batteryPercent}",
+                        style = TextStyle(colors.onBackground, 44.sp, FontWeight.Bold),
+                    )
+                    BasicText(
+                        "%",
+                        style = TextStyle(colors.onBackground, 20.sp, FontWeight.Bold),
+                        modifier = Modifier.padding(start = 2.dp, bottom = 6.dp),
+                    )
+                }
                 BasicText(
-                    "${state.batteryPercent}",
-                    style = TextStyle(colors.onBackground, 44.sp, FontWeight.Bold),
-                )
-                BasicText(
-                    if (state.charging) "充电中" else "电量 %",
+                    if (state.charging) "充电中" else "电量",
                     style = TextStyle(colors.onBackgroundVariant, 12.sp),
                 )
             }
@@ -139,17 +146,28 @@ private fun VehicleHeader(state: com.byd.lite.data.VehicleState) {
                 val estimated = rangeText.endsWith("·动态")
                 // 大字只显示数字（与电量的 "64" 对称），单位并入下方小标签
                 val rangeValue = rangeText.substringBefore('·').removeSuffix(" km").trim()
+                Row(verticalAlignment = Alignment.Bottom) {
+                    BasicText(
+                        rangeValue,
+                        style = TextStyle(
+                            if (estimated) Color(0xFF34C759) else colors.onBackground,
+                            44.sp,
+                            FontWeight.Bold,
+                        ),
+                        maxLines = 1,
+                    )
+                    BasicText(
+                        "km",
+                        style = TextStyle(
+                            if (estimated) Color(0xFF34C759) else colors.onBackground,
+                            20.sp,
+                            FontWeight.Bold,
+                        ),
+                        modifier = Modifier.padding(start = 2.dp, bottom = 6.dp),
+                    )
+                }
                 BasicText(
-                    rangeValue,
-                    style = TextStyle(
-                        if (estimated) Color(0xFF34C759) else colors.onBackground,
-                        44.sp,
-                        FontWeight.Bold,
-                    ),
-                    maxLines = 1,
-                )
-                BasicText(
-                    if (state.charging && state.chargePowerKw > 0) "续航 km · 充电 %.1f kW".format(state.chargePowerKw) else "续航 km",
+                    if (state.charging && state.chargePowerKw > 0) "续航 · 充电 %.1f kW".format(state.chargePowerKw) else "续航",
                     style = TextStyle(colors.onBackgroundVariant, 12.sp),
                 )
             }
@@ -219,6 +237,10 @@ private fun RealtimeStatusCard(state: com.byd.lite.data.VehicleState) {
         tires.chunked(2).forEach { rowItems ->
             StatusPairRow(rowItems)
         }
+        InfoRow(
+            "最近50km电耗",
+            state.avgConsumptionKwh?.let { "%.1f kWh/100km".format(it) } ?: "—",
+        )
         InfoRow("总里程", "${state.odometerKm} km")
         InfoRow("位置", state.location)
     }

@@ -263,13 +263,8 @@ private fun span(min: Int): Int = when {
 }
 
 private fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int): JSONObject {
-    val t = tempC.coerceIn(16, 32)
+    // 不含温度参数：温度由车端记忆/上次设定决定
     return JSONObject()
-        .put("tempType", 0)
-        .put("tempStepType", 1)
-        .put("mainT", t.toString())
-        .put("mainSettingTemp", (t - 16).coerceIn(1, 17))
-        .put("copilotSettingTemp", 0)
         .put("cycleMode", cycleMode)
         .put("remoteMode", 4)
         .put("timeSpan", span(durationMin))

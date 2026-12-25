@@ -237,13 +237,8 @@ object AcScheduleEngine {
      */
     @JvmStatic
     fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int): JSONObject {
-        val t = tempC.coerceIn(16, 32)
+        // 不含温度参数：温度由车端记忆/上次设定决定（2026-12-25 用户要求）
         val params = JSONObject()
-        params.put("tempType", 0)
-        params.put("tempStepType", 1)
-        params.put("mainT", t.toString())
-        params.put("mainSettingTemp", (t - 16).coerceIn(1, 17))
-        params.put("copilotSettingTemp", 0)
         params.put("cycleMode", cycleMode)
         params.put("remoteMode", 4)
         params.put("timeSpan", span(durationMin))

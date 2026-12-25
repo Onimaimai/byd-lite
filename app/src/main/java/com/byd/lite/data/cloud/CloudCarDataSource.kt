@@ -220,7 +220,7 @@ class CloudCarDataSource(
  * 算法等价于 v1.1.8 的 AcScheduleEngine.remoteAcParams（内置实现，不依赖 ui.ac 包）。
  */
 fun controlParamsFor(command: ControlCommand, context: Context): JSONObject? =
-    if (command == ControlCommand.AC_ON) remoteAcParams(context) else null
+    if (command == ControlCommand.AC_ON) JSONObject() else null
 
 private fun remoteAcParams(context: Context): JSONObject {
     val d = remoteDefaults(context)

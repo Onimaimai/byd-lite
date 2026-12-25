@@ -237,18 +237,9 @@ object AcScheduleEngine {
      */
     @JvmStatic
     fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int): JSONObject {
-        val t = tempC.coerceIn(16, 32)
-        val params = JSONObject()
-        params.put("tempType", 0)
-        params.put("tempStepType", 1)
-        params.put("mainT", t.toString())
-        params.put("mainSettingTemp", (t - 16).coerceIn(1, 17))
-        params.put("copilotSettingTemp", 0)
-        params.put("cycleMode", cycleMode)
-        params.put("remoteMode", 4)
-        params.put("timeSpan", span(durationMin))
-        params.put("ventilateStatus", 2)
-        return params
+        // 完全空参数：任何设定值（温度/模式/时长）都会覆盖车端记忆（如"只吹风不开AC"变成 24 度开AC）。
+        // 只发送 OPENAIR 指令本身，由车端按下车前的状态恢复。
+        return JSONObject()
     }
 
     /** 远程开启空调（OPENAIR）的参数；timeSpan 不再写死为 1。 */

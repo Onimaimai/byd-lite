@@ -89,11 +89,15 @@ fun KitText(
     softWrap: Boolean = true,
     style: TextStyle? = null,
 ) {
+    // 兜底主题色：未显式指定颜色时使用应用主题文字色（修复部分组件默认色不随深浅色）
+    val resolvedColor = if (color == androidx.compose.ui.graphics.Color.Unspecified) {
+        com.byd.lite.ui.theme.LocalAppColors.current.onBackground
+    } else color
     when (LocalUiStyle.current) {
         UiStyle.Miuix -> MiuixText(
             text = text,
             modifier = modifier,
-            color = color,
+            color = resolvedColor,
             fontSize = fontSize,
             fontStyle = fontStyle,
             fontWeight = fontWeight,
@@ -105,7 +109,7 @@ fun KitText(
         UiStyle.Coui -> CouiText(
             text = text,
             modifier = modifier,
-            color = color,
+            color = resolvedColor,
             fontSize = fontSize,
             fontStyle = fontStyle,
             fontWeight = fontWeight,

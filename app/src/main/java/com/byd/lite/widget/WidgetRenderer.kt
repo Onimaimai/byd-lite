@@ -24,6 +24,17 @@ object WidgetRenderer {
 
     private fun requestCode(widgetId: Int, slot: Int): Int = widgetId * 16 + slot
 
+    /** 点击卡片主体打开应用主界面。 */
+    private fun openAppIntent(context: Context): PendingIntent {
+        val intent = context.packageManager.getLaunchIntentForPackage(context.packageName)
+            ?: android.content.Intent().setClassName(context, "com.byd.lite.MainActivity")
+        intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        return PendingIntent.getActivity(
+            context, 999, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+    }
+
     private fun controlIntent(context: Context, providerClass: Class<*>, command: ControlCommand?, requestCode: Int): PendingIntent {
         val intent = Intent(context, providerClass).apply {
             action = if (command != null) WidgetContract.ACTION_CONTROL else WidgetContract.ACTION_REFRESH
@@ -63,6 +74,7 @@ object WidgetRenderer {
             views.setTextViewText(R.id.tv_refresh_time, BgRefresh.stampText(context, false))
             views.setTextViewText(R.id.btn_lock, if (s.locked) "解锁" else "上锁")
             views.setTextViewText(R.id.btn_ac, if (s.acOn) "关空调" else "开空调")
+            views.setOnClickPendingIntent(R.id.widget_root, openAppIntent(context))
             views.setOnClickPendingIntent(R.id.btn_refresh, controlIntent(context, VehicleWidgetProvider::class.java, null, requestCode(id, 0)))
             views.setOnClickPendingIntent(R.id.btn_lock, controlIntent(context, VehicleWidgetProvider::class.java, lockCmd, requestCode(id, 1)))
             views.setOnClickPendingIntent(R.id.btn_ac, controlIntent(context, VehicleWidgetProvider::class.java, acCmd, requestCode(id, 2)))
@@ -90,6 +102,7 @@ object WidgetRenderer {
             views.setTextViewText(R.id.tv_refresh_time, BgRefresh.stampText(context, true))
             views.setTextViewText(R.id.btn_lock, if (s.locked) "解锁" else "上锁")
             views.setTextViewText(R.id.btn_ac, if (s.acOn) "关空调" else "开空调")
+            views.setOnClickPendingIntent(R.id.widget_root, openAppIntent(context))
             views.setOnClickPendingIntent(R.id.btn_lock, controlIntent(context, VehicleWidgetSmallProvider::class.java, lockCmd, requestCode(id, 1)))
             views.setOnClickPendingIntent(R.id.btn_ac, controlIntent(context, VehicleWidgetSmallProvider::class.java, acCmd, requestCode(id, 2)))
             mgr.updateAppWidget(id, views)

@@ -456,11 +456,11 @@ object AcScheduleEngine {
             }
 
             val items = loadAll(context)
+            // 闹钟 id 与当前预约严格匹配；残留闹钟（已删除/改动的预约）绝不回退执行其它预约
             val item = items.firstOrNull { it.id == wantId }
-                ?: items.firstOrNull { it.enabled }
             if (item == null) {
-                putDiag(context, "last_result", "skipped: no schedule")
-                putDiag(context, "last_plan", "id=$wantId not found")
+                putDiag(context, "last_result", "skipped: schedule not found")
+                putDiag(context, "last_plan", "id=$wantId not found (stale alarm)")
                 completed = true
                 return
             }
@@ -545,7 +545,6 @@ object AcScheduleEngine {
                 if (completed) {
                     val items = loadAll(context)
                     val item = items.firstOrNull { it.id == wantId }
-                        ?: items.firstOrNull { it.enabled }
                     if (item != null && item.repeat == "ONCE" && item.enabled) {
                         val updated = items.map {
                             if (it.id == item.id) it.copy(enabled = false) else it

@@ -60,6 +60,7 @@ object SnapshotStore {
             .put("lat", s.lat)
             .put("lon", s.lon)
             .put("updatedAt", s.updatedAt)
+            .put("avgConsumptionKwh", s.avgConsumptionKwh ?: JSONObject.NULL)
             .put("doors", doors)
     }
 
@@ -100,6 +101,7 @@ object SnapshotStore {
             lat = o.optDouble("lat", 0.0),
             lon = o.optDouble("lon", 0.0),
             updatedAt = o.optLong("updatedAt", System.currentTimeMillis()),
+            avgConsumptionKwh = if (o.isNull("avgConsumptionKwh")) null else o.optDouble("avgConsumptionKwh", Double.NaN).takeIf { it.isFinite() && it >= 1.0 && it <= 100.0 },
         )
     }
 }

@@ -184,7 +184,21 @@ internal object TripCloud {
                 if (c.responseCode !in 200..299) throw IllegalStateException("trip query failed")
                 val trips = JSONObject(body(c)).getJSONArray("trips")
                 if (trips.length() == 0) return emptyList()
-                val items = (0 until trips.length()).mapNotNull { trips.optJSONObject(it) }
+                var items = (0 until trips.length()).mapNotNull { trips.optJSONObject(it) }
+                // 过滤没有完整耗电记录的行程（区间电池样本不足/未结束）：
+                // 不展示、也不喂给动态续航计算。
+                items = items.filter { candidate ->
+                    val v = candidate.optString("vin", "").trim()
+                    val a = parseTime(candidate.opt("start_at")); val b = parseTime(candidate.opt("end_at"))
+                    val distance = candidate.optDouble("distance_m", Double.NaN) / 1000.0
+                    val measurable = v.matches(Regex("[A-HJ-NPR-Z0-9]{17}")) &&
+                        a != null && b != null && b > a && b <= System.currentTimeMillis() &&
+                        distance.isFinite() && distance >= 1
+                    if (!measurable) return@filter false
+                    try {
+                        BatteryHistory(context).use { it.estimate(v, a, b, distance) != null }
+                    } catch (_: Exception) { false }
+                }
                 // 行程对齐：本地残留的 _trip_* 若比云端现存最新行程更新（说明对应行程已被删除），
                 // 先清掉残留，避免动态续航继续使用被删除的行程数据。
                 items.groupBy { it.optString("vin", "").trim() }

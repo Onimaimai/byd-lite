@@ -175,3 +175,33 @@ fun KitSlider(
         )
     }
 }
+
+
+/** 旋转加载指示器（Canvas 自绘，双风格通用）。 */
+@Composable
+fun LoadingSpinner(modifier: Modifier = Modifier, size: Dp = 18.dp, color: Color = Color.Unspecified) {
+    val transition = androidx.compose.animation.core.rememberInfiniteTransition(label = "spin")
+    val angle by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 360f,
+        animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+            androidx.compose.animation.core.tween(700, easing = androidx.compose.animation.core.LinearEasing)
+        ),
+        label = "angle",
+    )
+    val resolved = if (color == androidx.compose.ui.graphics.Color.Unspecified) {
+        com.byd.lite.ui.theme.LocalAppColors.current.primary
+    } else color
+    androidx.compose.foundation.Canvas(modifier.then(Modifier.size(size))) {
+        drawArc(
+            color = resolved,
+            startAngle = angle,
+            sweepAngle = 270f,
+            useCenter = false,
+            style = androidx.compose.ui.graphics.drawscope.Stroke(
+                width = this.size.minDimension / 8f,
+                cap = androidx.compose.ui.graphics.StrokeCap.Round,
+            ),
+        )
+    }
+}

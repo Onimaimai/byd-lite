@@ -334,7 +334,23 @@ private fun QuickControlCard(
     }
 
     SectionCard {
-        CardTitle("快捷控制")
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            CardTitle("快捷控制")
+            if (busy) {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    com.byd.lite.ui.kit.LoadingSpinner(size = 16.dp)
+                    com.byd.lite.ui.components.Label(
+                        text = "正在执行…",
+                        color = LocalAppColors.current.onBackgroundVariant,
+                        size = 12,
+                    )
+                }
+            }
+        }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             quick.chunked(2).forEach { rowItems ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -344,7 +360,11 @@ private fun QuickControlCard(
                             enabled = !busy,
                             modifier = Modifier.weight(1f),
                         ) {
-                            KitText(text = label, maxLines = 1)
+                            KitText(
+                                text = if (busy) "…" else label,
+                                maxLines = 1,
+                                color = if (busy) LocalAppColors.current.onBackgroundVariant else androidx.compose.ui.graphics.Color.Unspecified,
+                            )
                         }
                     }
                 }

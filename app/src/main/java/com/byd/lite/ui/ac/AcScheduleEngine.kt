@@ -504,7 +504,8 @@ object AcScheduleEngine {
                 }
                 else -> {
                     cmd = ControlCommand.AC_ON
-                    params = acOnParams(item.tempC, item.cycleMode, item.durationMin)
+                    // 不带参数：省略 controlParamsMap，车端按记忆恢复空调设置
+                    params = null
                 }
             }
             putDiag(context, "last_duration_min", item.durationMin.toString())

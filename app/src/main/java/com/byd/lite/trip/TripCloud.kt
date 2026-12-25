@@ -172,19 +172,20 @@ internal object TripCloud {
         } finally { c.disconnect() }
     }
     private class CloudProvider(private val session: String) : RecentTripProvider {
-        override suspend fun loadLatest(context: Context): RecentTrip? {
-            val c = connection("/api/trips?limit=3&offset=0")
+        override suspend fun loadLatest(context: Context): RecentTrip? =
+            loadTrips(context, 3).firstOrNull()
+
+        override suspend fun loadTrips(context: Context, limit: Int): List<RecentTrip> {
+            val c = connection("/api/trips?limit=${limit.coerceIn(1, 20)}&offset=0")
             try {
                 c.requestMethod = "GET"
                 c.setRequestProperty("Cookie", session)
                 if (c.responseCode == 401 || c.responseCode == 403) throw AuthExpired()
                 if (c.responseCode !in 200..299) throw IllegalStateException("trip query failed")
                 val trips = JSONObject(body(c)).getJSONArray("trips")
-                if (trips.length() == 0) return null
-                // Prefer the latest parsed start; when the server format is unknown preserve its order.
-                val items = (0 until trips.length()).map { trips.getJSONObject(it) }
-                // Consider each returned trip in chronological order, per VIN. A newer
-                // unestimable trip remains pending without discarding a valid older result.
+                if (trips.length() == 0) return emptyList()
+                val items = (0 until trips.length()).mapNotNull { trips.optJSONObject(it) }
+                // 与 v1.x 一致：把每段行程（按结束时间升序）喂给动态续航
                 for (candidate in items.sortedBy { parseTime(it.opt("end_at")) ?: Long.MIN_VALUE }) {
                     val v = candidate.optString("vin", "").trim()
                     val a = parseTime(candidate.opt("start_at")); val b = parseTime(candidate.opt("end_at"))
@@ -192,28 +193,34 @@ internal object TripCloud {
                     if (a != null && b != null && distance.isFinite())
                         com.byd.lite.range.RangeDisplay.trip(context, v, a, b, distance)
                 }
-                val obj = items.maxByOrNull { parseTime(it.opt("start_at")) ?: Long.MIN_VALUE } ?: return null
-                val start = parseTime(obj.opt("start_at")); val end = parseTime(obj.opt("end_at"))
-                val meters = if (obj.isNull("distance_m")) null else obj.optDouble("distance_m", Double.NaN).takeIf { it.isFinite() && it >= 0 }
-                val mins = if (start != null && end != null && end >= start && (end - start) / 60000 <= Int.MAX_VALUE) ((end - start) / 60000).toInt() else null
-                val vin = obj.optString("vin", "").trim().takeIf { it.matches(Regex("[A-HJ-NPR-Z0-9]{17}")) }
-                val km = meters?.div(1000)
-                val speed = if (obj.isNull("max_speed")) null else obj.optDouble("max_speed", Double.NaN).takeIf { it.isFinite() && it >= 0 }
-                val estimate = if (vin != null && start != null && end != null && end > start && end <= System.currentTimeMillis() && km != null) {
-                    try { BatteryHistory(context).use { it.estimate(vin, start, end, km) } } catch (_: Exception) { null }
-                } else null
-                val avg = vin?.let { com.byd.lite.range.RangeDisplay.avgFor(it) }?.takeIf { it > 0 }
-                val remaining = vin?.let { com.byd.lite.range.RangeDisplay.remainingFor(it) }?.takeIf { it > 0 }
-                val currentSoc = vin?.let { com.byd.lite.range.RangeDisplay.socFor(it) }?.takeIf { it >= 0 }
-                val points = if (obj.isNull("point_count")) null else obj.optInt("point_count", -1).takeIf { it >= 0 }
-                return RecentTrip(startedAtMs = start, endedAtMs = end, distanceKm = km, durationMinutes = mins,
-                    estimate = estimate, avgKwhPer100Km = avg, estimatedRemainingKm = remaining, currentSoc = currentSoc,
-                    vehicleVin = vin, vehicle = vin?.let { vehicleName(session, it) ?: ("…" + it.takeLast(6)) },
-                    ongoing = obj.has("end_at") && obj.isNull("end_at"),
-                    endReason = obj.optString("end_reason", "").takeIf { it.isNotBlank() }, maxSpeed = speed, pointCount = points,
-                    tripId = obj.opt("id")?.toString()?.takeIf { it.matches(Regex("[0-9]{1,19}")) })
+                return items
+                    .map { parseTrip(context, it) }
+                    .sortedByDescending { it.startedAtMs ?: Long.MIN_VALUE }
             } finally { c.disconnect() }
         }
+
+        private fun parseTrip(context: Context, obj: JSONObject): RecentTrip {
+            val start = parseTime(obj.opt("start_at")); val end = parseTime(obj.opt("end_at"))
+            val meters = if (obj.isNull("distance_m")) null else obj.optDouble("distance_m", Double.NaN).takeIf { it.isFinite() && it >= 0 }
+            val mins = if (start != null && end != null && end >= start && (end - start) / 60000 <= Int.MAX_VALUE) ((end - start) / 60000).toInt() else null
+            val vin = obj.optString("vin", "").trim().takeIf { it.matches(Regex("[A-HJ-NPR-Z0-9]{17}")) }
+            val km = meters?.div(1000)
+            val speed = if (obj.isNull("max_speed")) null else obj.optDouble("max_speed", Double.NaN).takeIf { it.isFinite() && it >= 0 }
+            val estimate = if (vin != null && start != null && end != null && end > start && end <= System.currentTimeMillis() && km != null) {
+                try { BatteryHistory(context).use { it.estimate(vin, start, end, km) } } catch (_: Exception) { null }
+            } else null
+            val avg = vin?.let { com.byd.lite.range.RangeDisplay.avgFor(it) }?.takeIf { it > 0 }
+            val remaining = vin?.let { com.byd.lite.range.RangeDisplay.remainingFor(it) }?.takeIf { it > 0 }
+            val currentSoc = vin?.let { com.byd.lite.range.RangeDisplay.socFor(it) }?.takeIf { it >= 0 }
+            val points = if (obj.isNull("point_count")) null else obj.optInt("point_count", -1).takeIf { it >= 0 }
+            return RecentTrip(startedAtMs = start, endedAtMs = end, distanceKm = km, durationMinutes = mins,
+                estimate = estimate, avgKwhPer100Km = avg, estimatedRemainingKm = remaining, currentSoc = currentSoc,
+                vehicleVin = vin, vehicle = vin?.let { vehicleName(session, it) ?: ("…" + it.takeLast(6)) },
+                ongoing = obj.has("end_at") && obj.isNull("end_at"),
+                endReason = obj.optString("end_reason", "").takeIf { it.isNotBlank() }, maxSpeed = speed, pointCount = points,
+                tripId = obj.opt("id")?.toString()?.takeIf { it.matches(Regex("[0-9]{1,19}")) })
+        }
+
             override suspend fun loadRoute(context: Context, tripId: String): List<RoutePoint> {
             require(tripId.matches(Regex("[0-9]{1,19}")))
             val c = connection("/api/trips/$tripId")

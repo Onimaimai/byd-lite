@@ -59,6 +59,9 @@ data class RecentTrip(
  */
 interface RecentTripProvider {
     suspend fun loadLatest(context: Context): RecentTrip?
+    /** 多段行程：按出发时间降序返回至多 limit 条；默认仅取最近一条。 */
+    suspend fun loadTrips(context: Context, limit: Int): List<RecentTrip> =
+        listOfNotNull(loadLatest(context))
     suspend fun loadRoute(context: Context, tripId: String): List<RoutePoint> = emptyList()
 }
 

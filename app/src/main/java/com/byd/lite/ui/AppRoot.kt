@@ -13,8 +13,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ListAlt
 import androidx.compose.material.icons.outlined.DirectionsCar
@@ -26,6 +28,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -37,7 +40,12 @@ import androidx.compose.ui.unit.dp
 import com.byd.lite.data.cloud.CloudConfigStore
 import com.byd.lite.trip.registerRecentTripItem
 import com.byd.lite.ui.home.HomeScreen
+import com.byd.lite.ui.components.CardTitle
+import com.byd.lite.ui.components.InfoRow
+import com.byd.lite.ui.components.SectionCard
+import com.byd.lite.ui.kit.KitButton
 import com.byd.lite.ui.kit.KitFloatingNavBar
+import com.byd.lite.ui.kit.KitText
 import com.byd.lite.ui.settings.SettingsScreen
 import com.byd.lite.ui.theme.LocalAppColors
 
@@ -132,14 +140,127 @@ fun AppRoot(open: String? = null) {
     }
 }
 
-/** 行程页：最近行程卡片。 */
+/** 行程页：多段行程列表（每段一张卡，点击展开轨迹预览，最新一段默认展开）。 */
 @Composable
 private fun TripScreen() {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val source = com.byd.lite.trip.RecentTripSource.provider
+    val revision = com.byd.lite.trip.RecentTripSource.revision
+    var trips by remember { mutableStateOf<List<com.byd.lite.trip.RecentTrip>?>(null) }
+    var failed by remember { mutableStateOf(false) }
+    var expandedId by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(source, revision) {
+        if (source == null) { trips = null; failed = false; return@LaunchedEffect }
+        trips = null; failed = false
+        try {
+            val result = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                source.loadTrips(context, 10)
+            }
+            trips = result
+            expandedId = result.firstOrNull()?.tripId
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: com.byd.lite.trip.TripCloud.AuthExpired) {
+            com.byd.lite.trip.TripCloud.expired(context, source)
+        } catch (_: Exception) {
+            failed = true
+        }
+    }
+
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
+            .statusBarsPadding()
             .padding(horizontal = 14.dp),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 10.dp, bottom = 110.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        registerRecentTripItem(this)
+        item(key = "trips_header") {
+            SectionCard {
+                CardTitle("行程记录")
+                val colors = LocalAppColors.current
+                when {
+                    com.byd.lite.trip.TripCloud.sessionMessage != null ->
+                        InfoRow("提示", com.byd.lite.trip.TripCloud.sessionMessage ?: "")
+                    source == null ->
+                        com.byd.lite.ui.components.Label(
+                            text = "登录行程云端后查看多段行程、轨迹与耗电。",
+                            color = colors.onBackgroundVariant,
+                            size = 13,
+                        )
+                    trips == null && !failed -> InfoRow("状态", "正在加载")
+                    failed -> InfoRow("状态", "加载失败，请刷新或重新登录")
+                    trips.orEmpty().isEmpty() -> InfoRow("状态", "暂无行程")
+                    else -> InfoRow("共", "${trips!!.size} 段")
+                }
+            }
+        }
+        if (source == null) {
+            item(key = "trip_login") {
+                SectionCard {
+                    KitButton(
+                        onClick = {
+                            val activityContext = context
+                            com.byd.lite.trip.TripCloud.loginDialog(activityContext, scope)
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        KitText(text = "登录行程云端")
+                    }
+                }
+            }
+        } else if (trips != null) {
+            val list = trips!!
+            itemsIndexed(list, key = { _, t -> t.tripId ?: "trip_${t.startedAtMs ?: t.hashCode().toLong()}" }) { _, trip ->
+                TripHistoryCard(
+                    trip = trip,
+                    source = source,
+                    revision = revision,
+                    expanded = expandedId != null && expandedId == trip.tripId,
+                    onToggle = { want ->
+                        expandedId = if (want) trip.tripId else null
+                    },
+                )
+            }
+        }
     }
 }
+
+private fun tripTime(ms: Long?): String {
+    if (ms == null || ms <= 0) return "—"
+    return java.text.SimpleDateFormat("MM-dd HH:mm", java.util.Locale.getDefault()).format(java.util.Date(ms))
+}
+
+@Composable
+private fun TripHistoryCard(
+    trip: com.byd.lite.trip.RecentTrip,
+    source: com.byd.lite.trip.RecentTripProvider,
+    revision: Int,
+    expanded: Boolean,
+    onToggle: (Boolean) -> Unit,
+) {
+    SectionCard(onClick = { onToggle(!expanded) }) {
+        CardTitle(
+            if (trip.ongoing) "进行中 · " + tripTime(trip.startedAtMs)
+            else tripTime(trip.startedAtMs) + " — " + tripTime(trip.endedAtMs).substringAfter(' ')
+        )
+        trip.distanceKm?.takeIf { it.isFinite() && it >= 0 }?.let {
+            InfoRow("里程", String.format(java.util.Locale.getDefault(), "%.2f km", it))
+        }
+        trip.durationMinutes?.takeIf { it >= 0 }?.let {
+            InfoRow("时长", if (it < 60) "$it 分钟" else "${it / 60} 小时 ${it % 60} 分")
+        }
+        trip.estimate?.let { InfoRow("耗电百分比", "${it.socDropPercentPoints}%") }
+        trip.maxSpeed?.takeIf { it >= 0 }?.let { InfoRow("最高速度", "${Math.round(it)} km/h") }
+        when (trip.endReason) {
+            "lock" -> InfoRow("结束状态", "已锁车")
+            "timeout" -> InfoRow("结束状态", "超时结束")
+        }
+        if (expanded && trip.tripId != null) {
+            com.byd.lite.trip.RoutePreview(source, revision, trip.tripId)
+        }
+    }
+}
+

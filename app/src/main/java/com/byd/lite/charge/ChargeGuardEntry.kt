@@ -49,15 +49,15 @@ private fun ChargeGuardEntryCard() {
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
-    SectionCard {
+    SectionCard(
+        onClick = {
+            val intent = Intent().setClassName(ctx, "com.byd.lite.charge.ChargeGuardSettingsActivity")
+            if (ctx !is Activity) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            ctx.startActivity(intent)
+        },
+    ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable {
-                    val intent = Intent().setClassName(ctx, "com.byd.lite.charge.ChargeGuardSettingsActivity")
-                    if (ctx !is Activity) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    ctx.startActivity(intent)
-                },
+            modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {

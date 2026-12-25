@@ -68,7 +68,7 @@ fun AppRoot(open: String? = null) {
         mutableStateOf(CloudConfigStore.config.username.isBlank())
     }
     val scope = rememberCoroutineScope()
-    // 官方 Pager：整页跟手滑动、松手吸附；beyondBoundsPageCount=3 启动即预组合全部四页
+    // 官方 Pager：整页跟手滑动、松手吸附；滑入动画期间新页即组合渲染，切换无缝
     val pagerState = androidx.compose.foundation.pager.rememberPagerState(
         initialPage = initialPage,
         pageCount = { tabs.size },
@@ -78,7 +78,6 @@ fun AppRoot(open: String? = null) {
         androidx.compose.foundation.pager.HorizontalPager(
             state = pagerState,
             modifier = Modifier.fillMaxSize(),
-            beyondBoundsPageCount = 3,
         ) { page ->
             Box(
                 Modifier

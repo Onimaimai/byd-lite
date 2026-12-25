@@ -185,6 +185,14 @@ internal object TripCloud {
                 val trips = JSONObject(body(c)).getJSONArray("trips")
                 if (trips.length() == 0) return emptyList()
                 val items = (0 until trips.length()).mapNotNull { trips.optJSONObject(it) }
+                // 行程对齐：本地残留的 _trip_* 若比云端现存最新行程更新（说明对应行程已被删除），
+                // 先清掉残留，避免动态续航继续使用被删除的行程数据。
+                items.groupBy { it.optString("vin", "").trim() }
+                    .forEach { (vin, group) ->
+                        val maxEnd = group.mapNotNull { parseTime(it.opt("end_at")) }.maxOrNull() ?: 0L
+                        if (maxEnd > 0 && vin.isNotEmpty())
+                            com.byd.lite.range.RangeDisplay.dropTripsAfter(vin, maxEnd)
+                    }
                 // 与 v1.x 一致：把每段行程（按结束时间升序）喂给动态续航
                 for (candidate in items.sortedBy { parseTime(it.opt("end_at")) ?: Long.MIN_VALUE }) {
                     val v = candidate.optString("vin", "").trim()

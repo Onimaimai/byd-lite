@@ -35,6 +35,20 @@ public final class RangeDisplay {
         p.edit().putLong(vin+"_trip_start",start).putLong(vin+"_trip_end",end).putLong(vin+"_km",Double.doubleToRawLongBits(km)).apply();
         recompute(vin);
     }
+    /**
+     * 行程对齐：用户删除云端行程后，本地 _trip_* 仍残留着比现存最新行程更新的数据
+     * （trip() 只接受更新的行程，永远不会被旧数据覆盖），导致动态续航继续使用被删行程。
+     * 本方法在拉取行程列表后调用：若本地残留 _trip_end 比 latestEnd 更新则清除，
+     * 随后正常喂入现存的行程即可重建估算链路。
+     */
+    public static void dropTripsAfter(String vin, long latestEnd) {
+        if (app == null || !vinOk(vin) || latestEnd <= 0) return;
+        SharedPreferences p = data();
+        long stored = p.getLong(vin+"_trip_end", 0);
+        if (stored > latestEnd) {
+            p.edit().remove(vin+"_trip_start").remove(vin+"_trip_end").remove(vin+"_km").apply();
+        }
+    }
     /** Recent-50km average consumption (kWh/100km) from the same cloud status response. */
     public static void consumption(String vin, long t, double avg) {
         if (app == null || !vinOk(vin) || t<=0 || !Double.isFinite(avg) || avg<1 || avg>100) return;

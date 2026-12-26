@@ -135,8 +135,9 @@ fun SettingsScreen(onLoggedOut: () -> Unit = {}) {
                 InfoRow("自动轮询", if (config.pollEnabled) "开启" else "关闭")
                 InfoRow("轮询间隔", "${config.pollIntervalSec.coerceIn(1, 3600)} 秒")
                 Row(
-                    Modifier.fillMaxWidth().padding(top = 6.dp).height(IntrinsicSize.Min),
+                    Modifier.fillMaxWidth().padding(top = 6.dp).height(48.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     KitButton(
                         text = if (config.pollEnabled) "关闭轮询" else "开启轮询",

@@ -171,6 +171,10 @@ object CarController {
                 return result
             }
             val successMessage = (result as ControlResult.Success).message
+            if (command == ControlCommand.AC_ON) {
+                // 车辆即将上电：启动车机蓝牙主动回连窗口（30 分钟）
+                try { appContext?.let { CarBluetoothLinker.start(it) } } catch (_: Throwable) {}
+            }
             _status.value = "正在刷新车况…"
             val expect = expectedState(command)
             if (expect == null) {

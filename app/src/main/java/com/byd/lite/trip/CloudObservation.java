@@ -59,6 +59,12 @@ public final class CloudObservation {
                 long received=System.currentTimeMillis();
                 h.recordCloudObservation(requestVin,received,soc,charging,known);
                 com.byd.lite.range.RangeDisplay.observation(requestVin,received,soc,known && !charging);
+                // 充电功率积分（rate，kW）：估算充入电量
+                Double rate=number(response,"rate");
+                if(rate!=null) {
+                    double p=rate<0?-rate:rate;
+                    com.byd.lite.range.RangeDisplay.chargeObservation(requestVin,received,charging,p);
+                }
             }
             Double avg=number(response,"energyConsumption");
             if (avg!=null && avg>=1 && avg<=100)

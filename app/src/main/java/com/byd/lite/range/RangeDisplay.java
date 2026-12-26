@@ -103,6 +103,11 @@ public final class RangeDisplay {
             sb.append("\n");
         }
         if (sKm > 0) sb.append("样本: ").append(round1(sKm)).append(" km / ").append(round1(sDrop)).append("%");
+        double chgKwh = lastChargeKwh(vin);
+        if (chgKwh > 0.1) {
+            sb.append("
+最近充入: ").append(round1(chgKwh)).append(" 度").append(p.getBoolean(vin+"_chg_on", false) ? "（充电中）" : "");
+        }
         return sb.toString().trim();
     }
 
@@ -143,6 +148,55 @@ public final class RangeDisplay {
     public static void baseConsumption(String vin, double base) {
         if (app == null || !vinOk(vin) || !Double.isFinite(base) || base < 1 || base > 100) return;
         data().edit().putLong(vin+"_avg_base", Double.doubleToRawLongBits(base)).apply();
+    }
+
+        /**
+     * 充电功率积分：估算最近一次充电的充入电量（kWh = kW × 小时）。
+     * 充电开始（false→true）清零累计；充电期间按上次功率 × 间隔累加；结束（true→false）保存为最近一次。
+     */
+    public static void chargeObservation(String vin, long t, boolean charging, double powerKw) {
+        if (app == null || !vinOk(vin)) return;
+        SharedPreferences p = data();
+        double lastP = Double.longBitsToDouble(p.getLong(vin+"_chg_p", 0));
+        long lastT = p.getLong(vin+"_chg_t", 0);
+        double acc = Double.longBitsToDouble(p.getLong(vin+"_chg_acc", 0));
+        boolean lastCharging = p.getBoolean(vin+"_chg_on", false);
+        if (charging) {
+            if (!lastCharging) acc = 0;  // 新充电会话
+            if (lastT > 0 && lastP > 0 && t > lastT && t - lastT < 6 * 3600_000L) {
+                acc += lastP * (t - lastT) / 3600_000.0;
+            }
+            p.edit()
+                .putLong(vin+"_chg_p", Double.doubleToRawLongBits(powerKw))
+                .putLong(vin+"_chg_t", t)
+                .putLong(vin+"_chg_acc", Double.doubleToRawLongBits(acc))
+                .putBoolean(vin+"_chg_on", true)
+                .apply();
+        } else if (lastCharging) {
+            // 结束前补最后一段
+            if (lastT > 0 && lastP > 0 && t > lastT && t - lastT < 6 * 3600_000L) {
+                acc += lastP * (t - lastT) / 3600_000.0;
+            }
+            if (acc > 0.1) {
+                p.edit().putLong(vin+"_chg_last", Double.doubleToRawLongBits(acc)).apply();
+            }
+            p.edit()
+                .putLong(vin+"_chg_p", 0)
+                .putLong(vin+"_chg_t", 0)
+                .putLong(vin+"_chg_acc", 0)
+                .putBoolean(vin+"_chg_on", false)
+                .apply();
+        }
+    }
+
+    /** 最近一次充入电量（kWh）；正在充电时返回当前会话累计。 */
+    public static double lastChargeKwh(String vin) {
+        if (app == null || !vinOk(vin)) return -1;
+        SharedPreferences p = data();
+        if (p.getBoolean(vin+"_chg_on", false)) {
+            return Double.longBitsToDouble(p.getLong(vin+"_chg_acc", 0));
+        }
+        return Double.longBitsToDouble(p.getLong(vin+"_chg_last", 0));
     }
 
     /** Recent-50km average consumption (kWh/100km) from the same cloud status response. */

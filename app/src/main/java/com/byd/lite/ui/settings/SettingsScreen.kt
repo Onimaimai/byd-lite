@@ -179,17 +179,17 @@ fun SettingsScreen(onLoggedOut: () -> Unit = {}) {
                     }
                 }
                 if (bonded.value.isEmpty()) {
-                    Label("未读取到已配对设备（请开启手机蓝牙）", LocalAppColors.current.onBackgroundVariant, 13)
+                    InfoRow("已配对设备", "无（请开启手机蓝牙后重进本页）")
                 } else {
                     val current = CarBluetoothLinker.targetMac(context)
                     val options = listOf("不启用" to "") + bonded.value
-                    ChoiceGrid(
-                        options.map { it.second },
-                        options.indexOfFirst { it.first == current }.let { if (it < 0) 0 else it },
-                        3
-                    ) { idx ->
-                        val (mac, name) = options[idx]
-                        CarBluetoothLinker.setTarget(context, mac, name)
+                    options.forEach { (mac, name) ->
+                        val selected = mac == current
+                        KitButton(
+                            text = (if (selected) "✓ " else "") + name,
+                            onClick = { CarBluetoothLinker.setTarget(context, mac, name) },
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                        )
                     }
                 }
             }

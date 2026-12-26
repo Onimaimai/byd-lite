@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission android:name="com.byd.lite.permission.REMOTE_CONTROL" />
+    <queries>
+        <package android:name="com.byd.lite" />
+    </queries>
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/quickapp_name">
+        <activity
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:name="com.byd.lite.quickapp.MainActivity"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <receiver android:exported="true" android:name="com.byd.lite.quickapp.TriggerReceiver">
+            <intent-filter>
+                <action android:name="com.eta.scautotask.BYD_TRIGGER" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

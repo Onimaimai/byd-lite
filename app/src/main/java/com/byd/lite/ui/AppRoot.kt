@@ -107,7 +107,7 @@ fun AppRoot(open: String? = null) {
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
                 .navigationBarsPadding()
-                .padding(start = 12.dp, end = 12.dp, bottom = 6.dp),
+                .padding(start = 12.dp, end = 12.dp, bottom = 2.dp),
         ) {
             KitFloatingNavBar(
                 items = tabs.map { it.label to it.icon },

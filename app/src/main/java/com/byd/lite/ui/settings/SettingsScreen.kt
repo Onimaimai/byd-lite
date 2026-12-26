@@ -54,6 +54,7 @@ fun SettingsScreen(onLoggedOut: () -> Unit = {}) {
     val scope = rememberCoroutineScope()
     val mode by CarController.mode.collectAsState()
     var config by remember { mutableStateOf(CloudConfigStore.config) }
+    var showPollSlider by remember { mutableStateOf(false) }
     var style by remember { mutableStateOf(StyleStore.load(context)) }
 
     LazyColumn(
@@ -150,20 +151,12 @@ fun SettingsScreen(onLoggedOut: () -> Unit = {}) {
                         },
                         modifier = Modifier.weight(1f),
                     )
-                    KitTextField(
-                        value = config.pollIntervalSec.toString(),
-                        onValueChange = { v ->
-                            val sec = v.trim().toIntOrNull() ?: return@KitTextField
-                            if (sec in 1..3600) {
-                                config = config.copy(pollIntervalSec = sec)
-                                CloudConfigStore.save(context, config)
-                                CarController.applyPollingConfig()
-                            }
-                        },
+                    KitButton(
+                        text = "每 ${config.pollIntervalSec} 秒",
+                        onClick = { showPollSlider = true },
                         modifier = Modifier.weight(1f),
                     )
                 }
-                Label("轮询间隔（秒，1-3600）", LocalAppColors.current.onBackgroundVariant, 11)
             }
         }
 
@@ -244,6 +237,87 @@ fun SettingsScreen(onLoggedOut: () -> Unit = {}) {
 } catch (_: Exception) { "?" })
                 InfoRow("数据源模式", mode.name)
             }
+        }
+    }
+
+    if (showPollSlider) {
+        PollIntervalDialog(
+            current = config.pollIntervalSec,
+            onDismiss = { showPollSlider = false },
+            onSet = { sec ->
+                config = config.copy(pollIntervalSec = sec)
+                CloudConfigStore.save(context, config)
+                CarController.applyPollingConfig()
+                showPollSlider = false
+            },
+        )
+    }
+}
+
+
+/** 轮询间隔滑块弹窗：5-300 秒，5 秒一档吸附。 */
+@Composable
+private fun PollIntervalDialog(
+    current: Int,
+    onDismiss: () -> Unit,
+    onSet: (Int) -> Unit,
+) {
+    var value by remember { mutableStateOf(current.coerceIn(5, 300)) }
+    val trackColor = LocalAppColors.current.onBackgroundVariant
+    val activeColor = LocalAppColors.current.primary
+
+    fun snapFromX(x: Float, width: Float): Int {
+        if (width <= 0f) return value
+        val ratio = (x / width).coerceIn(0f, 1f)
+        val secs = (5 + ratio * 295).toInt()
+        return ((secs + 2) / 5 * 5).coerceIn(5, 300)
+    }
+
+    androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
+        SectionCard {
+            CardTitle("轮询间隔")
+            Spacer(Modifier.height(6.dp))
+            Label("$value 秒", LocalAppColors.current.onBackground, 18, true)
+            Spacer(Modifier.height(10.dp))
+            BoxWithConstraints(
+                Modifier
+                    .fillMaxWidth()
+                    .height(44.dp)
+                    .pointerInput(Unit) {
+                        detectTapGestures { offset ->
+                            value = snapFromX(offset.x, size.width.toFloat())
+                        }
+                    }
+                    .pointerInput(Unit) {
+                        detectDragGestures { change, _ ->
+                            value = snapFromX(change.position.x, size.width.toFloat())
+                        }
+                    },
+            ) {
+                val w = maxWidth
+                Canvas(Modifier.fillMaxWidth().height(44.dp)) {
+                    val y = size.height / 2
+                    val trackY = y - 1.dp.toPx()
+                    drawLine(trackColor, Offset(0f, trackY), Offset(size.width, trackY), strokeWidth = 2.dp.toPx())
+                    // 已选部分
+                    val ratio = (value - 5f) / 295f
+                    val activeEnd = size.width * ratio
+                    drawLine(activeColor, Offset(0f, trackY), Offset(activeEnd, trackY), strokeWidth = 4.dp.toPx())
+                    // 圆点
+                    drawCircle(activeColor, radius = 9.dp.toPx(), center = Offset(activeEnd, trackY))
+                }
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Label("5s", LocalAppColors.current.onBackgroundVariant, 11)
+                Label("150s", LocalAppColors.current.onBackgroundVariant, 11)
+                Label("300s", LocalAppColors.current.onBackgroundVariant, 11)
+            }
+            Spacer(Modifier.height(10.dp))
+            KitButton(
+                text = "确定",
+                onClick = { onSet(value) },
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
     }
 }

@@ -73,5 +73,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: BYDLite-${{ github.sha }}
-          path: BYDLite-*.apk
+          path: BYD*.apk
           if-no-files-found: error

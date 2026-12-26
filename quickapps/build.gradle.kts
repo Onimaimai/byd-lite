@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
 }
@@ -38,7 +40,7 @@ android {
         release {
             val rootProps = rootProject.file("signing.properties")
             if (rootProps.exists()) {
-                val props = java.util.Properties().apply { rootProps.inputStream().use { load(it) } }
+                val props = Properties().apply { rootProps.inputStream().use { load(it) } }
                 signingConfig = signingConfigs.create("release") {
                     storeFile = rootProject.file(props.getProperty("storeFile"))
                     storePassword = props.getProperty("storePassword")

@@ -748,12 +748,12 @@ private fun DefaultsView(
             ) { idx -> onChange(defaults.copy(durationMin = DURATIONS[idx])) }
             Spacer(Modifier.height(14.dp))
             FieldTitle("循环模式")
-            // 发送语义：外循环=2、内循环=1（与车况字段 cycleChoice 相反；实测 cycleMode=1 车端强制内循环）
+            // 循环走 cycleChoice（与车况字段同名，外=1/内=2）；cycleMode 固定 2
             ChoiceGrid(
                 listOf("外循环", "内循环"),
-                if (defaults.cycleMode == 2) 0 else 1,
+                if (defaults.cycleMode == 1) 0 else 1,
                 2
-            ) { idx -> onChange(defaults.copy(cycleMode = if (idx == 0) 2 else 1)) }
+            ) { idx -> onChange(defaults.copy(cycleMode = if (idx == 0) 1 else 2)) }
         }
 
     }

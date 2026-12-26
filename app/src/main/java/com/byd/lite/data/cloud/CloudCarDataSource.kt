@@ -264,9 +264,10 @@ private fun span(min: Int): Int = when {
 }
 
 private fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int): JSONObject {
-    // 开空调只发循环模式与时长（发送语义：外循环=2、内循环=1）
+    // 循环参数走 cycleChoice（外=1/内=2）；cycleMode 固定 2
     return JSONObject()
-        .put("cycleMode", cycleMode)
+        .put("cycleMode", 2)
+        .put("cycleChoice", cycleMode.coerceIn(1, 2))
         .put("timeSpan", span(durationMin))
 }
 

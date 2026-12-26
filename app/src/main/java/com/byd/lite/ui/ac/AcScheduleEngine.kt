@@ -237,9 +237,11 @@ object AcScheduleEngine {
      */
     @JvmStatic
     fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int): JSONObject {
-        // 开空调只发循环模式与时长（发送语义：外循环=2、内循环=1）
+        // 循环参数走 cycleChoice（与车况字段同名：外=1/内=2；实测 cycleMode 1/2 都强制内循环）
+        // cycleMode 固定 2（byd-geek 服务端默认）
         val params = JSONObject()
-        params.put("cycleMode", cycleMode)
+        params.put("cycleMode", 2)
+        params.put("cycleChoice", cycleMode.coerceIn(1, 2))
         params.put("timeSpan", span(durationMin))
         return params
     }

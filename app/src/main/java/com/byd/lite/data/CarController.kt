@@ -115,12 +115,22 @@ object CarController {
             if (job == null || !job.isActive) {
                 val interval = config.pollIntervalSec.coerceIn(1, 3600) * 1000L
                 pollJob = scope.launch {
+                    // 行程数据跟随轮询同步获取（60 秒节流，避免高频轮询打爆行程云端）
+                    var lastTripSync = 0L
                     while (true) {
                         delay(interval)
                         if (!_busy.value) {
                             try {
                                 source?.refresh()
                             } catch (_: Throwable) {
+                            }
+                            val now = System.currentTimeMillis()
+                            if (now - lastTripSync >= 60_000L) {
+                                lastTripSync = now
+                                try {
+                                    appContext?.let { com.byd.lite.trip.TripCloud.refreshInBackground(it) }
+                                } catch (_: Throwable) {
+                                }
                             }
                         }
                     }

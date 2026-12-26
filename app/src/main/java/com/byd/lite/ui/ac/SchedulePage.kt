@@ -370,7 +370,7 @@ fun SchedulePage() {
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(start = 14.dp, end = 14.dp, top = 14.dp, bottom = 130.dp),
+            .padding(start = 14.dp, end = 14.dp, top = 14.dp, bottom = 100.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Column(Modifier.fillMaxWidth()) {
@@ -565,7 +565,7 @@ private fun EditView(
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(start = 14.dp, end = 14.dp, top = 14.dp, bottom = 130.dp),
+            .padding(start = 14.dp, end = 14.dp, top = 14.dp, bottom = 100.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         // 顶栏：只有标题 + 编辑态「删除」（返回由 AppRoot 左上角负责）
@@ -728,7 +728,7 @@ private fun DefaultsView(
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(start = 14.dp, end = 14.dp, top = 14.dp, bottom = 130.dp),
+            .padding(start = 14.dp, end = 14.dp, top = 14.dp, bottom = 100.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         TitleRow(title = "远程开空调默认参数")

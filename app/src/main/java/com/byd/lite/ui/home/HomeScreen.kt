@@ -72,9 +72,11 @@ fun HomeScreen(onOpenSchedule: () -> Unit = {}) {
         },
         modifier = Modifier.fillMaxSize(),
     ) {
+        val listState = androidx.compose.foundation.lazy.rememberLazyListState()
         LazyColumn(
+            state = listState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 10.dp, bottom = 130.dp),
+            contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 10.dp, bottom = 100.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             item(key = "vehicle_header") { VehicleHeader(state) }

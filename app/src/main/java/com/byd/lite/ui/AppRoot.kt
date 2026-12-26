@@ -85,6 +85,7 @@ fun AppRoot(open: String? = null) {
         androidx.compose.foundation.pager.HorizontalPager(
             state = pagerState,
             modifier = Modifier.fillMaxSize(),
+            beyondViewportPageCount = 3,
         ) { page ->
             Box(
                 Modifier

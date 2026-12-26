@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -132,29 +134,33 @@ fun SettingsScreen(onLoggedOut: () -> Unit = {}) {
                 CardTitle("轮询设置")
                 InfoRow("自动轮询", if (config.pollEnabled) "开启" else "关闭")
                 InfoRow("轮询间隔", "${config.pollIntervalSec.coerceIn(1, 3600)} 秒")
-                KitButton(
-                    text = if (config.pollEnabled) "关闭轮询" else "开启轮询",
-                    onClick = {
-                        config = config.copy(pollEnabled = !config.pollEnabled)
-                        CloudConfigStore.save(context, config)
-                        CarController.applyPollingConfig()
-                    },
-                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
-                )
-                Spacer(Modifier.height(8.dp))
-                KitTextField(
-                    value = config.pollIntervalSec.toString(),
-                    onValueChange = { v ->
-                        val sec = v.trim().toIntOrNull() ?: return@KitTextField
-                        if (sec in 1..3600) {
-                            config = config.copy(pollIntervalSec = sec)
+                Row(
+                    Modifier.fillMaxWidth().padding(top = 6.dp).height(IntrinsicSize.Min),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    KitButton(
+                        text = if (config.pollEnabled) "关闭轮询" else "开启轮询",
+                        onClick = {
+                            config = config.copy(pollEnabled = !config.pollEnabled)
                             CloudConfigStore.save(context, config)
                             CarController.applyPollingConfig()
-                        }
-                    },
-                    label = "轮询间隔（秒，1-3600）",
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                        },
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                    )
+                    KitTextField(
+                        value = config.pollIntervalSec.toString(),
+                        onValueChange = { v ->
+                            val sec = v.trim().toIntOrNull() ?: return@KitTextField
+                            if (sec in 1..3600) {
+                                config = config.copy(pollIntervalSec = sec)
+                                CloudConfigStore.save(context, config)
+                                CarController.applyPollingConfig()
+                            }
+                        },
+                        label = "间隔秒数",
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                    )
+                }
             }
         }
 

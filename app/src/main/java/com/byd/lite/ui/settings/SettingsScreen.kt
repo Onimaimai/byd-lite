@@ -35,6 +35,7 @@ import com.byd.lite.range.registerRangeSettings
 import com.byd.lite.charge.registerChargeGuardItem
 import com.byd.lite.ui.components.CardTitle
 import com.byd.lite.ui.components.InfoRow
+import com.byd.lite.ui.components.Label
 import com.byd.lite.ui.components.SectionCard
 import com.byd.lite.ui.kit.KitButton
 import com.byd.lite.ui.kit.KitTextField
@@ -137,6 +138,7 @@ fun SettingsScreen(onLoggedOut: () -> Unit = {}) {
                 Row(
                     Modifier.fillMaxWidth().padding(top = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     KitButton(
                         text = if (config.pollEnabled) "关闭轮询" else "开启轮询",
@@ -157,10 +159,10 @@ fun SettingsScreen(onLoggedOut: () -> Unit = {}) {
                                 CarController.applyPollingConfig()
                             }
                         },
-                        label = "间隔秒数",
                         modifier = Modifier.weight(1f),
                     )
                 }
+                Label("轮询间隔（秒，1-3600）", LocalAppColors.current.onBackgroundVariant, 11)
             }
         }
 

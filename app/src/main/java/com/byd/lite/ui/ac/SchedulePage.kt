@@ -748,7 +748,7 @@ private fun DefaultsView(
             ) { idx -> onChange(defaults.copy(durationMin = DURATIONS[idx])) }
             Spacer(Modifier.height(14.dp))
             FieldTitle("循环模式")
-            // 循环走 cycleChoice（与车况字段同名，外=1/内=2）；cycleMode 固定 2
+            // 官方源码确认：cycleMode 外循环=1 / 内循环=2（走电动空调链路 remoteMode=5）
             ChoiceGrid(
                 listOf("外循环", "内循环"),
                 if (defaults.cycleMode == 1) 0 else 1,

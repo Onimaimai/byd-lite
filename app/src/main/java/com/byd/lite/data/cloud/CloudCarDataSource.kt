@@ -264,10 +264,10 @@ private fun span(min: Int): Int = when {
 }
 
 private fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int): JSONObject {
-    // 循环参数走 cycleChoice（外=1/内=2）；cycleMode 固定 2
+    // 电动空调链路：remoteMode=5（官方 App 电动车型的远程空调通道）
     return JSONObject()
-        .put("cycleMode", 2)
-        .put("cycleChoice", cycleMode.coerceIn(1, 2))
+        .put("remoteMode", 5)
+        .put("cycleMode", cycleMode.coerceIn(1, 2))
         .put("timeSpan", span(durationMin))
 }
 

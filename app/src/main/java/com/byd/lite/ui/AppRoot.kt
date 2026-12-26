@@ -3,6 +3,9 @@ package com.byd.lite.ui
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsets.Companion.navigationBars
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Arrangement
@@ -182,7 +185,7 @@ private fun TripScreen() {
             .fillMaxSize()
             .statusBarsPadding()
             .padding(horizontal = 14.dp),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 10.dp, bottom = 78.dp + androidx.compose.foundation.layout.WindowInsets.Companion.navigationBars.asPaddingValues().calculateBottomPadding()),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 10.dp, bottom = 78.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         item(key = "trips_header") {

@@ -45,7 +45,8 @@ fun SectionCard(
     // COUI（ColorOS）：卡片带细描边；Miuix（HyperOS）：纯净大圆角无描边
     if (colors.cardStroke != null) base = base.border(0.75.dp, colors.cardStroke, shape)
     val m = if (onClick != null) base.clickable(onClick = onClick) else base
-    val vPad = if (colors.cardCorner >= 20.dp) 14.dp else 12.dp
+    // Miuix/COUI 统一卡片内边距（此前 Miuix 14dp 比 COUI 12dp 大）
+    val vPad = 12.dp
     Column(
         modifier = m.then(modifier).padding(horizontal = 16.dp, vertical = vPad),
         verticalArrangement = Arrangement.spacedBy(6.dp),

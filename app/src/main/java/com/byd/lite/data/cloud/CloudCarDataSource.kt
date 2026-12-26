@@ -225,7 +225,10 @@ fun controlParamsFor(command: ControlCommand, context: Context): JSONObject? =
 
 private fun remoteAcParams(context: Context): JSONObject {
     val d = remoteDefaults(context)
-    return acOnParams(d.first, d.second, d.third)
+    val ext = try {
+        com.byd.lite.ui.ac.AcScheduleEngine.remoteDefaults(context)
+    } catch (_: Throwable) { null }
+    return acOnParams(d.first, d.second, d.third, ext?.windLevel ?: -1, ext?.windMode ?: 0, ext?.acSwitch ?: 0)
 }
 
 private const val PREF_AC_DEFAULTS = "byd_lite_ac_defaults"

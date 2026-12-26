@@ -39,7 +39,11 @@ data class AcItem(
 data class RemoteAcDefaults(
     var tempC: Int = 24,
     var durationMin: Int = 10,
-    var cycleMode: Int = 2
+    var cycleMode: Int = 2,
+    /** 电动空调链路扩展参数；-1/0 表示不携带 */
+    var windLevel: Int = -1,
+    var windMode: Int = 0,
+    var acSwitch: Int = 0
 )
 
 /**
@@ -208,6 +212,9 @@ object AcScheduleEngine {
             d.tempC = sp.getInt("tempC", 24).coerceIn(16, 32)
             d.durationMin = sp.getInt("durationMin", 10)
             d.cycleMode = sp.getInt("cycleMode", 2)
+            d.windLevel = sp.getInt("windLevel", -1)
+            d.windMode = sp.getInt("windMode", 0)
+            d.acSwitch = sp.getInt("acSwitch", 0)
         } else {
             // 首次：沿用旧预约里的温度/循环/时长
             val old = context.getSharedPreferences(PREF_SCHED, Context.MODE_PRIVATE)
@@ -226,6 +233,9 @@ object AcScheduleEngine {
             .putInt("tempC", d.tempC.coerceIn(16, 32))
             .putInt("durationMin", d.durationMin)
             .putInt("cycleMode", d.cycleMode)
+            .putInt("windLevel", d.windLevel)
+            .putInt("windMode", d.windMode)
+            .putInt("acSwitch", d.acSwitch)
             .apply()
     }
 
@@ -236,13 +246,17 @@ object AcScheduleEngine {
      * timeSpan: 1..5 对应 10/15/20/25/30 分钟（m7.a.getDuration / autoDuration）。
      */
     @JvmStatic
-    fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int): JSONObject {
+    fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int,
+                   windLevel: Int = -1, windMode: Int = 0, acSwitch: Int = 0): JSONObject {
         // 电动空调链路（官方 App 按车型区分：电动车 remoteMode=5，cycleMode 外=1/内=2 官方源码确认）
-        // 此前发 remoteMode=4（自动空调链路）导致车端忽略循环参数强制内循环
+        // 扩展参数（风速/出风方向/压缩机）仅在有效值时携带
         val params = JSONObject()
         params.put("remoteMode", 5)
         params.put("cycleMode", cycleMode.coerceIn(1, 2))
         params.put("timeSpan", span(durationMin))
+        if (windLevel in 0..7) params.put("windLevel", windLevel)
+        if (windMode in 1..6) params.put("windMode", windMode)
+        if (acSwitch in 1..2) params.put("acSwitch", acSwitch)
         return params
     }
 

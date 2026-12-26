@@ -83,6 +83,8 @@ object CarController {
                 _state.value = s
                 SnapshotStore.save(ctx, s)
                 onStateChanged?.invoke(ctx, s)
+                // 车辆启动状态（远程开空调后整车上电）驱动车机蓝牙回连
+                try { CarBluetoothLinker.setVehicleActive(ctx, s.acOn) } catch (_: Throwable) {}
             }
         }
         if (mode == SourceMode.Cloud) {
@@ -171,10 +173,6 @@ object CarController {
                 return result
             }
             val successMessage = (result as ControlResult.Success).message
-            if (command == ControlCommand.AC_ON) {
-                // 车辆即将上电：启动车机蓝牙主动回连窗口（30 分钟）
-                try { appContext?.let { CarBluetoothLinker.start(it) } } catch (_: Throwable) {}
-            }
             _status.value = "正在刷新车况…"
             val expect = expectedState(command)
             if (expect == null) {

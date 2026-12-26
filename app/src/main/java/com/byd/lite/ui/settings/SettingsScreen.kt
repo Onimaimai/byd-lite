@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.byd.lite.data.CarBluetoothLinker
 import com.byd.lite.data.CarController
 import com.byd.lite.data.cloud.CloudConfig
 import com.byd.lite.data.cloud.CloudConfigStore
@@ -143,15 +145,52 @@ fun SettingsScreen(onLoggedOut: () -> Unit = {}) {
                         },
                         modifier = Modifier.weight(1f),
                     )
-                    KitButton(
-                        text = "间隔 +5s",
-                        onClick = {
-                            config = config.copy(pollIntervalSec = (config.pollIntervalSec + 5).coerceIn(1, 3600))
-                            CloudConfigStore.save(context, config)
-                            CarController.applyPollingConfig()
+                    KitTextField(
+                        value = config.pollIntervalSec.toString(),
+                        onValueChange = { v ->
+                            val sec = v.trim().toIntOrNull() ?: return@KitTextField
+                            if (sec in 1..3600) {
+                                config = config.copy(pollIntervalSec = sec)
+                                CloudConfigStore.save(context, config)
+                                CarController.applyPollingConfig()
+                            }
                         },
+                        label = "轮询间隔（秒）",
                         modifier = Modifier.weight(1f),
                     )
+                }
+            }
+        }
+
+        item(key = "car_bluetooth") {
+            SectionCard {
+                CardTitle("车机蓝牙")
+                InfoRow("回连目标", CarBluetoothLinker.targetName(context).ifBlank { "未设置（不启用）" })
+                InfoRow("触发条件", "车辆状态为启动（空调开启）时扫描，连接后停止，断开恢复")
+                Spacer(Modifier.height(6.dp))
+                val bonded = remember { mutableStateOf(listOf<Pair<String, String>>()) }
+                LaunchedEffect(Unit) {
+                    try {
+                        val adapter = android.bluetooth.BluetoothAdapter.getDefaultAdapter()
+                        if (adapter != null && adapter.isEnabled) {
+                            bonded.value = adapter.bondedDevices.map { it.address to (it.name ?: it.address) }.sortedBy { it.second }
+                        }
+                    } catch (_: Throwable) {
+                    }
+                }
+                if (bonded.value.isEmpty()) {
+                    Label("未读取到已配对设备（请开启手机蓝牙）", LocalAppColors.current.onBackgroundVariant, 13)
+                } else {
+                    val current = CarBluetoothLinker.targetMac(context)
+                    val options = listOf("不启用" to "") + bonded.value
+                    ChoiceGrid(
+                        options.map { it.second },
+                        options.indexOfFirst { it.first == current }.let { if (it < 0) 0 else it },
+                        3
+                    ) { idx ->
+                        val (mac, name) = options[idx]
+                        CarBluetoothLinker.setTarget(context, mac, name)
+                    }
                 }
             }
         }

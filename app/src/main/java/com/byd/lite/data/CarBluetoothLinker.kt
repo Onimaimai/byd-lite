@@ -22,31 +22,57 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * 车机蓝牙主动回连：
- * 远程开空调成功后（车辆即将上电启动），在窗口期内循环扫描经典蓝牙；
- * 发现已配对的车机蓝牙信号时，通过 A2DP/Headset 代理主动发起连接，
- * 解决「车机上电后系统不自动回连、上车需手动连蓝牙」的问题。
+ * 车机蓝牙主动回连（状态驱动版）：
+ * - 车辆状态为启动（云端 acOn=true，远程开空调后整车上电）期间持续扫描
+ * - 扫描到已配置的车机蓝牙（目标设备）时通过 A2DP/Headset 反射连接
+ * - 目标设备 ACL 连接成功 → 停止扫描
+ * - 蓝牙断开且车辆仍为启动状态 → 恢复扫描
+ * - 目标设备由用户在设置页从已配对设备中选择（prefs: car_bt_mac / car_bt_name）
  */
 object CarBluetoothLinker {
     private const val TAG = "CarBluetoothLinker"
-    private const val WINDOW_MS = 30 * 60_000L       // 开空调后 30 分钟内扫描
-    private const val SCAN_INTERVAL_MS = 15_000L    // 每 15 秒一轮发现
-    private var windowJob: Job? = null
+    private const val PREFS = "car_bluetooth"
+    private const val KEY_MAC = "car_bt_mac"
+    private const val KEY_NAME = "car_bt_name"
+    private const val SCAN_INTERVAL_MS = 15_000L
+
+    @Volatile private var vehicleActive = false
+    private var scanJob: Job? = null
     private var receiverRegistered = false
 
-    /** 开空调成功后调用：启动窗口期扫描。 */
-    fun start(context: Context) {
-        val app = context.applicationContext
-        if (!hasPermissions(app)) {
-            Log.w(TAG, "no BLUETOOTH_SCAN/CONNECT permission, skip")
-            return
+    fun targetMac(context: Context): String =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_MAC, "") ?: ""
+
+    fun targetName(context: Context): String =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_NAME, "") ?: ""
+
+    fun setTarget(context: Context, mac: String, name: String) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putString(KEY_MAC, mac).putString(KEY_NAME, name).apply()
+    }
+
+    /** 车辆状态变化时调用：active=true（启动/空调开启）开始扫描，false 停止。 */
+    fun setVehicleActive(context: Context, active: Boolean) {
+        vehicleActive = active
+        if (active) {
+            val app = context.applicationContext
+            if (targetMac(app).isBlank()) {
+                Log.w(TAG, "no car bluetooth target configured, skip")
+                return
+            }
+            if (!hasPermissions(app)) return
+            registerReceiver(app)
+            startScanLoop()
+        } else {
+            stopScanLoop()
         }
-        stop()
-        registerReceiver(app)
-        windowJob = CoroutineScope(SupervisorJob() + Dispatchers.Main).launch {
-            val deadline = System.currentTimeMillis() + WINDOW_MS
-            Log.w(TAG, "bluetooth link window start (${WINDOW_MS / 60000} min)")
-            while (System.currentTimeMillis() < deadline) {
+    }
+
+    private fun startScanLoop() {
+        if (scanJob?.isActive == true) return
+        scanJob = CoroutineScope(SupervisorJob() + Dispatchers.Main).launch {
+            Log.w(TAG, "scan loop start")
+            while (vehicleActive) {
                 try {
                     val adapter = BluetoothAdapter.getDefaultAdapter()
                     if (adapter != null && adapter.isEnabled && !adapter.isDiscovering) {
@@ -56,14 +82,13 @@ object CarBluetoothLinker {
                 }
                 delay(SCAN_INTERVAL_MS)
             }
-            Log.w(TAG, "bluetooth link window end")
-            stop()
+            Log.w(TAG, "scan loop end")
         }
     }
 
-    fun stop() {
-        windowJob?.cancel()
-        windowJob = null
+    private fun stopScanLoop() {
+        scanJob?.cancel()
+        scanJob = null
     }
 
     private fun hasPermissions(context: Context): Boolean =
@@ -78,42 +103,50 @@ object CarBluetoothLinker {
         val filter = IntentFilter().apply {
             addAction(BluetoothDevice.ACTION_FOUND)
             addAction(BluetoothDevice.ACTION_ACL_CONNECTED)
+            addAction(BluetoothDevice.ACTION_ACL_DISCONNECTED)
         }
         app.registerReceiver(receiver, filter)
         receiverRegistered = true
     }
 
-    private fun unregister(app: Context) {
-        if (!receiverRegistered) return
-        try { app.unregisterReceiver(receiver) } catch (_: Throwable) {}
-        receiverRegistered = false
-    }
-
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
+            val app = context.applicationContext
+            val device = if (Build.VERSION.SDK_INT >= 33) {
+                intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice::class.java)
+            } else {
+                @Suppress("DEPRECATION")
+                intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE)
+            }
+            val mac = device?.address ?: return
             when (intent.action) {
                 BluetoothDevice.ACTION_FOUND -> {
-                    val device = if (Build.VERSION.SDK_INT >= 33) {
-                        intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice::class.java)
-                    } else {
-                        @Suppress("DEPRECATION")
-                        intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE)
-                    } ?: return
-                    handleFound(context.applicationContext, device)
+                    if (mac == targetMac(app)) {
+                        Log.w(TAG, "target found, connecting")
+                        connectDevice(app, device)
+                    }
                 }
-                BluetoothDevice.ACTION_ACL_CONNECTED -> stop()
+                BluetoothDevice.ACTION_ACL_CONNECTED -> {
+                    if (mac == targetMac(app)) {
+                        Log.w(TAG, "target connected, stop scanning")
+                        stopScanLoop()
+                    }
+                }
+                BluetoothDevice.ACTION_ACL_DISCONNECTED -> {
+                    if (mac == targetMac(app) && vehicleActive) {
+                        Log.w(TAG, "target disconnected while active, resume scanning")
+                        startScanLoop()
+                    }
+                }
             }
         }
     }
 
     @SuppressLint("MissingPermission")
-    private fun handleFound(app: Context, device: BluetoothDevice) {
+    private fun connectDevice(app: Context, device: BluetoothDevice) {
         try {
-            if (device.bondState != BluetoothDevice.BOND_BONDED) return  // 只处理已配对设备
             val adapter = BluetoothAdapter.getDefaultAdapter() ?: return
-            // 已配对且出现在发现结果中（在附近且可连接）→ 主动连 A2DP + Headset
             if (!adapter.isEnabled) return
-            Log.w(TAG, "found bonded device, connecting: ${device.name}")
             connectProfile(app, adapter, device, BluetoothProfile.A2DP)
             connectProfile(app, adapter, device, BluetoothProfile.HEADSET)
         } catch (_: Throwable) {
@@ -129,7 +162,7 @@ object CarBluetoothLinker {
                         val method = proxy.javaClass.getMethod("connect", BluetoothDevice::class.java)
                         method.isAccessible = true
                         method.invoke(proxy, device)
-                        Log.w(TAG, "connect($profile) invoked for ${device.name}")
+                        Log.w(TAG, "connect($profile) invoked")
                     } catch (t: Throwable) {
                         Log.w(TAG, "connect($profile) reflect failed: ${t.message}")
                     } finally {

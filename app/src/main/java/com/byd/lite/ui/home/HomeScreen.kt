@@ -76,7 +76,7 @@ fun HomeScreen(onOpenSchedule: () -> Unit = {}) {
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 10.dp, bottom = 100.dp),
+            contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 10.dp, bottom = 128.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             item(key = "vehicle_header") { VehicleHeader(state) }

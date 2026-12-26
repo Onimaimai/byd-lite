@@ -182,7 +182,7 @@ private fun TripScreen() {
             .fillMaxSize()
             .statusBarsPadding()
             .padding(horizontal = 14.dp),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 10.dp, bottom = 110.dp),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 10.dp, bottom = 128.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         item(key = "trips_header") {

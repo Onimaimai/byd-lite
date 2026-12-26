@@ -132,33 +132,29 @@ fun SettingsScreen(onLoggedOut: () -> Unit = {}) {
                 CardTitle("轮询设置")
                 InfoRow("自动轮询", if (config.pollEnabled) "开启" else "关闭")
                 InfoRow("轮询间隔", "${config.pollIntervalSec.coerceIn(1, 3600)} 秒")
-                Row(
-                    Modifier.fillMaxWidth().padding(top = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    KitButton(
-                        text = if (config.pollEnabled) "关闭轮询" else "开启轮询",
-                        onClick = {
-                            config = config.copy(pollEnabled = !config.pollEnabled)
+                KitButton(
+                    text = if (config.pollEnabled) "关闭轮询" else "开启轮询",
+                    onClick = {
+                        config = config.copy(pollEnabled = !config.pollEnabled)
+                        CloudConfigStore.save(context, config)
+                        CarController.applyPollingConfig()
+                    },
+                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                )
+                Spacer(Modifier.height(8.dp))
+                KitTextField(
+                    value = config.pollIntervalSec.toString(),
+                    onValueChange = { v ->
+                        val sec = v.trim().toIntOrNull() ?: return@KitTextField
+                        if (sec in 1..3600) {
+                            config = config.copy(pollIntervalSec = sec)
                             CloudConfigStore.save(context, config)
                             CarController.applyPollingConfig()
-                        },
-                        modifier = Modifier.weight(1f),
-                    )
-                    KitTextField(
-                        value = config.pollIntervalSec.toString(),
-                        onValueChange = { v ->
-                            val sec = v.trim().toIntOrNull() ?: return@KitTextField
-                            if (sec in 1..3600) {
-                                config = config.copy(pollIntervalSec = sec)
-                                CloudConfigStore.save(context, config)
-                                CarController.applyPollingConfig()
-                            }
-                        },
-                        label = "轮询间隔（秒）",
-                        modifier = Modifier.weight(1f),
-                    )
-                }
+                        }
+                    },
+                    label = "轮询间隔（秒，1-3600）",
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
         }
 
@@ -166,30 +162,40 @@ fun SettingsScreen(onLoggedOut: () -> Unit = {}) {
             SectionCard {
                 CardTitle("车机蓝牙")
                 InfoRow("回连目标", CarBluetoothLinker.targetName(context).ifBlank { "未设置（不启用）" })
-                InfoRow("触发条件", "车辆状态为启动（空调开启）时扫描，连接后停止，断开恢复")
-                Spacer(Modifier.height(6.dp))
-                val bonded = remember { mutableStateOf(listOf<Pair<String, String>>()) }
-                LaunchedEffect(Unit) {
-                    try {
-                        val adapter = android.bluetooth.BluetoothAdapter.getDefaultAdapter()
-                        if (adapter != null && adapter.isEnabled) {
-                            bonded.value = adapter.bondedDevices.map { it.address to (it.name ?: it.address) }.sortedBy { it.second }
+                var btListOpen by remember { mutableStateOf(false) }
+                KitButton(
+                    text = if (btListOpen) "收起设备列表" else "选择设备",
+                    onClick = { btListOpen = !btListOpen },
+                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                )
+                if (btListOpen) {
+                    Spacer(Modifier.height(6.dp))
+                    val bonded = remember { mutableStateOf(listOf<Pair<String, String>>()) }
+                    LaunchedEffect(Unit) {
+                        try {
+                            val adapter = android.bluetooth.BluetoothAdapter.getDefaultAdapter()
+                            if (adapter != null && adapter.isEnabled) {
+                                bonded.value = adapter.bondedDevices.map { it.address to (it.name ?: it.address) }.sortedBy { it.second }
+                            }
+                        } catch (_: Throwable) {
                         }
-                    } catch (_: Throwable) {
                     }
-                }
-                if (bonded.value.isEmpty()) {
-                    InfoRow("已配对设备", "无（请开启手机蓝牙后重进本页）")
-                } else {
-                    val current = CarBluetoothLinker.targetMac(context)
-                    val options = listOf("不启用" to "") + bonded.value
-                    options.forEach { (mac, name) ->
-                        val selected = mac == current
-                        KitButton(
-                            text = (if (selected) "✓ " else "") + name,
-                            onClick = { CarBluetoothLinker.setTarget(context, mac, name) },
-                            modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
-                        )
+                    if (bonded.value.isEmpty()) {
+                        InfoRow("已配对设备", "无（请开启手机蓝牙后重试）")
+                    } else {
+                        val current = CarBluetoothLinker.targetMac(context)
+                        val options = listOf("不启用" to "") + bonded.value
+                        options.forEach { (mac, name) ->
+                            val selected = mac == current
+                            KitButton(
+                                text = (if (selected) "✓ " else "") + name,
+                                onClick = {
+                                    CarBluetoothLinker.setTarget(context, mac, name)
+                                    btListOpen = false
+                                },
+                                modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                            )
+                        }
                     }
                 }
             }

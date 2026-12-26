@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.foundation.Indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.text.TextAutoSize
@@ -49,17 +50,19 @@ fun KitButton(
     insideMargin: PaddingValues? = null,
     content: @Composable RowScope.() -> Unit,
 ) {
+    // 统一按钮规格：固定高度 44dp（全局一致）
+    val unified = modifier.height(44.dp)
     when (LocalUiStyle.current) {
         UiStyle.Miuix -> MiuixButton(
             onClick = onClick,
-            modifier = modifier,
+            modifier = unified,
             enabled = enabled,
             insideMargin = insideMargin ?: PaddingValues(),
             content = content,
         )
         UiStyle.Coui -> CouiButton(
             onClick = onClick,
-            modifier = modifier,
+            modifier = unified,
             enabled = enabled,
             insideMargin = insideMargin ?: PaddingValues(),
             content = content,

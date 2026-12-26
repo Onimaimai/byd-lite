@@ -96,7 +96,7 @@ fun SettingsScreen(onLoggedOut: () -> Unit = {}) {
                             },
                         )
                     } else {
-                        Row(Modifier.fillMaxWidth()) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             KitButton(
                                 text = if (busy) "连接中…" else "重新连接",
                                 enabled = !busy,
@@ -111,7 +111,6 @@ fun SettingsScreen(onLoggedOut: () -> Unit = {}) {
                                     }
                                 },
                             )
-                            Spacer(Modifier.padding(2.dp))
                             KitButton(
                                 text = "退出登录",
                                 modifier = Modifier.weight(1f),
@@ -136,9 +135,8 @@ fun SettingsScreen(onLoggedOut: () -> Unit = {}) {
                 InfoRow("自动轮询", if (config.pollEnabled) "开启" else "关闭")
                 InfoRow("轮询间隔", "${config.pollIntervalSec.coerceIn(1, 3600)} 秒")
                 Row(
-                    Modifier.fillMaxWidth().padding(top = 6.dp).height(48.dp),
+                    Modifier.fillMaxWidth().padding(top = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     KitButton(
                         text = if (config.pollEnabled) "关闭轮询" else "开启轮询",
@@ -147,7 +145,7 @@ fun SettingsScreen(onLoggedOut: () -> Unit = {}) {
                             CloudConfigStore.save(context, config)
                             CarController.applyPollingConfig()
                         },
-                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                        modifier = Modifier.weight(1f),
                     )
                     KitTextField(
                         value = config.pollIntervalSec.toString(),
@@ -160,7 +158,7 @@ fun SettingsScreen(onLoggedOut: () -> Unit = {}) {
                             }
                         },
                         label = "间隔秒数",
-                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                        modifier = Modifier.weight(1f),
                     )
                 }
             }

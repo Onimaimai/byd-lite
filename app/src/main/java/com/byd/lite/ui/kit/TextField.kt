@@ -39,17 +39,19 @@ fun KitTextField(
         }
     }
     val textStyle = TextStyle(color = LocalAppColors.current.onBackground)
+    // 统一输入框规格：固定高度 44dp（与按钮一致）
+    val unified = modifier.height(44.dp)
     when (LocalUiStyle.current) {
         UiStyle.Miuix -> MiuixTextField(
             state = state,
-            modifier = modifier,
+            modifier = unified,
             label = label,
             useLabelAsPlaceholder = true,
             textStyle = textStyle,
         )
         UiStyle.Coui -> CouiTextField(
             state = state,
-            modifier = modifier,
+            modifier = unified,
             label = label,
             useLabelAsPlaceholder = true,
             textStyle = textStyle,

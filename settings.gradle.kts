@@ -18,4 +18,4 @@ rootProject.name = "BYDLite"
 
 include(":app")
 
-include ":quickapps"
+include(":quickapps")

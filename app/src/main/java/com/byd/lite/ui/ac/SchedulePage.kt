@@ -754,6 +754,33 @@ private fun DefaultsView(
                 if (defaults.cycleMode == 1) 0 else 1,
                 2
             ) { idx -> onChange(defaults.copy(cycleMode = if (idx == 0) 1 else 2)) }
+            Spacer(Modifier.height(14.dp))
+
+            FieldTitle("出风方向 windMode")
+            val windModeOptions = listOf("默认" to 0, "吹脸" to 1, "脸+脚" to 2, "吹脚" to 3, "脚+前窗" to 4, "前窗除雾" to 5, "全开" to 6)
+            ChoiceGrid(
+                windModeOptions.map { it.first },
+                windModeOptions.indexOfFirst { it.second == defaults.windMode }.let { if (it < 0) 0 else it },
+                4
+            ) { idx -> onChange(defaults.copy(windMode = windModeOptions[idx].second)) }
+            Spacer(Modifier.height(14.dp))
+
+            FieldTitle("风速 windLevel（0=关）")
+            val windLevelOptions = listOf("默认" to -1, "关" to 0) + (1..7).map { "$it 档" to it }
+            ChoiceGrid(
+                windLevelOptions.map { it.first },
+                windLevelOptions.indexOfFirst { it.second == defaults.windLevel }.let { if (it < 0) 0 else it },
+                5
+            ) { idx -> onChange(defaults.copy(windLevel = windLevelOptions[idx].second)) }
+            Spacer(Modifier.height(14.dp))
+
+            FieldTitle("A/C 压缩机 acSwitch")
+            val acOptions = listOf("默认" to 0, "只吹风" to 1, "开压缩机" to 2)
+            ChoiceGrid(
+                acOptions.map { it.first },
+                acOptions.indexOfFirst { it.second == defaults.acSwitch }.let { if (it < 0) 0 else it },
+                3
+            ) { idx -> onChange(defaults.copy(acSwitch = acOptions[idx].second)) }
         }
 
     }

@@ -266,12 +266,17 @@ private fun span(min: Int): Int = when {
     else -> 5
 }
 
-private fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int): JSONObject {
+private fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int,
+                       windLevel: Int = -1, windMode: Int = 0, acSwitch: Int = 0): JSONObject {
     // 电动空调链路：remoteMode=5（官方 App 电动车型的远程空调通道）
-    return JSONObject()
+    val p = JSONObject()
         .put("remoteMode", 5)
         .put("cycleMode", cycleMode.coerceIn(1, 2))
         .put("timeSpan", span(durationMin))
+    if (windLevel in 0..7) p.put("windLevel", windLevel)
+    if (windMode in 1..6) p.put("windMode", windMode)
+    if (acSwitch in 1..2) p.put("acSwitch", acSwitch)
+    return p
 }
 
 private fun flatten(json: JSONObject): HashMap<String, Any?> {

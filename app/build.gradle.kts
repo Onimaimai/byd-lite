@@ -31,8 +31,8 @@ android {
         applicationId = "com.byd.lite"
         minSdk = 31
         targetSdk = 37
-        versionCode = 32
-        versionName = "2.4.0"
+        versionCode = 33
+        versionName = "2.5.0"
     }
 
     buildFeatures {

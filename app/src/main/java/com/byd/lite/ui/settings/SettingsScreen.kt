@@ -36,6 +36,7 @@ import com.byd.lite.charge.registerChargeGuardItem
 import com.byd.lite.ui.components.CardTitle
 import com.byd.lite.ui.components.InfoRow
 import com.byd.lite.ui.components.Label
+import com.byd.lite.ui.theme.LocalAppColors
 import com.byd.lite.ui.components.SectionCard
 import com.byd.lite.ui.kit.KitButton
 import com.byd.lite.ui.kit.KitTextField

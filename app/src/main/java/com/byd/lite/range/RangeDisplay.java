@@ -307,6 +307,10 @@ public final class RangeDisplay {
                 if (derived>=5 && derived<=200) {
                     cap=derived; capValid=true;
                     e.putLong(vin+"_capacity",Double.doubleToRawLongBits(cap));
+                    // 样本有效即视为学习结果有效：RangePolicy 的 tripEnd 判断需要 _result_end，
+                    // 之前只在 estimate 有效的分支写（跨天窗口 estimate null 时不写），
+                    // 导致首页/小组件回退到原车续航。
+                    e.putLong(vin+"_result_end",end);
                 }
             }
             if (r!=null && Double.isFinite(r.fullRangeKm) && r.fullRangeKm>=1 && r.fullRangeKm<=3000) {

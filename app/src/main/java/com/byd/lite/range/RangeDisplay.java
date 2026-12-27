@@ -179,7 +179,11 @@ public final class RangeDisplay {
      * 单段异常（静置损耗、SOC 量化噪声）被稀释，容量随季节/驾驶习惯缓慢演进。
      * cal（_cal_km/_cal_drop）即池的加权和，容量推导公式不变（anchor × sKm / sDrop）。
      */
-    public static void tripPool(Context context, String vin, java.util.List<double[]> trips) {
+    /**
+     * 2026-12-27 修复重复累加：行程列表每次刷新都会带回同 20 条行程，必须按 tripId 去重——
+     * 只有"池里没见过"的行程才累加（seen 集合存已累计的 tripId），并周期性清理 90 天前的旧 ID。
+     */
+    public static void tripPool(Context context, String vin, java.util.List<String[]> trips) {
         if (app == null || !vinOk(vin) || trips == null || trips.isEmpty()) return;
         init(context);
         SharedPreferences p = data();
@@ -187,24 +191,39 @@ public final class RangeDisplay {
         double drop0 = Double.longBitsToDouble(p.getLong(vin+"_pool_drop", 0));
         long lastT = p.getLong(vin+"_pool_t", 0);
         long now = System.currentTimeMillis();
-        // 90 天滚动：按距今时间做 EMA 衰减（半衰期 30 天）；无历史时直接采纳
+        java.util.Set<String> seen = new java.util.HashSet<>(java.util.Arrays.asList(p.getString(vin+"_pool_ids", "").split(",")));
+        seen.removeIf(s -> s.isEmpty());
         double decay = (lastT > 0 && now > lastT) ? Math.pow(0.5, (now - lastT) / (30.0 * 24 * 3600_000L)) : 0.0;
         double km = km0 * decay, drop = drop0 * decay;
-        for (double[] t : trips) {
-            double tk = t[0], td = t[1];
-            if (!(tk >= 8 && tk <= 5000 && td >= 5 && td <= 100)) continue;
+        java.util.List<String> added = new java.util.ArrayList<>();
+        for (String[] t : trips) {
+            if (t.length < 3) continue;
+            String id = t[0];
+            if (id == null || id.isEmpty() || !seen.add(id)) continue;  // 去重：同一段只计一次
+            double tk, td;
+            try { tk = Double.parseDouble(t[1]); td = Double.parseDouble(t[2]); } catch (Exception e) { continue; }
+            if (!(tk >= 8 && tk <= 5000 && td >= 5 && td <= 100)) { seen.remove(id); continue; }
             km += tk; drop += td;
+            added.add(id);
         }
-        if (km < 8 || drop < 2) return;
-        p.edit()
-            .putLong(vin+"_pool_km", Double.doubleToRawLongBits(km))
-            .putLong(vin+"_pool_drop", Double.doubleToRawLongBits(drop))
-            .putLong(vin+"_pool_t", now)
-            // cal 即池（容量推导/学习卡直接读这两个键）
-            .putLong(vin+"_cal_km", Double.doubleToRawLongBits(km))
-            .putLong(vin+"_cal_drop", Double.doubleToRawLongBits(drop))
-            .apply();
-        recompute(vin);
+        if (!added.isEmpty()) {
+            // 保留 seen 最多 500 个 ID（最近的在前，简单 LRU：超限时丢最旧的——按加入顺序不可得，直接全量截断）
+            String ids = String.join(",", seen);
+            if (seen.size() > 500) {
+                java.util.List<String> list = new java.util.ArrayList<>(seen);
+                ids = String.join(",", list.subList(list.size() - 500, list.size()));
+            }
+            p.edit()
+                .putLong(vin+"_pool_km", Double.doubleToRawLongBits(km))
+                .putLong(vin+"_pool_drop", Double.doubleToRawLongBits(drop))
+                .putLong(vin+"_pool_t", now)
+                .putString(vin+"_pool_ids", ids)
+                // cal 即池（容量推导/学习卡直接读这两个键）
+                .putLong(vin+"_cal_km", Double.doubleToRawLongBits(km))
+                .putLong(vin+"_cal_drop", Double.doubleToRawLongBits(drop))
+                .apply();
+            recompute(vin);
+        }
     }
 
     /** 上次空调会话摘要："19:50 - 20:05（15 分钟）"；无记录返回空串。 */

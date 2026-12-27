@@ -192,7 +192,7 @@ internal object TripCloud {
                 val raw = (0 until trips.length()).mapNotNull { trips.optJSONObject(it) }
                 // 计算每段行程的区间估算（VIN 合法、已结束、里程有效、样本足够），
                 // 估算不可得的行程不展示、也不参与动态续航。
-                data class Measured(val obj: JSONObject, val vin: String, val start: Long, val end: Long, val km: Double, val est: com.byd.lite.trip.RangeEstimator.Result)
+                data class Measured(val obj: JSONObject, val vin: String, val start: Long, val end: Long, val km: Double, val est: com.byd.lite.trip.RangeEstimator.Result, val tripId: String = obj.opt("id")?.toString() ?: "")
                 val measured = raw.mapNotNull { o ->
                     val v = o.optString("vin", "").trim()
                     val a = parseTime(o.opt("start_at")); val b = parseTime(o.opt("end_at"))
@@ -238,7 +238,7 @@ internal object TripCloud {
                     if (poolTrips.isNotEmpty()) {
                         com.byd.lite.range.RangeDisplay.tripPool(
                             context, vin,
-                            poolTrips.map { doubleArrayOf(it.km, (it.est.startSoc - it.est.endSoc).toDouble()) },
+                            poolTrips.map { arrayOf(it.tripId, it.km, (it.est.startSoc - it.est.endSoc).toDouble()) },
                         )
                     }
                     // 兼容保留：tripWindow 继续喂"最新窗口"（供估算链路的 _trip_* 时间戳），

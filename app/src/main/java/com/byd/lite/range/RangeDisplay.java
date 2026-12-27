@@ -103,10 +103,6 @@ public final class RangeDisplay {
             sb.append("\n");
         }
         if (sKm > 0) sb.append("样本: ").append(round1(sKm)).append(" km / ").append(round1(sDrop)).append("%");
-        double chgKwh = lastChargeKwh(vin);
-        if (chgKwh > 0.1) {
-            sb.append("\n最近充入: ").append(round1(chgKwh)).append(" 度").append(p.getBoolean(vin+"_chg_on", false) ? "（充电中）" : "");
-        }
         return sb.toString().trim();
     }
 

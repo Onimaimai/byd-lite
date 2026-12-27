@@ -213,14 +213,14 @@ public final class RangeDisplay {
                     // rebuild：把该行程的样本从它的缓存副本重建（rebuild 用完后清除 reset 标记）
                     double tk, td;
                     try { tk = Double.parseDouble(t[1]); td = Double.parseDouble(t[2]); } catch (Exception e) { continue; }
-                    if (tk >= 8 && tk <= 5000 && td >= 5 && td <= 100) { km += tk; drop += td; added.add(id); }
+                    if (tk >= 3 && tk <= 5000 && td >= 2 && td <= 100) { km += tk; drop += td; added.add(id); }
                 }
                 continue;
             }
             seen.add(id);
             double tk, td;
             try { tk = Double.parseDouble(t[1]); td = Double.parseDouble(t[2]); } catch (Exception e) { continue; }
-            if (!(tk >= 8 && tk <= 5000 && td >= 5 && td <= 100)) { seen.remove(id); continue; }
+            if (!(tk >= 3 && tk <= 5000 && td >= 2 && td <= 100)) { seen.remove(id); continue; }
             km += tk; drop += td;
             added.add(id);
         }

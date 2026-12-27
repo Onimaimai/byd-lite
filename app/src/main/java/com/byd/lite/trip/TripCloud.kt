@@ -233,7 +233,7 @@ internal object TripCloud {
                     // 行程间停放损耗天然不计入。池子 90 天滚动 EMA：样本越攒越多、
                     // 单段异常被稀释、容量随驾驶习惯/季节缓慢演进，不再随窗口进出抖动。
                     val poolTrips = windows.asSequence().flatten()
-                        .filter { it.km >= 8 && (it.est.startSoc - it.est.endSoc) >= 5 }
+                        .filter { it.km >= 3 && (it.est.startSoc - it.est.endSoc) >= 2 }
                         .toList()
                     if (poolTrips.isNotEmpty()) {
                         com.byd.lite.range.RangeDisplay.tripPool(

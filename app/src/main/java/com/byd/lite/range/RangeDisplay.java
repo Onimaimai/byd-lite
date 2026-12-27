@@ -125,12 +125,25 @@ public final class RangeDisplay {
         if (app == null) init(context);
         if (!vinOk(vin) || firstStart <= 0 || lastEnd <= firstStart || lastEnd > System.currentTimeMillis()) return;
         if (!Double.isFinite(totalKm) || totalKm < 1 || totalDrop < 2) return;
+        // 样本平滑：行程列表每次刷新会因窗口进出导致 km/drop 跳变（容量随之抖动，如 38.7↔29.4）。
+        // 对 km/drop 做有界缓动：每次最多向新值移动 10%（且首 Oriented 次直接采纳），
+        // 压平显示波动，同时多轮刷新后仍能收敛到新样本。
+        SharedPreferences p = data();
+        double prevKm = Double.longBitsToDouble(p.getLong(vin+"_cal_km", 0));
+        double prevDrop = Double.longBitsToDouble(p.getLong(vin+"_cal_drop", 0));
+        double smKm = totalKm, smDrop = totalDrop;
+        if (prevKm >= 1 && prevDrop >= 2) {
+            smKm = prevKm + (totalKm - prevKm) * 0.10;
+            smDrop = prevDrop + (totalDrop - prevDrop) * 0.10;
+            // 保底：平滑后样本掉电不得低于 2（recompute 的有效性下限）
+            if (smDrop < 2) { smKm = totalKm; smDrop = totalDrop; }
+        }
         data().edit()
             .putLong(vin+"_trip_start", firstStart)
             .putLong(vin+"_trip_end", lastEnd)
             .putLong(vin+"_km", Double.doubleToRawLongBits(totalKm))
-            .putLong(vin+"_cal_km", Double.doubleToRawLongBits(totalKm))
-            .putLong(vin+"_cal_drop", Double.doubleToRawLongBits(totalDrop))
+            .putLong(vin+"_cal_km", Double.doubleToRawLongBits(smKm))
+            .putLong(vin+"_cal_drop", Double.doubleToRawLongBits(smDrop))
             .remove(vin+"_replay_from")
             .apply();
         recompute(vin);

@@ -214,8 +214,9 @@ internal object TripCloud {
                     com.byd.lite.range.RangeDisplay.dropTripsAfter(vin, maxEnd)
                 }
                 // 电量下降窗口选择：按相邻行程电量上升（startSoc > endSoc + 1）切分窗口，
-                // 从最新窗口往回取第一个含可用数据（km>=8 且 socDrop>=5）的窗口，
-                // 用该窗口整体（首段出发→末段结束，总里程/总掉电）计算动态续航。
+                // 累积最近 14 天内所有含可用数据（km>=8 且 socDrop>=5）的窗口——
+                // 单窗口易被停放损耗污染（跨天窗口的 SOC 降幅大部分来自静置而非行驶，
+                // 曾把 42kWh 的车算成 12.6kWh）；多窗口大样本稀释停放损耗，提升容量准确性。
                 measured.groupBy { it.vin }.forEach { (vin, group) ->
                     val sorted = group.sortedBy { it.end }
                     val windows = mutableListOf<MutableList<Measured>>()
@@ -227,14 +228,18 @@ internal object TripCloud {
                         cur.add(m)
                     }
                     if (cur.isNotEmpty()) windows.add(cur)
-                    val usable = windows.lastOrNull { w ->
+                    val usableWindows = windows.filter { w ->
                         w.any { it.km >= 8 && it.est.socDropPercentPoints >= 5 }
-                    } ?: return@forEach
-                    val totalKm = usable.sumOf { it.km }
-                    val totalDrop = usable.first().est.startSoc - usable.last().est.endSoc
+                    }
+                    if (usableWindows.isEmpty()) return@forEach
+                    val cutoff = System.currentTimeMillis() - 14L * 24 * 3600_000
+                    val chosen = usableWindows.filter { it.last().end >= cutoff }.ifEmpty { listOf(usableWindows.last()) }
+                    val trips = chosen.flatten()
+                    val totalKm = trips.sumOf { it.km }
+                    val totalDrop = chosen.sumOf { w -> w.first().est.startSoc - w.last().est.endSoc }
                     com.byd.lite.range.RangeDisplay.tripWindow(
                         context, vin,
-                        usable.first().start, usable.last().end,
+                        trips.first().start, trips.last().end,
                         totalKm, totalDrop,
                     )
                 }

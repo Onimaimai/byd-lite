@@ -707,7 +707,7 @@ private fun EditView(
         KitButton(
             onClick = onSave,
             modifier = Modifier.fillMaxWidth(),
-            insideMargin = PaddingValues(horizontal = 4.dp, vertical = 14.dp)
+            insideMargin = PaddingValues(horizontal = 4.dp, vertical = 6.dp)
         ) { KitText("保存", fontSize = 16.sp, maxLines = 1, softWrap = false) }
 
         Box(

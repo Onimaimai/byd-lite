@@ -50,21 +50,23 @@ fun KitButton(
     insideMargin: PaddingValues? = null,
     content: @Composable RowScope.() -> Unit,
 ) {
-    // 统一按钮规格：固定高度 44dp（全局一致）
+    // 统一按钮规格：固定高度 44dp（全局一致）；默认垂直内边距 6dp，
+    // 防止大字号文本（如 16sp 的保存按钮）在 44dp 内被裁剪（Miuix 默认 insideMargin=0）。
+    val defaultMargin = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
     val unified = modifier.height(44.dp)
     when (LocalUiStyle.current) {
         UiStyle.Miuix -> MiuixButton(
             onClick = onClick,
             modifier = unified,
             enabled = enabled,
-            insideMargin = insideMargin ?: PaddingValues(),
+            insideMargin = insideMargin ?: defaultMargin,
             content = content,
         )
         UiStyle.Coui -> CouiButton(
             onClick = onClick,
             modifier = unified,
             enabled = enabled,
-            insideMargin = insideMargin ?: PaddingValues(),
+            insideMargin = insideMargin ?: defaultMargin,
             content = content,
         )
     }

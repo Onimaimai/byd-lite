@@ -236,7 +236,10 @@ internal object TripCloud {
                     val chosen = usableWindows.filter { it.last().end >= cutoff }.ifEmpty { listOf(usableWindows.last()) }
                     val trips = chosen.flatten()
                     val totalKm = trips.sumOf { it.km }
-                    val totalDrop = chosen.sumOf { w -> w.first().est.startSoc - w.last().est.endSoc }
+                    // 掉电只累计每段行程内部的下降（est.startSoc→est.endSoc），
+                    // 行程之间的停放损耗（尤其冬季跨夜静置）不计入样本——
+                    // 否则行驶比率失真（曾把 42kWh 车算到 24kWh）。
+                    val totalDrop = trips.sumOf { (it.est.startSoc - it.est.endSoc).coerceAtLeast(0) }
                     com.byd.lite.range.RangeDisplay.tripWindow(
                         context, vin,
                         trips.first().start, trips.last().end,

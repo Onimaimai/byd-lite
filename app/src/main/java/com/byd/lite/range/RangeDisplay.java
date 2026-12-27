@@ -291,32 +291,26 @@ public final class RangeDisplay {
             double manual=manualCapacity(vin);
             if (manual>0) { cap=manual; capValid=true; }
             double full=-1;
+            // 容量推导：只依赖 tripWindow 维护的样本（sKm/sDrop）与长期电耗锚定（avgBase/avgLong）。
+            // 2026-12-27 修复：此前嵌在 estimate(r)!=null 分支内——重置学习后云端重放的历史窗口
+            // （如跨两天的行程）样本间隔超过 TRIP_MAX_GAP_MS 导致 estimate 返回 null，容量被跳过，
+            // 学习卡一直显示不出容量。样本本身有效即可推导，与本段行程的 estimate 是否有效无关。
+            double sKm=Double.longBitsToDouble(p.getLong(vin+"_cal_km",0));
+            double sDrop=Double.longBitsToDouble(p.getLong(vin+"_cal_drop",0));
+            double avgBase=Double.longBitsToDouble(p.getLong(vin+"_avg_base",0));
+            double avgLong=Double.longBitsToDouble(p.getLong(vin+"_avg_long",0));
+            double anchor=(avgBase>=1&&avgBase<=100)?avgBase:((avgLong>=1&&avgLong<=100)?avgLong:avg);
+            if (Double.isFinite(sKm) && sKm>=1 && sKm<=5000 &&
+                Double.isFinite(sDrop) && sDrop>=2 && sDrop<=500 &&
+                Double.isFinite(anchor) && anchor>=1 && anchor<=100 && sDrop>0) {
+                double derived=anchor*sKm/sDrop;
+                if (derived>=5 && derived<=200) {
+                    cap=derived; capValid=true;
+                    e.putLong(vin+"_capacity",Double.doubleToRawLongBits(cap));
+                }
+            }
             if (r!=null && Double.isFinite(r.fullRangeKm) && r.fullRangeKm>=1 && r.fullRangeKm<=3000) {
                 e.putLong(vin+"_result_end",end);
-                // Only trips whose SOC drop is large enough to be meaningful calibrate capacity.
-                // Integer SOC quantisation makes a 1-3% drop carry +/-20-30% error: a 9.2 km / 3%
-                // trip once produced 47 kWh while a 3.9 km / 2% trip produced 30 kWh for the same car.
-                // Qualifying trips are accumulated (sum km / sum drop) so the noise averages out.
-                // 窗口模式：cal（样本）由 tripWindow 维护——只要样本与车端电耗有效就重推容量。
-                // remaining = soc*cap/avg = soc*(avg*sKm/sDrop)/avg = soc*sKm/sDrop，
-                // 数学上车端电耗被消去，容量随电耗同步重推不会让估算漂移。
-                double sKm=Double.longBitsToDouble(p.getLong(vin+"_cal_km",0));
-                double sDrop=Double.longBitsToDouble(p.getLong(vin+"_cal_drop",0));
-                // 容量锚定长期基准电耗：优先车端总电耗（_avg_base，长期累计水平），
-                // 其次本地慢速平滑（_avg_long），最后当前值——避免行程窗口与当前电耗
-                // 时间错配虚增容量（如 42kWh 车推出 45+）。估算续航仍用当前电耗（soc*cap/avg）。
-                double avgBase=Double.longBitsToDouble(p.getLong(vin+"_avg_base",0));
-                double avgLong=Double.longBitsToDouble(p.getLong(vin+"_avg_long",0));
-                double anchor=(avgBase>=1&&avgBase<=100)?avgBase:((avgLong>=1&&avgLong<=100)?avgLong:avg);
-                if (Double.isFinite(sKm) && sKm>=1 && sKm<=5000 &&
-                    Double.isFinite(sDrop) && sDrop>=2 && sDrop<=500 &&
-                    Double.isFinite(anchor) && anchor>=1 && anchor<=100 && sDrop>0) {
-                    double derived=anchor*sKm/sDrop;
-                    if (derived>=5 && derived<=200) {
-                        cap=derived; capValid=true;
-                        e.putLong(vin+"_capacity",Double.doubleToRawLongBits(cap));
-                    }
-                }
                 if (capValid && Double.isFinite(avg) && avg>=1 && avg<=100) full=cap*100.0/avg;
                 else full=r.fullRangeKm;
                 if (full>=1) e.putLong(vin+"_full",Double.doubleToRawLongBits(full));

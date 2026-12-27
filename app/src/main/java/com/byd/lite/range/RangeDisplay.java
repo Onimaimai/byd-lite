@@ -150,6 +150,41 @@ public final class RangeDisplay {
     }
 
         /**
+     * 空调会话记录：acOn false→true 记开始；true→false 记结束并保存上次会话（时间段与时长）。
+     */
+    public static void acObservation(String vin, long t, boolean acOn) {
+        if (app == null || !vinOk(vin)) return;
+        SharedPreferences p = data();
+        long t0 = p.getLong(vin+"_ac_t0", 0);
+        boolean on = p.getBoolean(vin+"_ac_on", false);
+        if (acOn) {
+            if (!on) {
+                p.edit().putLong(vin+"_ac_t0", t).putBoolean(vin+"_ac_on", true).apply();
+            }
+        } else if (on) {
+            if (t0 > 0 && t > t0) {
+                p.edit()
+                    .putLong(vin+"_ac_last_t0", t0)
+                    .putLong(vin+"_ac_last_t1", t)
+                    .apply();
+            }
+            p.edit().putLong(vin+"_ac_t0", 0).putBoolean(vin+"_ac_on", false).apply();
+        }
+    }
+
+    /** 上次空调会话摘要："19:50 - 20:05（15 分钟）"；无记录返回空串。 */
+    public static String lastAcSession(String vin) {
+        if (app == null || !vinOk(vin)) return "";
+        SharedPreferences p = data();
+        long t0 = p.getLong(vin+"_ac_last_t0", 0);
+        long t1 = p.getLong(vin+"_ac_last_t1", 0);
+        if (t0 <= 0 || t1 <= t0) return "";
+        java.text.SimpleDateFormat hm = new java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault());
+        long min = (t1 - t0) / 60000L;
+        return hm.format(new java.util.Date(t0)) + " - " + hm.format(new java.util.Date(t1)) + "（" + min + " 分钟）";
+    }
+
+    /**
      * 充电功率积分：估算最近一次充电的充入电量（kWh = kW × 小时）。
      * 充电开始（false→true）清零累计；充电期间按上次功率 × 间隔累加；结束（true→false）保存为最近一次。
      */

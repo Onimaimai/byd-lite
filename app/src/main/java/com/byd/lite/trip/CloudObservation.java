@@ -65,6 +65,11 @@ public final class CloudObservation {
                     double p=rate<0?-rate:rate;
                     com.byd.lite.range.RangeDisplay.chargeObservation(requestVin,received,charging,p);
                 }
+                // 空调会话记录（status==1 为开）
+                Integer acStatus=integer(response,"status");
+                if(acStatus!=null) {
+                    com.byd.lite.range.RangeDisplay.acObservation(requestVin,received,acStatus==1);
+                }
             }
             Double avg=number(response,"energyConsumption");
             if (avg!=null && avg>=1 && avg<=100)

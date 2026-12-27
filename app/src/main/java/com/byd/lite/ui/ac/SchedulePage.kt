@@ -532,6 +532,12 @@ fun SchedulePage() {
                 InfoRow("上次触发", diag.getString("last_trigger_at", "—") ?: "—")
                 InfoRow("预约动作", diag.getString("last_action", "—") ?: "—")
                 InfoRow("上次结果", diag.getString("last_result", "—") ?: "—")
+                // 空调记录：上次开启到关闭的真实时间段与时长（云端车况 status 驱动）
+                val vin = try { com.byd.lite.data.CarController.currentState().vin } catch (_: Throwable) { "" }
+                if (!vin.isNullOrBlank()) {
+                    val acSess = try { com.byd.lite.range.RangeDisplay.lastAcSession(vin) } catch (_: Throwable) { "" }
+                    if (acSess.isNotBlank()) InfoRow("空调记录", acSess)
+                }
                 val finish = diag.getString("last_finish_at", null)
                 if (!finish.isNullOrEmpty()) InfoRow("完成时间", finish)
                 val err = diag.getString("last_error", null)

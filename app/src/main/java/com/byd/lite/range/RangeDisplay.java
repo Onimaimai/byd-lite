@@ -299,7 +299,10 @@ public final class RangeDisplay {
             double sDrop=Double.longBitsToDouble(p.getLong(vin+"_cal_drop",0));
             double avgBase=Double.longBitsToDouble(p.getLong(vin+"_avg_base",0));
             double avgLong=Double.longBitsToDouble(p.getLong(vin+"_avg_long",0));
-            double anchor=(avgBase>=1&&avgBase<=100)?avgBase:((avgLong>=1&&avgLong<=100)?avgLong:avg);
+            // 2026-12-27 调整：锚定电耗优先近期值（avg）→ 本地慢速平滑（avg_long）→ 车端总电耗（avg_base）。
+            // 实测车端"总电耗"(avg_base=16.3) 口径比真实行驶电耗低（元EV 冬季实际约 20-23），
+            // 把 42kWh 车的容量压到 32；用近期电耗锚定推导的容量更接近真值。
+            double anchor=(avg>=1&&avg<=100)?avg:((avgLong>=1&&avgLong<=100)?avgLong:avgBase);
             if (Double.isFinite(sKm) && sKm>=1 && sKm<=5000 &&
                 Double.isFinite(sDrop) && sDrop>=2 && sDrop<=500 &&
                 Double.isFinite(anchor) && anchor>=1 && anchor<=100 && sDrop>0) {

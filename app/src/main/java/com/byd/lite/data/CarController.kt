@@ -83,8 +83,8 @@ object CarController {
                 _state.value = s
                 SnapshotStore.save(ctx, s)
                 onStateChanged?.invoke(ctx, s)
-                // 车辆启动状态（远程开空调后整车上电）驱动车机蓝牙回连
-                try { CarBluetoothLinker.setVehicleActive(ctx, s.acOn) } catch (_: Throwable) {}
+                // 车辆电源状态驱动车机蓝牙回连（powerGear==3 上电；熄火充电/熄火不扫）
+                try { CarBluetoothLinker.setVehicleActive(ctx, s.powerGear == 3) } catch (_: Throwable) {}
             }
         }
         if (mode == SourceMode.Cloud) {

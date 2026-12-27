@@ -398,6 +398,8 @@ private fun toVehicleState(map: Map<String, Any?>, old: VehicleState): VehicleSt
     val remH = rawOf(map, "remainingHours")?.toIntOrNull() ?: -1
     val remM = rawOf(map, "remainingMinutes")?.toIntOrNull() ?: -1
     val chargeRemain = if (remH in 0..254 && remM in 0..253) remH * 60 + remM else -1
+    // 电源档位：3=上电、1=熄火、0=关闭
+    val powerGear = rawOf(map, "powerGear")?.toIntOrNull()?.takeIf { it in 0..9 } ?: -1
 
     val acTemp = numOf(map, "mainSettingTemp") ?: old.acTempC
     val cycleMode = numOf(map, "cycleChoice")?.toInt() ?: old.cycleMode
@@ -420,6 +422,7 @@ private fun toVehicleState(map: Map<String, Any?>, old: VehicleState): VehicleSt
         charging = charging,
         chargePowerKw = power,
         chargeRemainMin = chargeRemain,
+        powerGear = powerGear,
         acOn = acOn,
         acTempC = acTemp,
         cycleMode = cycleMode,

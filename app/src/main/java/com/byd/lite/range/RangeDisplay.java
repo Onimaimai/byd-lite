@@ -50,7 +50,8 @@ public final class RangeDisplay {
             // 行程被删除：连同学习累积一起清（无法从累积中拆分该行程的贡献）
             p.edit().remove(vin+"_trip_start").remove(vin+"_trip_end").remove(vin+"_km")
                 .remove(vin+"_cal_km").remove(vin+"_cal_drop").remove(vin+"_capacity")
-                .remove(vin+"_result_end").remove(vin+"_full").remove(vin+"_charge_t").remove(vin+"_replay_from").apply();
+                .remove(vin+"_result_end").remove(vin+"_full").remove(vin+"_charge_t").remove(vin+"_replay_from")
+            .remove(vin+"_pool_km").remove(vin+"_pool_drop").remove(vin+"_pool_t").apply();
         }
     }
 
@@ -78,7 +79,8 @@ public final class RangeDisplay {
             .remove(vin+"_cal_km").remove(vin+"_cal_drop").remove(vin+"_capacity")
             .remove(vin+"_avg").remove(vin+"_avg_t")
             .remove(vin+"_remaining").remove(vin+"_remaining_obs").remove(vin+"_remaining_avg_t")
-            .remove(vin+"_result_end").remove(vin+"_full").remove(vin+"_charge_t").remove(vin+"_replay_from").apply();
+            .remove(vin+"_result_end").remove(vin+"_full").remove(vin+"_charge_t").remove(vin+"_replay_from")
+            .remove(vin+"_pool_km").remove(vin+"_pool_drop").remove(vin+"_pool_t").apply();
         refreshWidgets();
     }
 
@@ -128,22 +130,12 @@ public final class RangeDisplay {
         // 样本平滑：行程列表每次刷新会因窗口进出导致 km/drop 跳变（容量随之抖动，如 38.7↔29.4）。
         // 对 km/drop 做有界缓动：每次最多向新值移动 10%（且首 Oriented 次直接采纳），
         // 压平显示波动，同时多轮刷新后仍能收敛到新样本。
-        SharedPreferences p = data();
-        double prevKm = Double.longBitsToDouble(p.getLong(vin+"_cal_km", 0));
-        double prevDrop = Double.longBitsToDouble(p.getLong(vin+"_cal_drop", 0));
-        double smKm = totalKm, smDrop = totalDrop;
-        if (prevKm >= 1 && prevDrop >= 2) {
-            smKm = prevKm + (totalKm - prevKm) * 0.10;
-            smDrop = prevDrop + (totalDrop - prevDrop) * 0.10;
-            // 保底：平滑后样本掉电不得低于 2（recompute 的有效性下限）
-            if (smDrop < 2) { smKm = totalKm; smDrop = totalDrop; }
-        }
+        // 2026-12-27：cal 样本由 tripPool（90 天 EMA 按段累积）维护，tripWindow 只更新
+        // 估算链路的时间戳（_trip_start/_trip_end/_km），不再触碰 cal——避免窗口进出覆盖池。
         data().edit()
             .putLong(vin+"_trip_start", firstStart)
             .putLong(vin+"_trip_end", lastEnd)
             .putLong(vin+"_km", Double.doubleToRawLongBits(totalKm))
-            .putLong(vin+"_cal_km", Double.doubleToRawLongBits(smKm))
-            .putLong(vin+"_cal_drop", Double.doubleToRawLongBits(smDrop))
             .remove(vin+"_replay_from")
             .apply();
         recompute(vin);
@@ -179,6 +171,40 @@ public final class RangeDisplay {
             }
             p.edit().putLong(vin+"_ac_t0", 0).putBoolean(vin+"_ac_on", false).apply();
         }
+    }
+
+    /**
+     * 容量学习样本池（2026-12-27）：按段累积"信息完整"的行程样本（km + 行程内 SOC 掉电）。
+     * 每段样本做 90 天滚动 EMA 衰减（半衰期 30 天）：样本越攒越多越准、
+     * 单段异常（静置损耗、SOC 量化噪声）被稀释，容量随季节/驾驶习惯缓慢演进。
+     * cal（_cal_km/_cal_drop）即池的加权和，容量推导公式不变（anchor × sKm / sDrop）。
+     */
+    public static void tripPool(Context context, String vin, java.util.List<double[]> trips) {
+        if (app == null || !vinOk(vin) || trips == null || trips.isEmpty()) return;
+        init(context);
+        SharedPreferences p = data();
+        double km0 = Double.longBitsToDouble(p.getLong(vin+"_pool_km", 0));
+        double drop0 = Double.longBitsToDouble(p.getLong(vin+"_pool_drop", 0));
+        long lastT = p.getLong(vin+"_pool_t", 0);
+        long now = System.currentTimeMillis();
+        // 90 天滚动：按距今时间做 EMA 衰减（半衰期 30 天）；无历史时直接采纳
+        double decay = (lastT > 0 && now > lastT) ? Math.pow(0.5, (now - lastT) / (30.0 * 24 * 3600_000L)) : 0.0;
+        double km = km0 * decay, drop = drop0 * decay;
+        for (double[] t : trips) {
+            double tk = t[0], td = t[1];
+            if (!(tk >= 8 && tk <= 5000 && td >= 5 && td <= 100)) continue;
+            km += tk; drop += td;
+        }
+        if (km < 8 || drop < 2) return;
+        p.edit()
+            .putLong(vin+"_pool_km", Double.doubleToRawLongBits(km))
+            .putLong(vin+"_pool_drop", Double.doubleToRawLongBits(drop))
+            .putLong(vin+"_pool_t", now)
+            // cal 即池（容量推导/学习卡直接读这两个键）
+            .putLong(vin+"_cal_km", Double.doubleToRawLongBits(km))
+            .putLong(vin+"_cal_drop", Double.doubleToRawLongBits(drop))
+            .apply();
+        recompute(vin);
     }
 
     /** 上次空调会话摘要："19:50 - 20:05（15 分钟）"；无记录返回空串。 */

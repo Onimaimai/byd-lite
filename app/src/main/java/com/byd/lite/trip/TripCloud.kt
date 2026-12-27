@@ -228,17 +228,28 @@ internal object TripCloud {
                         cur.add(m)
                     }
                     if (cur.isNotEmpty()) windows.add(cur)
+                    // 容量学习样本：按段累积（EMAPool），只收"信息完整"的行程——
+                    // 每段行程的 km 与其内部 SOC 掉电（startSoc→endSoc）都是完整的，
+                    // 行程间停放损耗天然不计入。池子 90 天滚动 EMA：样本越攒越多、
+                    // 单段异常被稀释、容量随驾驶习惯/季节缓慢演进，不再随窗口进出抖动。
+                    val poolTrips = windows.asSequence().flatten()
+                        .filter { it.km >= 8 && (it.est.startSoc - it.est.endSoc) >= 5 }
+                        .toList()
+                    if (poolTrips.isNotEmpty()) {
+                        com.byd.lite.range.RangeDisplay.tripPool(
+                            context, vin,
+                            poolTrips.map { Pair(it.km, (it.est.startSoc - it.est.endSoc).toDouble()) },
+                        )
+                    }
+                    // 兼容保留：tripWindow 继续喂"最新窗口"（供估算链路的 _trip_* 时间戳），
+                    // 但不再驱动 cal 样本（cal 由 pool 长期累积）。
                     val usableWindows = windows.filter { w ->
                         w.any { it.km >= 8 && it.est.socDropPercentPoints >= 5 }
                     }
                     if (usableWindows.isEmpty()) return@forEach
-                    val cutoff = System.currentTimeMillis() - 14L * 24 * 3600_000
-                    val chosen = usableWindows.filter { it.last().end >= cutoff }.ifEmpty { listOf(usableWindows.last()) }
-                    val trips = chosen.flatten()
+                    val chosen = usableWindows.last()
+                    val trips = chosen
                     val totalKm = trips.sumOf { it.km }
-                    // 掉电只累计每段行程内部的下降（est.startSoc→est.endSoc），
-                    // 行程之间的停放损耗（尤其冬季跨夜静置）不计入样本——
-                    // 否则行驶比率失真（曾把 42kWh 车算到 24kWh）。
                     val totalDrop = trips.sumOf { (it.est.startSoc - it.est.endSoc).coerceAtLeast(0) }
                     com.byd.lite.range.RangeDisplay.tripWindow(
                         context, vin,

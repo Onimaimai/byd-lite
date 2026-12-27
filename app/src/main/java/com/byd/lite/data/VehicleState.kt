@@ -34,6 +34,8 @@ data class VehicleState(
     val rangeKm: Int = 512,
     val charging: Boolean = false,
     val chargePowerKw: Double = 0.0,
+    /** 充电剩余分钟（remainingHours*60+remainingMinutes，云端字段；-1 = 无效/未上报） */
+    val chargeRemainMin: Int = -1,
     val acOn: Boolean = false,
     val acTempC: Double = 24.0,
     val cycleMode: Int = 0,

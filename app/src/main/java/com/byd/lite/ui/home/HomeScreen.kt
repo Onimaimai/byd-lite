@@ -133,7 +133,17 @@ private fun VehicleHeader(state: com.byd.lite.data.VehicleState) {
                     )
                 }
                 BasicText(
-                    if (state.charging) "充电中" else "电量",
+                    if (state.charging) {
+                        if (state.chargeRemainMin > 0) {
+                            val h = state.chargeRemainMin / 60
+                            val m = state.chargeRemainMin % 60
+                            if (h > 0) "充电中 · 剩余 $h 时 $m 分" else "充电中 · 剩余 $m 分"
+                        } else {
+                            "充电中"
+                        }
+                    } else {
+                        "电量"
+                    },
                     style = TextStyle(colors.onBackgroundVariant, 12.sp),
                 )
             }

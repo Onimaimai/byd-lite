@@ -204,7 +204,9 @@ internal object TripCloud {
                     } catch (_: Exception) { null } ?: return@mapNotNull null
                     Measured(o, v, a, b, distance, est)
                 }
-                val items = measured.map { it.obj }
+                // 展示全部行程（估算不可得的也显示，卡片上估算显示为空）；
+                // 动态续航（dropTripsAfter / tripWindow）继续只用 measured 有效样本，过滤逻辑不变。
+                val items = raw
                 // 行程对齐：本地残留的 _trip_* 若比云端现存最新行程更新（对应行程已被删除），
                 // 先清掉残留，避免动态续航继续使用被删除的行程数据。
                 measured.groupBy { it.vin }.forEach { (vin, group) ->

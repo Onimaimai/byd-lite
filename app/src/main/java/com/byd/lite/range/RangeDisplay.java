@@ -80,7 +80,11 @@ public final class RangeDisplay {
             .remove(vin+"_avg").remove(vin+"_avg_t")
             .remove(vin+"_remaining").remove(vin+"_remaining_obs").remove(vin+"_remaining_avg_t")
             .remove(vin+"_result_end").remove(vin+"_full").remove(vin+"_charge_t").remove(vin+"_replay_from")
-            .remove(vin+"_pool_km").remove(vin+"_pool_drop").remove(vin+"_pool_t").apply();
+            .remove(vin+"_pool_km").remove(vin+"_pool_drop").remove(vin+"_pool_t")
+            // 记录重置时刻：下次行程列表刷新时，把这些"重置前已见过"的行程按其样本
+            // 一次性重建进池（rebuild 模式）——重置不是丢数据，而是从头再学一遍。
+            .putLong(vin+"_pool_reset", System.currentTimeMillis())
+            .apply();
         refreshWidgets();
     }
 
@@ -193,19 +197,34 @@ public final class RangeDisplay {
         long now = System.currentTimeMillis();
         java.util.Set<String> seen = new java.util.HashSet<>(java.util.Arrays.asList(p.getString(vin+"_pool_ids", "").split(",")));
         seen.removeIf(s -> s.isEmpty());
-        double decay = (lastT > 0 && now > lastT) ? Math.pow(0.5, (now - lastT) / (30.0 * 24 * 3600_000L)) : 0.0;
+        // 重置后重建模式：reset 之后，seen 里的"老行程"允许重新入池一次
+        // （其样本本来就在，重置的意义是从头推导，而不是丢弃历史）
+        long resetAt = p.getLong(vin+"_pool_reset", 0);
+        boolean rebuild = resetAt > 0 && km0 <= 0 && drop0 <= 0;
+        double decay = (lastT > 0 && now > lastT && !rebuild) ? Math.pow(0.5, (now - lastT) / (30.0 * 24 * 3600_000L)) : 0.0;
         double km = km0 * decay, drop = drop0 * decay;
         java.util.List<String> added = new java.util.ArrayList<>();
         for (String[] t : trips) {
             if (t.length < 3) continue;
             String id = t[0];
-            if (id == null || id.isEmpty() || !seen.add(id)) continue;  // 去重：同一段只计一次
+            if (id == null || id.isEmpty()) continue;
+            if (seen.contains(id)) {
+                if (rebuild) {
+                    // rebuild：把该行程的样本从它的缓存副本重建（rebuild 用完后清除 reset 标记）
+                    double tk, td;
+                    try { tk = Double.parseDouble(t[1]); td = Double.parseDouble(t[2]); } catch (Exception e) { continue; }
+                    if (tk >= 8 && tk <= 5000 && td >= 5 && td <= 100) { km += tk; drop += td; added.add(id); }
+                }
+                continue;
+            }
+            seen.add(id);
             double tk, td;
             try { tk = Double.parseDouble(t[1]); td = Double.parseDouble(t[2]); } catch (Exception e) { continue; }
             if (!(tk >= 8 && tk <= 5000 && td >= 5 && td <= 100)) { seen.remove(id); continue; }
             km += tk; drop += td;
             added.add(id);
         }
+        if (rebuild && !added.isEmpty()) p.edit().remove(vin+"_pool_reset").apply();
         if (!added.isEmpty()) {
             // 保留 seen 最多 500 个 ID（最近的在前，简单 LRU：超限时丢最旧的——按加入顺序不可得，直接全量截断）
             String ids = String.join(",", seen);

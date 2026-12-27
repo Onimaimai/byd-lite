@@ -34,11 +34,14 @@ abstract class BaseVehicleWidgetProvider : AppWidgetProvider() {
                 }
             WidgetContract.ACTION_CONTROL -> {
                 val command = ControlCommand.fromId(intent.getStringExtra(WidgetContract.EXTRA_COMMAND))
-                if (command != null) {
-                    runAsync(context) {
+                // 明确反馈：指令按钮提示已下发；刷新按钮提示正在刷新
+                val tip = if (command == null) "正在刷新车况" else "指令已下发：" + command.label
+                android.widget.Toast.makeText(context, tip, android.widget.Toast.LENGTH_SHORT).show()
+                runAsync(context) {
+                    if (command != null) {
                         CarController.send(command)
-                        CarController.refresh()
                     }
+                    CarController.refresh()
                 }
             }
         }

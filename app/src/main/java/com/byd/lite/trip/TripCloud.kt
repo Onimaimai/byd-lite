@@ -238,7 +238,7 @@ internal object TripCloud {
                     if (poolTrips.isNotEmpty()) {
                         com.byd.lite.range.RangeDisplay.tripPool(
                             context, vin,
-                            poolTrips.map { Pair(it.km, (it.est.startSoc - it.est.endSoc).toDouble()) },
+                            poolTrips.map { doubleArrayOf(it.km, (it.est.startSoc - it.est.endSoc).toDouble()) },
                         )
                     }
                     // 兼容保留：tripWindow 继续喂"最新窗口"（供估算链路的 _trip_* 时间戳），

@@ -83,8 +83,8 @@ object CarController {
                 _state.value = s
                 SnapshotStore.save(ctx, s)
                 onStateChanged?.invoke(ctx, s)
-                // 车机蓝牙回连触发：空调开启（远程开空调后整车上电，acOn 实测有效）
-                try { CarBluetoothLinker.setVehicleActive(ctx, s.acOn) } catch (_: Throwable) {}
+                // 车机蓝牙回连触发：OK 灯=1（车辆上电就绪）；0=已熄火停止扫描
+                try { CarBluetoothLinker.setVehicleActive(ctx, s.okLight) } catch (_: Throwable) {}
                 // 动态续航行驶中实时递减：车速 > 0 时按速度 × 距上次刷新的时长扣减里程，
                 // SOC 变化时由 RangeDisplay 重算校正——行驶中数字连续变化而非整数级跳变。
                 try { com.byd.lite.range.RangeDisplay.tickDriving(ctx, s.vin, s.speedKmh) } catch (_: Throwable) {}

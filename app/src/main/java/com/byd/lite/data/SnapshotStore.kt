@@ -46,6 +46,7 @@ object SnapshotStore {
             .put("charging", s.charging)
             .put("powerGear", s.powerGear)
             .put("speedKmh", s.speedKmh)
+            .put("okLight", s.okLight)
             .put("chargePowerKw", s.chargePowerKw)
             .put("acOn", s.acOn)
             .put("acTempC", s.acTempC)
@@ -90,6 +91,7 @@ object SnapshotStore {
             chargePowerKw = o.optDouble("chargePowerKw", 0.0),
             powerGear = o.optInt("powerGear", -1),
             speedKmh = o.optInt("speedKmh", -1),
+            okLight = o.optBoolean("okLight", false),
             acOn = o.optBoolean("acOn"),
             acTempC = o.optDouble("acTempC", 24.0),
             cycleMode = o.optInt("cycleMode", 0),

@@ -406,6 +406,8 @@ private fun toVehicleState(map: Map<String, Any?>, old: VehicleState): VehicleSt
     val powerGear = rawOf(map, "powerGear")?.toIntOrNull()?.takeIf { it in 0..9 } ?: -1
     // 行驶车速（云端 speed）——动态续航行驶中实时递减用
     val speedKmh = rawOf(map, "speed")?.toDoubleOrNull()?.takeIf { it in 0.0..250.0 }?.toInt() ?: -1
+    // OK 灯（1=上电就绪，0=熄火）——byd-geek 字段表：okLight "OK 灯（可挂挡）"
+    val okLight = rawOf(map, "okLight") == "1"
 
     val acTemp = numOf(map, "mainSettingTemp") ?: old.acTempC
     val cycleMode = numOf(map, "cycleChoice")?.toInt() ?: old.cycleMode
@@ -430,6 +432,7 @@ private fun toVehicleState(map: Map<String, Any?>, old: VehicleState): VehicleSt
         chargeRemainMin = chargeRemain,
         powerGear = powerGear,
         speedKmh = speedKmh,
+        okLight = okLight,
         acOn = acOn,
         acTempC = acTemp,
         cycleMode = cycleMode,

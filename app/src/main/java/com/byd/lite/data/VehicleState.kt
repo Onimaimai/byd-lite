@@ -51,6 +51,8 @@ data class VehicleState(
     val odometerKm: Int = 12345,
     /** 车速 km/h（云端 speed；-1 未上报） */
     val speedKmh: Int = -1,
+    /** OK 灯/车辆就绪（云端 okLight：1=可挂挡就绪=上电，0=熄火） */
+    val okLight: Boolean = false,
     /** 车端自报的最近平均电耗（kWh/100km，云端口径约等于最近 50km），null 表示未知。 */
     val avgConsumptionKwh: Double? = null,
     val location: String = "深圳市坪山区比亚迪总部",

@@ -152,7 +152,9 @@ private fun VehicleHeader(state: com.byd.lite.data.VehicleState) {
                 horizontalAlignment = Alignment.End,
             ) {
                 // 动态续航：沿用旧版数据链路（RangeDisplay.homeText，带 ·动态 后缀）与绿色 #34C759
-                val rangeText = remember(state.rangeKm, state.vin, com.byd.lite.range.RangeLearn.revision) {
+                // 每 5 秒随车况刷新重算（state.updatedAt 每轮变化）——
+                // 动态续航行驶中递减（tickDriving）才能在 UI 上实时可见
+                val rangeText = remember(state.rangeKm, state.vin, com.byd.lite.range.RangeLearn.revision, state.updatedAt) {
                     RangeDisplay.homeText(state.rangeKm, state.vin)
                 }
                 val estimated = rangeText.endsWith("·动态")

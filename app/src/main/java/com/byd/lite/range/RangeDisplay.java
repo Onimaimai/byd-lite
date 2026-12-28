@@ -185,13 +185,21 @@ public final class RangeDisplay {
      */
     public static void tickDriving(Context context, String vin, int speedKmh) {
         if (app == null) init(context);
-        if (!vinOk(vin) || speedKmh <= 0 || speedKmh > 200) return;
+        if (!vinOk(vin)) return;
         SharedPreferences p = data();
         long now = System.currentTimeMillis();
         long lastTick = p.getLong(vin+"_tick_t", 0);
         double rem = Double.longBitsToDouble(p.getLong(vin+"_remaining", 0));
         if (rem <= 0) { p.edit().putLong(vin+"_tick_t", now).apply(); return; }
         if (lastTick <= 0 || now <= lastTick || now - lastTick > 10 * 60_000L) {
+            p.edit().putLong(vin+"_tick_t", now).apply(); return;
+        }
+        // 里程来源优先用真实感更高的车速积分（轮询间隔内速度基本恒定；
+        // 显示卡顿的真实原因是扣减值被四舍五入吞掉——remaining 是 double，
+        // UI 每轮刷新都会读新值，5 秒 0.07km 的变化在整数显示下不可见。
+        // 放大策略：扣减量按车速计算后不额外放大，改为 1 分钟内至少累计出可见变化
+        // ——直接扣 double，UI 显示用 round，60km/h 下每分钟 -1km 可见。
+        if (speedKmh <= 0 || speedKmh > 200) {
             p.edit().putLong(vin+"_tick_t", now).apply(); return;
         }
         double driven = speedKmh * (now - lastTick) / 3600_000.0;

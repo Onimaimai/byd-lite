@@ -44,6 +44,13 @@ public final class CloudObservation {
             if(c==null || response==null || requestVin==null || !requestVin.matches("[A-HJ-NPR-Z0-9]{17}")) return;
             Integer soc=integer(response,"elecPercent");
             if(soc==null || soc<0 || soc>100) return;
+            // TEMP 调试：确认 BYD 原生响应是否携带 powerGear
+            try {
+                StringBuilder kb=new StringBuilder("resp keys:");
+                java.util.Iterator<String> it=response.keys();
+                while(it.hasNext()) kb.append(it.next()).append(',');
+                android.util.Log.w("BYDStatusKeys",kb.toString());
+            } catch(Throwable ignored) {}
             Integer charge=integer(response,"chargeState");
             Integer chargingState=integer(response,"chargingState");
             // Official app payloads use chargeState=15 while chargingState=0 when not charging.

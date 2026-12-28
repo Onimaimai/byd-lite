@@ -95,6 +95,14 @@ object RangeEstimatorV2 {
         return sb.toString().trim()
     }
 
+    /** 手动校准：单次覆盖可用容量（10-80 kWh）；0 清除恢复自学习。 */
+    fun setManualCapacity(ctx: Context, vin: String, kwh: Double) {
+        val p = prefs(ctx)
+        if (kwh in 10.0..80.0) {
+            p.edit().putFloat(k(vin, "cap"), kwh.toFloat()).apply()
+        }
+    }
+
     /** 重置学习（容量回设计值）。 */
     fun reset(ctx: Context, vin: String) {
         prefs(ctx).edit().remove(k(vin, "cap")).remove(k(vin, "soc")).remove(k(vin, "odo"))

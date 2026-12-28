@@ -91,15 +91,58 @@ private fun RangeLearningCard() {
             modifier = Modifier.padding(top = 4.dp, end = 12.dp),
             style = TextStyle(color = LocalAppColors.current.onBackgroundVariant, fontSize = 12.sp, lineHeight = 16.sp)
         )
-        com.byd.lite.ui.kit.KitButton(
-            text = "重置学习数据",
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-            onClick = {
-                com.byd.lite.range.RangeDisplay.resetLearning(vin)
-                com.byd.lite.range.RangeLearn.bump()
-                summary = com.byd.lite.range.RangeDisplay.learningSummary(vin)
-            },
-        )
+        var showCalib by remember { mutableStateOf(false) }
+        androidx.compose.foundation.layout.Row(
+            modifier = Modifier.padding(top = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            com.byd.lite.ui.kit.KitButton(
+                text = "手动校准容量",
+                modifier = Modifier.weight(1f),
+                onClick = { showCalib = true },
+            )
+            com.byd.lite.ui.kit.KitButton(
+                text = "重置学习数据",
+                modifier = Modifier.weight(1f),
+                onClick = {
+                    com.byd.lite.range.RangeDisplay.resetLearning(vin)
+                    com.byd.lite.range.RangeLearn.bump()
+                    summary = com.byd.lite.range.RangeDisplay.learningSummary(vin)
+                },
+            )
+        }
+        if (showCalib) {
+            var capInput by remember { mutableStateOf("") }
+            androidx.compose.ui.window.Dialog(onDismissRequest = { showCalib = false }) {
+                SectionCard {
+                    CardTitle("手动校准容量")
+                    BasicText(
+                        "输入电池实际可用容量（kWh），单次覆盖当前校准值；长期校准会在此基础上继续演进。",
+                        modifier = Modifier.padding(top = 4.dp),
+                        style = TextStyle(color = LocalAppColors.current.onBackgroundVariant, fontSize = 12.sp, lineHeight = 16.sp)
+                    )
+                    com.byd.lite.ui.kit.KitTextField(
+                        value = capInput,
+                        onValueChange = { capInput = it },
+                        label = "容量 kWh（10-80）",
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                    )
+                    com.byd.lite.ui.kit.KitButton(
+                        text = "应用",
+                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                        onClick = {
+                            val v = capInput.trim().toDoubleOrNull()
+                            if (v != null && v in 10.0..80.0) {
+                                com.byd.lite.range.RangeEstimatorV2.INSTANCE.setManualCapacity(androidx.compose.ui.platform.LocalContext.current, vin, v)
+                                com.byd.lite.range.RangeLearn.bump()
+                            }
+                            showCalib = false
+                            summary = com.byd.lite.range.RangeDisplay.learningSummary(vin)
+                        },
+                    )
+                }
+            }
+        }
         BasicText(
             "估算 = 电量 × 电池容量 ÷ 近期电耗。容量从设计值 42kWh 出发，随行驶中电量的实际消耗速度持续校准收敛到真实可用容量。",
             modifier = Modifier.padding(top = 6.dp, end = 12.dp),

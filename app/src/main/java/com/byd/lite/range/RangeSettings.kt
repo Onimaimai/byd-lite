@@ -77,15 +77,13 @@ private fun RangeSwitchCard() {
 }
 
 
-/** 动态续航学习参数：显示 + 手动容量 + 重置。VIN 取自运行时车辆状态（支持「自动匹配 VIN」）。 */
+/** 动态续航学习参数：显示 + 重置。容量由长期校准持续估算（SOC 消耗率 × 区间里程反推），无手动输入。 */
 @Composable
 private fun RangeLearningCard() {
     val vehicle by com.byd.lite.data.CarController.state.collectAsState()
     val vin = vehicle.vin
     if (vin.isBlank()) return
     var summary by remember(vin) { mutableStateOf(com.byd.lite.range.RangeDisplay.learningSummary(vin)) }
-    var manual by remember(vin) { mutableStateOf(com.byd.lite.range.RangeDisplay.manualCapacity(vin)) }
-    var input by remember(manual) { mutableStateOf(if (manual > 0) java.text.DecimalFormat("#.#").format(manual) else "") }
     SectionCard {
         CardTitle("续航学习数据")
         BasicText(
@@ -93,45 +91,17 @@ private fun RangeLearningCard() {
             modifier = Modifier.padding(top = 4.dp, end = 12.dp),
             style = TextStyle(color = LocalAppColors.current.onBackgroundVariant, fontSize = 12.sp, lineHeight = 16.sp)
         )
-        BasicText(
-            "电池容量（kWh，手动校准，留空则自学习）",
-            modifier = Modifier.padding(top = 8.dp, end = 12.dp),
-            style = TextStyle(color = LocalAppColors.current.onBackground, fontSize = 13.sp)
+        com.byd.lite.ui.kit.KitButton(
+            text = "重置学习数据",
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            onClick = {
+                com.byd.lite.range.RangeDisplay.resetLearning(vin)
+                com.byd.lite.range.RangeLearn.bump()
+                summary = com.byd.lite.range.RangeDisplay.learningSummary(vin)
+            },
         )
-        com.byd.lite.ui.kit.KitTextField(
-            value = input,
-            onValueChange = { input = it },
-            label = "",
-            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
-        )
-        androidx.compose.foundation.layout.Row(
-            modifier = Modifier.padding(top = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            com.byd.lite.ui.kit.KitButton(
-                text = "保存容量",
-                modifier = Modifier.weight(1f),
-                onClick = {
-                    val v = input.trim().toDoubleOrNull()
-                    com.byd.lite.range.RangeDisplay.setManualCapacity(vin, v ?: 0.0)
-                    com.byd.lite.range.RangeLearn.bump()
-                    manual = com.byd.lite.range.RangeDisplay.manualCapacity(vin)
-                    summary = com.byd.lite.range.RangeDisplay.learningSummary(vin)
-                },
-            )
-            com.byd.lite.ui.kit.KitButton(
-                text = "重置学习数据",
-                modifier = Modifier.weight(1f),
-                onClick = {
-                    com.byd.lite.range.RangeDisplay.resetLearning(vin)
-                    com.byd.lite.range.RangeLearn.bump()
-                    manual = com.byd.lite.range.RangeDisplay.manualCapacity(vin)
-                    summary = com.byd.lite.range.RangeDisplay.learningSummary(vin)
-                },
-            )
-        }
         BasicText(
-            "估算 = 电量 × 电池容量 ÷ 最近50km电耗。重置会清除行程样本与容量/电耗累积（删除云端异常行程后建议使用）。",
+            "估算 = 电量 × 电池容量 ÷ 近期电耗。容量从设计值 42kWh 出发，随行驶中电量的实际消耗速度持续校准收敛到真实可用容量。",
             modifier = Modifier.padding(top = 6.dp, end = 12.dp),
             style = TextStyle(color = LocalAppColors.current.onBackgroundVariant, fontSize = 11.sp, lineHeight = 14.sp)
         )

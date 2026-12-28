@@ -56,7 +56,16 @@ object RangeEstimatorV2 {
             }
         }
 
-        // 状态推进
+        // 状态推进；SOC/容量/电耗变化时重置行驶递减基准（重算校正点）
+        val capNow = p.getFloat(k(vin, "cap"), DESIGN_CAPACITY_KWH.toFloat()).toDouble()
+        var recentNow = recentKwhPer100km
+        if (recentNow !in 1.0..100.0) recentNow = DESIGN_CAPACITY_KWH / DESIGN_RANGE_KM * KMH_100
+        val baseChanged = lastSoc != socPct || lastT == 0L
+        if (baseChanged) {
+            val base = (socPct * capNow / recentNow)
+            p.edit().putFloat(k(vin, "base"), base.toFloat())
+                .putFloat(k(vin, "driven"), 0f).apply()
+        }
         p.edit()
             .putInt(k(vin, "soc"), socPct)
             .putLong(k(vin, "odo"), odometerKm.toLong())
@@ -66,6 +75,19 @@ object RangeEstimatorV2 {
             .apply()
     }
 
+    /** 行驶中实时递减：车速>0 时按速度×间隔累计里程，从基准续航中扣减。 */
+    fun tick(ctx: Context, vin: String, speedKmh: Int) {
+        if (vin.isBlank() || speedKmh <= 0 || speedKmh > 200) return
+        val p = prefs(ctx)
+        val now = System.currentTimeMillis()
+        val last = p.getLong(k(vin, "tick_t"), 0L)
+        if (last <= 0 || now <= last || now - last > 10 * 60_000L) {
+            p.edit().putLong(k(vin, "tick_t"), now).apply(); return
+        }
+        val driven = p.getFloat(k(vin, "driven"), 0f) + (speedKmh * (now - last) / 3600_000.0).toFloat()
+        p.edit().putFloat(k(vin, "driven"), driven).putLong(k(vin, "tick_t"), now).apply()
+    }
+
     /** 短期估算：动态续航 km；-1 表示数据不足。 */
     fun estimate(ctx: Context, vin: String): Int {
         if (vin.isBlank()) return -1
@@ -73,10 +95,17 @@ object RangeEstimatorV2 {
         val soc = p.getInt(k(vin, "soc"), -1)
         if (soc !in 0..100) return -1
         val cap = p.getFloat(k(vin, "cap"), DESIGN_CAPACITY_KWH.toFloat()).toDouble()
-        var recent = p.getFloat(k(vin, "recent"), 0f).toDouble()
-        // 电耗缺失/无效时：回退设计值（305km/42kWh → 13.77 kWh/100km）
-        if (recent !in 1.0..100.0) recent = DESIGN_CAPACITY_KWH / DESIGN_RANGE_KM * KMH_100
-        return (soc * cap / recent).toInt()
+        val recent = p.getFloat(k(vin, "recent"), 0f).toDouble().takeIf { it in 1.0..100.0 }
+            ?: (DESIGN_CAPACITY_KWH / DESIGN_RANGE_KM * KMH_100)
+        // 无基准（旧数据/刚重置）：即时算
+        var base = p.getFloat(k(vin, "base"), 0f).toDouble()
+        if (base <= 0) {
+            base = soc * cap / recent
+            p.edit().putFloat(k(vin, "base"), base.toFloat()).putFloat(k(vin, "driven"), 0f).apply()
+        }
+        val driven = p.getFloat(k(vin, "driven"), 0f).toDouble()
+        val out = (base - driven).coerceAtLeast(1.0)
+        return out.toInt()
     }
 
     /** 学习状态摘要（续航学习卡显示）。 */
@@ -106,6 +135,7 @@ object RangeEstimatorV2 {
     /** 重置学习（容量回设计值）。 */
     fun reset(ctx: Context, vin: String) {
         prefs(ctx).edit().remove(k(vin, "cap")).remove(k(vin, "soc")).remove(k(vin, "odo"))
-            .remove(k(vin, "t")).remove(k(vin, "recent")).remove(k(vin, "total")).remove(k(vin, "cap_t")).apply()
+            .remove(k(vin, "t")).remove(k(vin, "recent")).remove(k(vin, "total")).remove(k(vin, "cap_t"))
+            .remove(k(vin, "base")).remove(k(vin, "driven")).remove(k(vin, "tick_t")).apply()
     }
 }

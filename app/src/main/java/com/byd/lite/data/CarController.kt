@@ -87,7 +87,7 @@ object CarController {
                 try { CarBluetoothLinker.setVehicleActive(ctx, s.okLight) } catch (_: Throwable) {}
                 // 动态续航行驶中实时递减：车速 > 0 时按速度 × 距上次刷新的时长扣减里程，
                 // SOC 变化时由 RangeDisplay 重算校正——行驶中数字连续变化而非整数级跳变。
-                try { com.byd.lite.range.RangeDisplay.tickDriving(ctx, s.vin, s.speedKmh) } catch (_: Throwable) {}
+                try { com.byd.lite.range.RangeEstimatorV2.tick(ctx, s.vin, s.speedKmh) } catch (_: Throwable) {}
             }
         }
         if (mode == SourceMode.Cloud) {

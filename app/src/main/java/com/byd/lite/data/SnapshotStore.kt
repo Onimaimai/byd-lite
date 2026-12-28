@@ -44,6 +44,7 @@ object SnapshotStore {
             .put("batteryPercent", s.batteryPercent)
             .put("rangeKm", s.rangeKm)
             .put("charging", s.charging)
+            .put("powerGear", s.powerGear)
             .put("chargePowerKw", s.chargePowerKw)
             .put("acOn", s.acOn)
             .put("acTempC", s.acTempC)
@@ -86,6 +87,7 @@ object SnapshotStore {
             rangeKm = o.optInt("rangeKm", 512),
             charging = o.optBoolean("charging"),
             chargePowerKw = o.optDouble("chargePowerKw", 0.0),
+            powerGear = o.optInt("powerGear", -1),
             acOn = o.optBoolean("acOn"),
             acTempC = o.optDouble("acTempC", 24.0),
             cycleMode = o.optInt("cycleMode", 0),

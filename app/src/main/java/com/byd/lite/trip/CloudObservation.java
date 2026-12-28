@@ -44,12 +44,11 @@ public final class CloudObservation {
             if(c==null || response==null || requestVin==null || !requestVin.matches("[A-HJ-NPR-Z0-9]{17}")) return;
             Integer soc=integer(response,"elecPercent");
             if(soc==null || soc<0 || soc>100) return;
-            // TEMP 调试：确认 BYD 原生响应是否携带 powerGear
+            // TEMP 调试：车辆电源/充电关键值
             try {
-                StringBuilder kb=new StringBuilder("resp keys:");
-                java.util.Iterator<String> it=response.keys();
-                while(it.hasNext()) kb.append(it.next()).append(',');
-                android.util.Log.w("BYDStatusKeys",kb.toString());
+                android.util.Log.w("BYDStatusKeys","powerGear="+response.opt("powerGear")
+                    +" status="+response.opt("status")+" chargeState="+response.opt("chargeState")
+                    +" chargingState="+response.opt("chargingState"));
             } catch(Throwable ignored) {}
             Integer charge=integer(response,"chargeState");
             Integer chargingState=integer(response,"chargingState");

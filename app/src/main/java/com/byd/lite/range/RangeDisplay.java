@@ -85,11 +85,17 @@ public final class RangeDisplay {
             // 一次性重建进池（rebuild 模式）——重置不是丢数据，而是从头再学一遍。
             .putLong(vin+"_pool_reset", System.currentTimeMillis())
             .apply();
+        try { com.byd.lite.range.RangeEstimatorV2.INSTANCE.reset(app, vin); } catch(Throwable ignored) {}
         refreshWidgets();
     }
 
     /** 学习数据诊断（设置页展示用）。 */
     public static String learningSummary(String vin) {
+        // v2 摘要优先
+        try {
+            String s2=com.byd.lite.range.RangeEstimatorV2.INSTANCE.summary(app, vin);
+            if (!s2.isEmpty()) return s2;
+        } catch(Throwable ignored) {}
         if (app == null || !vinOk(vin)) return "";
         SharedPreferences p = data();
         double cap = Double.longBitsToDouble(p.getLong(vin+"_capacity", 0));
@@ -472,6 +478,14 @@ public final class RangeDisplay {
     }
     /** Compact single-line variant used only by the fixed-height home vehicle card. */
     public static String homeText(int original, String vin) {
+        // v2：优先用独立估算器（不依赖行程）；数据不足回退旧链路/原车值
+        try {
+            int v2=com.byd.lite.range.RangeEstimatorV2.INSTANCE.estimate(app, vin);
+            if (v2 >= 1) {
+                boolean enabled=app.getSharedPreferences("byd_range_estimate",0).getBoolean("use_estimated_range",false);
+                if (enabled) return v2+" km·动态";
+            }
+        } catch(Throwable ignored) {}
         String fallback=original+" km";
         if(app==null) return original+" km";
         try {

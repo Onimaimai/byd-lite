@@ -72,6 +72,24 @@ public final class CloudObservation {
                     com.byd.lite.range.RangeDisplay.acObservation(requestVin,received,acStatus==1);
                 }
             }
+            // 动态续航 v2：独立喂给 RangeEstimatorV2（不依赖行程/estimate 链路）
+            try {
+                Integer soc2=integer(response,"elecPercent");
+                Double recent=number(response,"energyConsumption");
+                Object totalC=response.opt("totalConsumption");
+                double total=0;
+                if(totalC!=null) {
+                    java.util.regex.Matcher tm=java.util.regex.Pattern.compile("([0-9]+(?:\\.[0-9]+)?)").matcher(totalC.toString().trim());
+                    if(tm.find()) { try { total=Double.parseDouble(tm.group(1)); } catch(Exception ignored) {} }
+                }
+                Double speedD=number(response,"speed");
+                Double odoD=number(response,"totalMileage");
+                if(soc2!=null && recent!=null && odoD!=null) {
+                    com.byd.lite.range.RangeEstimatorV2.INSTANCE.observe(
+                        c, requestVin, soc2.intValue(), recent.doubleValue(), total,
+                        speedD==null?-1:speedD.intValue(), odoD.intValue());
+                }
+            } catch(Throwable ignored) {}
             Double avg=number(response,"energyConsumption");
             if (avg!=null && avg>=1 && avg<=100)
                 com.byd.lite.range.RangeDisplay.consumption(requestVin,System.currentTimeMillis(),avg);

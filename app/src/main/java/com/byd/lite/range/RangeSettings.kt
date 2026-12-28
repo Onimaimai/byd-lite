@@ -113,6 +113,7 @@ private fun RangeLearningCard() {
         }
         if (showCalib) {
             var capInput by remember { mutableStateOf("") }
+            val calibCtx = androidx.compose.ui.platform.LocalContext.current
             androidx.compose.ui.window.Dialog(onDismissRequest = { showCalib = false }) {
                 SectionCard {
                     CardTitle("手动校准容量")
@@ -133,7 +134,7 @@ private fun RangeLearningCard() {
                         onClick = {
                             val v = capInput.trim().toDoubleOrNull()
                             if (v != null && v in 10.0..80.0) {
-                                com.byd.lite.range.RangeEstimatorV2.INSTANCE.setManualCapacity(androidx.compose.ui.platform.LocalContext.current, vin, v)
+                                com.byd.lite.range.RangeEstimatorV2.setManualCapacity(calibCtx, vin, v)
                                 com.byd.lite.range.RangeLearn.bump()
                             }
                             showCalib = false

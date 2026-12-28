@@ -248,15 +248,16 @@ object AcScheduleEngine {
     @JvmStatic
     fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int,
                    windLevel: Int = -1, windMode: Int = 0, acSwitch: Int = 0): JSONObject {
-        // 电动空调链路（官方 App 按车型区分：电动车 remoteMode=5，cycleMode 外=1/内=2 官方源码确认）
-        // 扩展参数（风速/出风方向/压缩机）仅在有效值时携带
+        // 电动空调链路（remoteMode=5）完整参数集：官方 getAirRemoteParams 电动分支
+        // mainSettingTemp + timeSpan(1-5 档) + cycleMode + windLevel + windMode + acSwitch
         val params = JSONObject()
         params.put("remoteMode", 5)
-        params.put("cycleMode", cycleMode.coerceIn(1, 2))
+        params.put("mainSettingTemp", tempC.coerceIn(16, 32))
         params.put("timeSpan", span(durationMin))
-        if (windLevel in 0..7) params.put("windLevel", windLevel)
-        if (windMode in 1..6) params.put("windMode", windMode)
-        if (acSwitch in 1..2) params.put("acSwitch", acSwitch)
+        params.put("cycleMode", cycleMode.coerceIn(1, 2))
+        params.put("windLevel", if (windLevel in 0..7) windLevel else 4)
+        params.put("windMode", if (windMode in 1..6) windMode else 2)
+        params.put("acSwitch", if (acSwitch in 1..2) acSwitch else 2)
         return params
     }
 

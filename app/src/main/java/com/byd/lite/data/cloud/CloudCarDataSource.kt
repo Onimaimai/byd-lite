@@ -268,14 +268,18 @@ private fun span(min: Int): Int = when {
 
 private fun acOnParams(tempC: Int, cycleMode: Int, durationMin: Int,
                        windLevel: Int = -1, windMode: Int = 0, acSwitch: Int = 0): JSONObject {
-    // 电动空调链路：remoteMode=5（官方 App 电动车型的远程空调通道）
+    // 电动空调链路（remoteMode=5）。官方 getAirRemoteParams 电动分支完整参数集：
+    // mainSettingTemp + timeSpan + cycleMode + windLevel + windMode + acSwitch——
+    // 缺 mainSettingTemp 可能被车端视为参数不整而回落默认时长。
+    // timeSpan 为档位（1-5 → 10/15/20/25/30 分钟，官方 DURATION_NO_UNIT_MAP）。
     val p = JSONObject()
         .put("remoteMode", 5)
-        .put("cycleMode", cycleMode.coerceIn(1, 2))
+        .put("mainSettingTemp", tempC.coerceIn(16, 32))
         .put("timeSpan", span(durationMin))
-    if (windLevel in 0..7) p.put("windLevel", windLevel)
-    if (windMode in 1..6) p.put("windMode", windMode)
-    if (acSwitch in 1..2) p.put("acSwitch", acSwitch)
+        .put("cycleMode", cycleMode.coerceIn(1, 2))
+        .put("windLevel", if (windLevel in 0..7) windLevel else 4)
+        .put("windMode", if (windMode in 1..6) windMode else 2)
+        .put("acSwitch", if (acSwitch in 1..2) acSwitch else 2)
     return p
 }
 

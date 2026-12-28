@@ -51,7 +51,7 @@ public final class RangeDisplay {
             p.edit().remove(vin+"_trip_start").remove(vin+"_trip_end").remove(vin+"_km")
                 .remove(vin+"_cal_km").remove(vin+"_cal_drop").remove(vin+"_capacity")
                 .remove(vin+"_result_end").remove(vin+"_full").remove(vin+"_charge_t").remove(vin+"_replay_from")
-            .remove(vin+"_pool_km").remove(vin+"_pool_drop").remove(vin+"_pool_t").apply();
+            .remove(vin+"_pool_km").remove(vin+"_pool_drop").remove(vin+"_pool_t").remove(vin+"_tick_t").apply();
         }
     }
 
@@ -80,7 +80,7 @@ public final class RangeDisplay {
             .remove(vin+"_avg").remove(vin+"_avg_t")
             .remove(vin+"_remaining").remove(vin+"_remaining_obs").remove(vin+"_remaining_avg_t")
             .remove(vin+"_result_end").remove(vin+"_full").remove(vin+"_charge_t").remove(vin+"_replay_from")
-            .remove(vin+"_pool_km").remove(vin+"_pool_drop").remove(vin+"_pool_t")
+            .remove(vin+"_pool_km").remove(vin+"_pool_drop").remove(vin+"_pool_t").remove(vin+"_tick_t")
             // 记录重置时刻：下次行程列表刷新时，把这些"重置前已见过"的行程按其样本
             // 一次性重建进池（rebuild 模式）——重置不是丢数据，而是从头再学一遍。
             .putLong(vin+"_pool_reset", System.currentTimeMillis())
@@ -175,6 +175,33 @@ public final class RangeDisplay {
             }
             p.edit().putLong(vin+"_ac_t0", 0).putBoolean(vin+"_ac_on", false).apply();
         }
+    }
+
+    /**
+     * 行驶中实时递减（2026-12-28）：每次车况刷新（约 5 秒）时若车速 > 0，
+     * 按速度 × 实际间隔扣减动态续航（写入 _remaining），SOC 变化时 recompute 重算校正。
+     * 递减系数用电耗换算：行驶 X km 消耗电耗 avg → 续航（km）恰好也应降 X km
+     * （remaining=soc*cap/avg 的定义下，里程与续航等比例），直接线性扣即可。
+     */
+    public static void tickDriving(Context context, String vin, int speedKmh) {
+        if (app == null) init(context);
+        if (!vinOk(vin) || speedKmh <= 0 || speedKmh > 200) return;
+        SharedPreferences p = data();
+        long now = System.currentTimeMillis();
+        long lastTick = p.getLong(vin+"_tick_t", 0);
+        double rem = Double.longBitsToDouble(p.getLong(vin+"_remaining", 0));
+        if (rem <= 0) { p.edit().putLong(vin+"_tick_t", now).apply(); return; }
+        if (lastTick <= 0 || now <= lastTick || now - lastTick > 10 * 60_000L) {
+            p.edit().putLong(vin+"_tick_t", now).apply(); return;
+        }
+        double driven = speedKmh * (now - lastTick) / 3600_000.0;
+        double next = rem - driven;
+        if (next < 1) next = 1;
+        p.edit()
+            .putLong(vin+"_remaining", Double.doubleToRawLongBits(next))
+            .putLong(vin+"_remaining_obs", p.getLong(vin+"_obs", now))
+            .putLong(vin+"_tick_t", now)
+            .apply();
     }
 
     /**

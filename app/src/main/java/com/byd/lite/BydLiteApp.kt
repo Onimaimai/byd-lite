@@ -16,7 +16,6 @@ class BydLiteApp : Application() {
     override fun onCreate() {
         super.onCreate()
         RangeDisplay.init(this)
-        com.byd.lite.trip.TripCloud.restore(this)
         Log.w("BYDLite", "app onCreate")
         CarController.ensureInit(this)
         CarController.onStateChanged = { context: Context, state: VehicleState ->

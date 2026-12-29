@@ -41,7 +41,6 @@ fun LoginScreen(onDone: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var config by remember { mutableStateOf(CloudConfigStore.config) }
-    var tripPassword by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     val colors = LocalAppColors.current
 
@@ -77,12 +76,6 @@ fun LoginScreen(onDone: () -> Unit) {
                 password = true,
             )
             Spacer(Modifier.height(10.dp))
-            KitTextField(
-                value = tripPassword,
-                onValueChange = { tripPassword = it },
-                label = "行程数据密码（必填，用于连接云端行程数据）",
-                password = true,
-            )
             Spacer(Modifier.height(18.dp))
             Row(Modifier.fillMaxWidth()) {
                 KitButton(
@@ -93,10 +86,6 @@ fun LoginScreen(onDone: () -> Unit) {
                             Toast.makeText(context, "请填写账号和密码", Toast.LENGTH_SHORT).show()
                             return@KitButton
                         }
-                        if (tripPassword.isBlank()) {
-                            Toast.makeText(context, "请填写行程数据密码", Toast.LENGTH_SHORT).show()
-                            return@KitButton
-                        }
                         CloudConfigStore.save(context, config)
                         config = CloudConfigStore.regenerateDeviceIdentity(context)
                         CarController.switchSource(SourceMode.Cloud)
@@ -104,14 +93,6 @@ fun LoginScreen(onDone: () -> Unit) {
                         scope.launch {
                             val msg = CarController.testCloud()
                             if (!msg.startsWith("失败")) {
-                                // 比亚迪账号登录成功后，用行程数据密码连接云端行程（admin）
-                                com.byd.lite.trip.TripCloud.loginAdmin(context, scope, tripPassword) { tripOk ->
-                                    Toast.makeText(
-                                        context,
-                                        if (tripOk) "行程云端已连接" else "行程云端连接失败，可稍后在行程页重试",
-                                        Toast.LENGTH_SHORT,
-                                    ).show()
-                                }
                                 busy = false
                                 Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
                                 onDone()

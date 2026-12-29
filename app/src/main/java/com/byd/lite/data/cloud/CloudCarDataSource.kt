@@ -199,15 +199,11 @@ class CloudCarDataSource(
         }
     }
 
-    /**
-     * 车况落库（v1.1.8 的 trip.CloudObservation.record）。
-     * 用反射调用：data 层不强依赖 trip 包；trip.CloudObservation 存在时行为与 v1.1.8 完全一致。
-     */
+    /** 车况观测落库：喂动态续航 v2 与空调会话记录。 */
     private fun recordCloudObservation(json: JSONObject, vin: String) {
         try {
-            val cls = Class.forName("com.byd.lite.trip.CloudObservation")
-            val m = cls.getMethod("record", JSONObject::class.java, String::class.java)
-            m.invoke(null, json, vin)
+            com.byd.lite.range.VehicleObservation.init(context.applicationContext)
+            com.byd.lite.range.VehicleObservation.record(json, vin)
         } catch (_: Throwable) {
         }
     }

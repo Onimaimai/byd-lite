@@ -138,6 +138,16 @@ class CloudCarDataSource(
     }
 
     override suspend fun refresh() {
+        refreshOnce(retryOnAuth = true)
+    }
+
+    /**
+     * 刷新（2026-12-29 修复"重新连接无效"）：
+     * 会话过期（HTTP 401/403 或业务登录失效）时旧逻辑只清 session 不重试、
+     * 且 401 的消息是 "HTTP 401 ..." 不含"登录"二字，恢复分支永远不触发——
+     * 导致过期后点重新连接也永远失败。现在：识别过期 → 清 session → 重新登录 → 重试一次。
+     */
+    private suspend fun refreshOnce(retryOnAuth: Boolean) {
         val cfg = configProvider()
         if (!cfg.isComplete()) {
             lastError = "云端未配置"
@@ -157,13 +167,21 @@ class CloudCarDataSource(
                 lastError = null
             }
         } catch (t: Throwable) {
-            lastError = t.message ?: "刷新失败"
-            Log.w("BYDLite", "refresh failed", t)
-            if (t is BydGeekApi.ApiException && t.message?.contains("登录") == true) {
+            val msg = t.message ?: "刷新失败"
+            val authExpired = t is BydGeekApi.ApiException && (
+                msg.contains("HTTP 401") || msg.contains("HTTP 403") || msg.contains("登录")
+            )
+            if (authExpired) {
                 session = BydSession()
                 vehicleLoaded = false
                 CloudConfigStore.clearSession(context)
+                if (retryOnAuth) {
+                    // 清掉过期会话后立即用保存的凭据重新登录并重试一次
+                    try { refreshOnce(retryOnAuth = false); return } catch (_: Throwable) {}
+                }
             }
+            lastError = msg
+            Log.w("BYDLite", "refresh failed", t)
         }
     }
 

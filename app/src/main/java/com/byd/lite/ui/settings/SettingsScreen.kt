@@ -115,7 +115,7 @@ fun SettingsScreen(onLoggedOut: () -> Unit = {}) {
                                     busy = true
                                     CarController.switchSource(SourceMode.Cloud)
                                     scope.launch {
-                                        val msg = CarController.testCloud()
+                                        val msg = CarController.reconnectCloud()
                                         busy = false
                                         Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
                                     }

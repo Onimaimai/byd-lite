@@ -224,6 +224,12 @@ object CarController {
         return if (src.state.value.updatedAt != before) "连接成功" else "未获取到数据"
     }
 
+    /** 设置页「重新连接」：清会话后用保存的账号密码重新登录一遍。 */
+    suspend fun reconnectCloud(): String {
+        val src = source as? CloudCarDataSource ?: return "当前不是云端数据源"
+        return src.reconnect()
+    }
+
     /** 仅 Mock 数据源生效。 */
     fun setAcTemp(tempC: Double) {
         (source as? MockCarDataSource)?.setAcTemp(tempC)

@@ -142,6 +142,26 @@ class CloudCarDataSource(
     }
 
     /**
+     * 重新连接（2026-12-30）：直接用已保存的账号密码重新登录一遍——
+     * 清空当前会话（本地 token 可能已服务端失效但本地字段完整，refresh 不触发重登），
+     * 强制走登录流程拿全新会话，再刷新车况。
+     */
+    suspend fun reconnect(): String {
+        val cfg = configProvider()
+        if (!cfg.isComplete()) return "云端未配置：请先填写账号密码"
+        return try {
+            session = BydSession()
+            vehicleLoaded = false
+            CloudConfigStore.clearSession(context)
+            ensureSession()          // 用保存的凭据重新登录
+            refreshOnce(retryOnAuth = false)
+            if (lastError == null) "重新连接成功" else "失败：$lastError"
+        } catch (t: Throwable) {
+            "失败：${t.message ?: "登录失败"}"
+        }
+    }
+
+    /**
      * 刷新（2026-12-29 修复"重新连接无效"）：
      * 会话过期（HTTP 401/403 或业务登录失效）时旧逻辑只清 session 不重试、
      * 且 401 的消息是 "HTTP 401 ..." 不含"登录"二字，恢复分支永远不触发——

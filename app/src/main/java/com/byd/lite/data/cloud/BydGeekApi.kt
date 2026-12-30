@@ -161,6 +161,13 @@ class BydGeekApi(private val config: CloudConfig) {
                 Log.w("BYDLite", "HTTP $code $path -> ${text.take(400)}")
                 throw ApiException("HTTP $code $path: ${text.take(400)}")
             }
+            // BYD 账号安全提醒（code:22）：密码登录后约 30 分钟内所有数据接口被挂起，
+            // 提示"账号在设备XX上通过密码登录"。识别为明确异常而不是空响应。
+            val outerCheck = runCatching { JSONObject(text) }.getOrNull()
+            if (outerCheck != null && outerCheck.optInt("code", 0) == 22) {
+                throw ApiException("账号安全提醒中：" + outerCheck.optString("message", "").take(120)
+                    + " ——密码登录后约30分钟内车况暂不可用，期间请勿重复登录")
+            }
             val responseField = JSONObject(text).optString("response", "")
             if (responseField.isBlank()) throw ApiException("响应缺少 response 字段")
             val json = JSONObject(Wbsk.INSTANCE.decryptEnvelope(responseField))

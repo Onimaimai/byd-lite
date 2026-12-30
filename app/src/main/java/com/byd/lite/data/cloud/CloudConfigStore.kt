@@ -75,6 +75,19 @@ object CloudConfigStore {
         if (realModel.isNotBlank() && fixed.mobileModel != realModel) { fixed = fixed.copy(mobileModel = realModel); changed = true }
         if (realOs.isNotBlank() && fixed.osVersion != realOs) { fixed = fixed.copy(osVersion = realOs); changed = true }
         if (fixed.controlOsVersion != realOs) { fixed = fixed.copy(controlOsVersion = realOs); changed = true }
+        // IMEI 同步为本机 Android ID（与官方 App 同设备身份；官方 App 在 Android 10+ 取不到
+        // 真 IMEI，同样以 Android ID 类稳定标识上报）——实现与官方 App 同时登录同一设备。
+        try {
+            val androidId = android.provider.Settings.Secure.getString(
+                context.contentResolver, android.provider.Settings.Secure.ANDROID_ID)
+            if (!androidId.isNullOrBlank() && fixed.imei != androidId) {
+                val md5 = java.security.MessageDigest.getInstance("MD5")
+                    .digest(androidId.toByteArray())
+                    .joinToString("") { "%02x".format(it) }
+                fixed = fixed.copy(imei = androidId, imeiMd5 = md5)
+                changed = true
+            }
+        } catch (_: Throwable) {}
         if (changed) {
             cfg = fixed
             sp.edit()
@@ -82,6 +95,8 @@ object CloudConfigStore {
                 .putString("mobileModel", fixed.mobileModel)
                 .putString("osVersion", fixed.osVersion)
                 .putString("controlOsVersion", fixed.controlOsVersion)
+                .putString("imei", fixed.imei)
+                .putString("imeiMd5", fixed.imeiMd5)
                 .apply()
         }
         _config = cfg

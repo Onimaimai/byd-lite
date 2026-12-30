@@ -75,17 +75,23 @@ object CloudConfigStore {
         if (realModel.isNotBlank() && fixed.mobileModel != realModel) { fixed = fixed.copy(mobileModel = realModel); changed = true }
         if (realOs.isNotBlank() && fixed.osVersion != realOs) { fixed = fixed.copy(osVersion = realOs); changed = true }
         if (fixed.controlOsVersion != realOs) { fixed = fixed.copy(controlOsVersion = realOs); changed = true }
-        // IMEI 同步为本机 Android ID（与官方 App 同设备身份；官方 App 在 Android 10+ 取不到
-        // 真 IMEI，同样以 Android ID 类稳定标识上报）——实现与官方 App 同时登录同一设备。
+        // IMEI：从 Android ID 派生自制 App 专属的稳定标识（与官方 App 的设备 ID 不同——
+        // 实测同一 IMEI 会被服务器视为同一设备互踢，不同 IMEI 才能同时登录；派生保证
+        // 重装后不变，设备名仍显示为真机型号）。
         try {
             val androidId = android.provider.Settings.Secure.getString(
                 context.contentResolver, android.provider.Settings.Secure.ANDROID_ID)
-            if (!androidId.isNullOrBlank() && fixed.imei != androidId) {
-                val md5 = java.security.MessageDigest.getInstance("MD5")
-                    .digest(androidId.toByteArray())
-                    .joinToString("") { "%02x".format(it) }
-                fixed = fixed.copy(imei = androidId, imeiMd5 = md5)
-                changed = true
+            if (!androidId.isNullOrBlank()) {
+                val derived = java.security.MessageDigest.getInstance("MD5")
+                    .digest((androidId + "com.byd.lite").toByteArray())
+                    .joinToString("") { "%02x".format(it) }.take(15)
+                if (fixed.imei != derived) {
+                    val md5 = java.security.MessageDigest.getInstance("MD5")
+                        .digest(derived.toByteArray())
+                        .joinToString("") { "%02x".format(it) }
+                    fixed = fixed.copy(imei = derived, imeiMd5 = md5)
+                    changed = true
+                }
             }
         } catch (_: Throwable) {}
         if (changed) {

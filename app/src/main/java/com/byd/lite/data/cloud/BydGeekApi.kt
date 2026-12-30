@@ -29,10 +29,11 @@ class BydGeekApi(private val config: CloudConfig) {
     private val appVersion: String = config.appVersion.ifBlank { "9.10.2" }
     private val imei: String = config.imei.ifBlank { "BANGCLE01234" }
     private val imeiMd5: String = config.imeiMd5
-    private val mobileBrand: String = config.mobileBrand.ifBlank { "HUAWEI" }
-    private val mobileModel: String = config.mobileModel.ifBlank { "Mate 70" }
+    // 设备信息默认用本机真实值（与官方 App 同机共存登录：真实品牌/型号/系统 + 独立 IMEI）
+    private val mobileBrand: String = config.mobileBrand.ifBlank { android.os.Build.BRAND ?: "Xiaomi" }
+    private val mobileModel: String = config.mobileModel.ifBlank { android.os.Build.MODEL ?: "24129PN74C" }
     private val osType: String = config.osType.ifBlank { "Android" }
-    private val osVersion: String = config.osVersion.ifBlank { "15" }
+    private val osVersion: String = config.osVersion.ifBlank { android.os.Build.VERSION.RELEASE ?: "17" }
     private var targetBrand: String = config.targetBrand.ifBlank { "1" }
     private var vehicleBrand: String = config.vehicleBrand.ifBlank { targetBrand }
     private var defaultIdentifierType: Int = config.identifierType

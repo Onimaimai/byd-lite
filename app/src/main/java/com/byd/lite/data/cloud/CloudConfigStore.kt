@@ -64,6 +64,26 @@ object CloudConfigStore {
             cfg = cfg.copy(imeiMd5 = imeiMd5Of(cfg.imei))
             sp.edit().putString("imeiMd5", cfg.imeiMd5).apply()
         }
+        // 设备信息迁移（2026-12-30）：历史假值（HUAWEI Mate 70 等）→ 本机真实值，
+        // 实现与官方 App 同时登录（真实设备信息 + 独立 IMEI = 同型号另一台设备）。
+        val realBrand = android.os.Build.BRAND ?: ""
+        val realModel = android.os.Build.MODEL ?: ""
+        val realOs = android.os.Build.VERSION.RELEASE ?: ""
+        var fixed = cfg
+        var changed = false
+        if (realBrand.isNotBlank() && fixed.mobileBrand != realBrand) { fixed = fixed.copy(mobileBrand = realBrand); changed = true }
+        if (realModel.isNotBlank() && fixed.mobileModel != realModel) { fixed = fixed.copy(mobileModel = realModel); changed = true }
+        if (realOs.isNotBlank() && fixed.osVersion != realOs) { fixed = fixed.copy(osVersion = realOs); changed = true }
+        if (fixed.controlOsVersion != realOs) { fixed = fixed.copy(controlOsVersion = realOs); changed = true }
+        if (changed) {
+            cfg = fixed
+            sp.edit()
+                .putString("mobileBrand", fixed.mobileBrand)
+                .putString("mobileModel", fixed.mobileModel)
+                .putString("osVersion", fixed.osVersion)
+                .putString("controlOsVersion", fixed.controlOsVersion)
+                .apply()
+        }
         _config = cfg
         _session = BydSession(
             userId = sp.getString("userId", "") ?: "",

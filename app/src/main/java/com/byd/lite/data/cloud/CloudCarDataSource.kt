@@ -142,20 +142,33 @@ class CloudCarDataSource(
     }
 
     /**
-     * 重新连接（2026-12-30）：直接用已保存的账号密码重新登录一遍——
-     * 清空当前会话（本地 token 可能已服务端失效但本地字段完整，refresh 不触发重登），
-     * 强制走登录流程拿全新会话，再刷新车况。
+     * 重新连接（2026-12-30 v2）：优先复用当前会话——BYD 账号会话有容量限制，
+     * 每次新登录都会挤掉其他设备（含官方 App）。只有会话确实失效（刷新 401/空）
+     * 时才重新登录，正常情况直接用现有 token 刷新，两个 App 稳定共存。
      */
     suspend fun reconnect(): String {
         val cfg = configProvider()
         if (!cfg.isComplete()) return "云端未配置：请先填写账号密码"
+        // 1. 复用现有会话直接刷新
+        if (session.isValid()) {
+            try {
+                refreshOnce(retryOnAuth = false)
+                if (lastError == null) return "连接成功（复用会话）"
+                // 会话失效类错误 → 走重登；其他错误原样报告
+                val msg = lastError ?: "未知错误"
+                if (!(msg.contains("HTTP 401") || msg.contains("HTTP 403") || msg.contains("登录") || msg.contains("为空"))) {
+                    return "失败：$msg"
+                }
+            } catch (_: Throwable) {}
+        }
+        // 2. 会话确实失效：重新登录（会使其他设备下线——BYD 单账号会话容量所致）
         return try {
             session = BydSession()
             vehicleLoaded = false
             CloudConfigStore.clearSession(context)
-            ensureSession()          // 用保存的凭据重新登录
+            ensureSession()
             refreshOnce(retryOnAuth = false)
-            if (lastError == null) "重新连接成功" else "失败：$lastError"
+            if (lastError == null) "已重新登录" else "失败：$lastError"
         } catch (t: Throwable) {
             "失败：${t.message ?: "登录失败"}"
         }

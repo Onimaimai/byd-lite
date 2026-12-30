@@ -205,13 +205,15 @@ class CloudCarDataSource(
                 msg.contains("HTTP 401") || msg.contains("HTTP 403") || msg.contains("登录")
             )
             if (authExpired) {
+                // 2026-12-30 用户拍板：不自动重登（BYD 单活跃客户端策略——每次登录触发
+                // 全账号 30 分钟安全期并踢掉官方 App）。仅清本地会话并给出明确提示，
+                // 重登由用户在设置页点「重新连接」主动触发。
                 session = BydSession()
                 vehicleLoaded = false
                 CloudConfigStore.clearSession(context)
-                if (retryOnAuth) {
-                    // 清掉过期会话后立即用保存的凭据重新登录并重试一次
-                    try { refreshOnce(retryOnAuth = false); return } catch (_: Throwable) {}
-                }
+                lastError = "会话已失效（可能在官方App登录被挤下线）。到 设置 → 云端账号 → 重新连接 可恢复。"
+                Log.w("BYDLite", "session expired (no auto relogin)", t)
+                return
             }
             lastError = msg
             Log.w("BYDLite", "refresh failed", t)
